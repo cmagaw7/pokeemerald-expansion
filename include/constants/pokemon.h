@@ -104,7 +104,7 @@ enum __attribute__((packed)) Stat
 #define MAX_STAT_STAGE    12
 
 // Shiny odds
-#define SHINY_ODDS 8 // Actual probability is SHINY_ODDS/65536
+#define SHINY_ODDS 64 // Actual probability is SHINY_ODDS/65536. Catch Them All: 64 = 1 in 1,024 (vanilla 8 = 1 in 8,192)
 
 // Ribbon IDs used by TV and Pokénav
 #define CHAMPION_RIBBON       0

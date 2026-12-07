@@ -123,7 +123,7 @@ Birch's bag on Route 101 offers **Emolga, Eevee and Pikachu** (left, middle, rig
 
 **Post-game legendaries:** undecided. One option: static encounters that respawn after beating the Elite Four.
 
-**Shinies:** every species has shiny sprites. Base odds are 8 in 65,536 (1 in 8,192); the Shiny Charm adds 2 extra rolls. Static legendaries can be shiny hunted by resetting to a save state before the encounter, so hunting never blocks catching.
+**Shinies:** every species has shiny sprites. **Decided:** base odds raised from 8 in 65,536 (1 in 8,192, vanilla Gen 3) to 64 in 65,536 (**1 in 1,024**) so shinies show up in normal play; `SHINY_ODDS` in `include/constants/pokemon.h` (no config switch exists). May be tuned later. Applies to wild Pokemon, eggs, gifts and starters; trainer Pokemon are never randomly shiny (only if their party entry says `Shiny: Yes`). The Shiny Charm adds 2 extra rolls on top. Changing the odds mid-save does not change the save layout, but flips the shininess of a few existing Pokemon (about 7 in 1,024 when going from 8 to 64), because each Pokemon stores shininess relative to the threshold. The starter preview shows normal colors; a shiny starter only shows when it is sent out. Static legendaries can be shiny hunted by resetting to a save state before the encounter, so hunting never blocks catching.
 
 **Breeding.** The Day Care breeds any two compatible Pokemon, or one with Ditto, into an egg of the family's first form. It supplies every first form not placed in the wild, plus the 19 babies.
 
@@ -173,6 +173,7 @@ The expansion already defaults every mechanic to the latest generation's behavio
 | Day/night and time of day | OW\_TIMES\_OF\_DAY, OW\_ENABLE\_DNS | On | Keep |
 | Held-item evolutions from the bag | I\_USE\_EVO\_HELD\_ITEMS\_FROM\_BAG | Off | **Done:** on (Metal Coat, Electirizer and the like work like stones) |
 | Trainer AI | Per-trainer AI flags | Vanilla trainers | Keep until phase 2 |
+| Shiny odds | SHINY\_ODDS (constant, not a config) | 8 (1 in 8,192) | **Done:** 64 (1 in 1,024) |
 
 Trainer AI tiers are defined under Phase 2.
 
