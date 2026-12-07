@@ -26,6 +26,7 @@ Read the relevant doc before starting a milestone. If a decision isn't in the do
 - Prefer config switches in `include/config/` over code changes when the expansion already supports a feature.
 - Wild encounters come from the placement table via the generator script; don't hand-edit `src/data/wild_encounters.json` once the generator exists.
 - Tell me before running any `sudo` command, and before anything that changes save data layout (it can break existing saves).
+- Stay inside this repo folder (`/home/charl/repos/CatchemAll`). Don't read, list, search or change anything outside it: not other repos, not the home folder, not Windows drives under `/mnt/c`. Installed system tools (compilers, Python) are fine to run. If a task needs a file from elsewhere, ask me to copy it into the repo. `.claude/settings.json` enforces this with a hook on the file tools and a Bash sandbox; don't weaken those settings without asking.
 
 ## Workflow
 
