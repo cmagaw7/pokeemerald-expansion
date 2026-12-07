@@ -217,7 +217,7 @@ Nothing guarantees zero crashes; the goal is to catch breakage early and cheaply
 
 **Coverage checker** (Python script, proves every species is obtainable)
 
-Built: `tools/coverage_checker/coverage_checker.py`. Baseline on vanilla expansion: **256 / 1,025** obtainable (259 with trade evolutions, 263 adding event-ticket islands). Flags: `--allow-trade-evolutions`, `--include-event-maps`, `--json <file>`.
+Built: `tools/coverage_checker/coverage_checker.py`. Baseline on vanilla expansion: **239 / 1,025** obtainable (242 with trade evolutions, 246 adding event-ticket islands). The first version reported 256: it counted FireRed's item balls and in-game trades, which share files with Emerald (fixed in bugfix/coverage-checker-sources-CM). It also counts items held by catchable wild Pokemon (Metal Coat from Magnemite) and lists the items whose only source is a held item. Flags: `--allow-trade-evolutions`, `--include-event-maps`, `--json <file>`.
 
 **Inputs**
 
@@ -225,6 +225,7 @@ Built: `tools/coverage_checker/coverage_checker.py`. Baseline on vanilla expansi
 - Map scripts: gifts, static encounters, in-game trades
 - Species evolution data in the repo
 - PokeAPI species CSV (the 1,025 checklist)
+- Items: Hoenn map items, gifts and marts, shared scripts (not `*_frlg.inc` or `debug.inc`), and wild Pokemon held items
 
 **Logic**
 
