@@ -1,0 +1,264 @@
+# Catch Them All: Emerald Expansion Design Doc
+
+Dec 6, 2026 · @Charlie
+
+## Context
+
+No official Pokemon game lets one save catch all 1,025 species. This project builds a personal Emerald ROM hack, on pokeemerald-expansion, where every species is obtainable in Hoenn with modern battle mechanics. Setup steps live in the Setup checklist tab.
+
+## Goals and non-goals
+
+**Goals**
+
+- Every species (Gens 1 to 9) obtainable in one save, no outside trading
+- Modern mechanics: Fairy type, physical/special split, modern Exp Share (smarter trainer AI in phase 2)
+- One-click launch from a desktop icon
+
+**Phase 2** (after phase 1 ships; designed separately)
+
+- Battle revamp: trainer teams rebuilt with other-gen Pokemon
+- Trainer AI tiers by trainer importance (below)
+- More wild variety: time-of-day encounter tables (built into the expansion) or more slots per table
+
+**Trainer AI tiers.** The expansion ships about 38 individual AI flags, each one behavior, plus a few preset bundles. Its "Smart" preset already includes knowing your moves, abilities and items, so phase 2 defines its own tiers from the flags:
+
+| Tier | For | Flags | Behavior |
+| --- | --- | --- | --- |
+| 1 | Route trainers | AI\_FLAG\_BASIC\_TRAINER (preset) | Avoids useless moves, goes for KOs, picks sensible moves |
+| 2 | Mini bosses, rivals | Tier 1 + SMART\_SWITCHING, SMART\_MON\_CHOICES | Switches out of bad matchups, picks good replacements |
+| 3 | Gym leaders | Tier 2 + KNOW\_OPPONENT\_PARTY, ASSUME\_STAB | Knows your team's species and likely attack types |
+| 4 | Elite Four, Champion | Tier 3 + OMNISCIENT + AI\_FLAG\_PREDICTION (preset) | Knows your full sets and predicts your switches and moves |
+
+**Non-goals** (things this project deliberately will not do; listing them stops scope creep and tells Claude Code what to leave alone)
+
+- No changes to the existing story or regions. New NPCs, dialogue and events are fine when a feature needs them (see New content log)
+- No trainer team or difficulty rebalance (This may be in a phase 2)
+- No public release
+
+  ---
+
+**Base decisions**
+
+| Item | Decision |
+| --- | --- |
+| Base repo | rh-hideout/pokeemerald-expansion (version: \_\_\_) |
+| Region | Hoenn (Emerald) |
+| Species scope | All 1,025 enabled |
+| Platform | mGBA on PC; optional Raspberry Pi player later |
+
+## Requirements
+
+Each requirement is testable; the Testing section says how.
+
+- [ ] Coverage checker reports 1,025 / 1,025 obtainable
+- [ ] Every milestone: the ROM builds, the expansion's test suite passes (`make check`), and the changed feature works in a targeted in-game check
+- [ ] Before calling the project done: one normal playthrough to the Champion
+
+## Design
+
+The design splits species by how the player gets them, then covers each method, then the battle config.
+
+### Acquisition methods
+
+Exact counts from PokeAPI species data. Every evolution family needs at least one member in the wild, at the stage that fits the area's level; earlier stages, down to the first form, come from breeding.
+
+| Method | Species | What counts |
+| --- | --- | --- |
+| First forms, wild or bred | 455 | Every non-legendary first form, including the 27 starters and the 21 species babies evolve into (Pikachu, Togetic, Snorlax and others) |
+| Evolution | 457 | Everything that evolves from a first form |
+| Breeding only | 19 | Babies: Azurill, Bonsly, Budew, Chingling, Cleffa, Elekid, Happiny, Igglybuff, Magby, Mantyke, Mime Jr., Munchlax, Pichu, Riolu, Smoochum, Togepi, Toxel, Tyrogue, Wynaut |
+| Legendary and mythical | 94 | 71 legendary + 23 mythical |
+| **Total** | **1,025** |  |
+
+### Wild placement plan
+
+Vanilla Emerald has 124 encounter tables on 116 maps: 95 land (12 slots), 55 surf (5), 53 fishing (10), 6 rock smash (5), 1,975 slots total.
+
+Slot rates and the full area list live in the Placement table tab.
+
+**Approach** (pick one, note why)
+
+| Option | Code change | Pros | Cons |
+| --- | --- | --- | --- |
+| A. Keep 12/5/10 slots, fill densely | None | Simplest | Crowded areas, some 1% hunts |
+| B. Rotating tables (time of day, weekday, story flag) | Moderate | More species per area | Time-of-day tables already built in (OW\_TIME\_OF\_DAY\_ENCOUNTERS) |
+| C. More slots per table | Rate tables, selection code, dex area screen | Most capacity | Touches several systems |
+| D. New maps / post-game zones | Porymap work | Room to theme | Most content work |
+
+**Chosen:** A for phase 1, because it needs no code changes. Phase 2, alongside a battle revamp that uses other-gen trainer teams: B or C.
+
+**Placement rules**
+
+- Theme: types that fit the environment (Bug and Grass in forests, Fire on Fiery Path, Water types at sea)
+- Strength by rarity: common slots hold weaker species; the rare slots (5% and under) hold the strongest, like predators in a real ecosystem
+- Wild level = the area's level band (vanilla levels in the Placement table tab)
+- Stage by level: each species appears at the stage it would normally be at that level. Example: before Gym 7 (levels about 25 to 35), Litten (evolves at 17) appears as Torracat at about 28; Litten itself comes from breeding Torracat
+- Every family appears in the wild at least once; breeding covers earlier stages
+- Starters are wild: one generation's set reachable before each gym (8 gyms + post-game = 9 sets), at the stage that fits the level
+- Late-gen species spread across the whole game, not held back
+- Minimum rate for any family's only wild source: \_\_\_ %
+
+### Special encounters
+
+**Legendaries and mythicals (94)**
+
+| Species | Location | Method (static, gift, event NPC) | Unlock condition | Level |
+| --- | --- | --- | --- | --- |
+| Rayquaza | Sky Pillar | static (vanilla) | Story | 70 |
+|  |  |  |  |  |
+
+**Post-game legendaries:** undecided. One option: static encounters that respawn after beating the Elite Four.
+
+**Shinies:** every species has shiny sprites. Base odds are 8 in 65,536 (1 in 8,192); the Shiny Charm adds 2 extra rolls. Static legendaries can be shiny hunted by resetting to a save state before the encounter, so hunting never blocks catching.
+
+**Breeding.** The Day Care breeds any two compatible Pokemon, or one with Ditto, into an egg of the family's first form. It supplies every first form not placed in the wild, plus the 19 babies.
+
+- Babies: no incense needed. The expansion's default (P\_INCENSE\_BREEDING, Gen 9 rule) hatches the baby from any family member's egg
+- Ditto must be catchable: genderless species can only breed with it
+- Species that cannot breed (legendaries, mythicals, a few others) need a direct source
+
+**Hatching.** An egg in the party loses one cycle every 128 steps (Gen 8+ setting, already the default); it hatches at zero. Steps to hatch = egg cycles x 128. Example: a Litten egg has 15 cycles, so 1,920 steps. A party Pokemon with Flame Body or Magma Armor removes 2 cycles per 128 steps, halving that.
+
+**Egg incubator (proposed, optional).** A key item that holds several eggs outside the party so hatching does not cost party slots. Not built into the expansion. Design sketch: store up to N eggs in new save data; the existing hatch step counter also ticks those eggs; a hatched Pokemon goes to the party if there is room, otherwise the PC. N = \_\_\_
+
+### Evolutions and trading
+
+All 457 evolved species, grouped by their easiest evolution method (PokeAPI data). Most need nothing new.
+
+| Method | Species | Examples | Plan | New code? |
+| --- | --- | --- | --- | --- |
+| Level up | 320 | Most | Works as is | No |
+| Stone or item, used from the bag | 74 | Ice Stone, Dawn Stone, Linking Cord | Make every item obtainable (shop or item ball) | Data only |
+| Knows a move | 12 | Mamoswine, Tangrowth | Make sure the move is learnable | Data only |
+| Time of day | 10 | Espeon, Umbreon, Lycanroc | Built in (real-time clock + time conditions) | No |
+| Trade with held item | 9 | Kingdra, Politoed, Milotic | Trade NPC; held items obtainable | Yes: trade NPC |
+| Level + condition | 9 | Goodra (rain), Pangoro (Dark type in party); Malamar is a plain level 30 evolution in the expansion | Check each in the expansion | Check |
+| Friendship | 6 | Crobat, Blissey, Sylveon | Built in | No |
+| Trade | 4 | Conkeldurr, Gigalith | Trade NPC | Yes: trade NPC |
+| Location | 1 | Runerigus | Point its map condition at a Hoenn map | Data only |
+| One-off special | 12 | Shedinja, Kingambit, Gholdengo, Annihilape | Check each in the expansion | Check |
+
+Stones are used from the bag directly on the Pokemon. Held items (Metal Coat, Dragon Scale) are held during the trade. PokeAPI counts classic trade evolutions like Machamp and Gengar under "item" because the Linking Cord also works; those still need the trade NPC or the Linking Cord.
+
+**Trade NPC:** a character stuck with Pokemon that only evolve by trading. He "trades" with you and hands back your exact Pokemon evolved: same IVs, moves and nickname. Implementation idea: the script picks a party member and runs its trade evolution in place, with no real swap.
+
+**Backups:** self-trading over mGBA link, or the expansion's I\_USE\_EVO\_HELD\_ITEMS\_FROM\_BAG setting, which lets held-item evolutions happen from the bag.
+
+### Battle mechanics config
+
+The expansion already defaults every mechanic to the latest generation's behavior. There is no single damage-formula switch: crit rate, crit damage, burn damage and so on are each their own setting, over 200 in `battle.h`, all set to GEN\_LATEST. Plan: keep the defaults and record only what changes.
+
+| Mechanic | Setting | Default | Decision |
+| --- | --- | --- | --- |
+| Fairy type | Always on in the expansion | On | Keep |
+| Physical/special split | B\_PHYSICAL\_SPECIAL\_SPLIT | Latest (split on) | Keep |
+| Damage mechanics | Many B\_\* settings | Latest | Keep |
+| Exp for every Pokemon sent out | B\_SPLIT\_EXP | Latest (each gets full exp) | Keep |
+| Exp Share as a key item (benched Pokemon get a share, battlers get more) | I\_EXP\_SHARE\_ITEM | GEN\_5 (old held item) | Change to GEN\_6 |
+| Exp on catch | B\_EXP\_CATCH | Latest (on) | Keep |
+| Day/night and time of day | OW\_TIMES\_OF\_DAY, OW\_ENABLE\_DNS | On | Keep |
+| Held-item evolutions from the bag | I\_USE\_EVO\_HELD\_ITEMS\_FROM\_BAG | Off | \_\_\_ |
+| Trainer AI | Per-trainer AI flags | Vanilla trainers | Keep until phase 2 |
+
+Trainer AI tiers are defined under Phase 2.
+
+### New content log
+
+Every NPC, item source, event or line of dialogue the hack adds. Add a row whenever a feature needs one.
+
+| Content | Why | Status |
+| --- | --- | --- |
+| Trade NPC | Trade evolutions: hands back your exact Pokemon, evolved | Planned |
+| Egg incubator source | How the player gets the key item: \_\_\_ | Open |
+| Legendary and mythical encounters | Most of the 94 have no Hoenn encounter; each needs a spot, event or story hook | To design per legendary |
+| Regional-form sources | 10 Pokedex entries evolve only from a regional form: Perrserker, Sirfetch'd, Mr. Rime, Cursola, Obstagoon, Runerigus (Galarian), Overqwil, Sneasler, Basculegion (Hisuian / White-Striped), Clodsire (Paldean). Plan: regional tourists trade the regional form for a regular one (Item and form sources tab) | Open |
+| Script-trigger evolutions | Kubfu (scroll towers) and similar need a trigger object placed on a map | Open |
+| Item sources | Evolution items missing in vanilla Hoenn: 39 missing, with a proposed Hoenn spot for each in the Item and form sources tab | Open |
+| Upside-down trick for Malamar | Not needed: the expansion already evolves Inkay at level 30, no flip. Optional joke item that flips the screen | Optional |
+
+## Alternatives considered
+
+| Option | Why not chosen |
+| --- | --- |
+| Plain pret pokeemerald | Only Gens 1 to 3 and old mechanics |
+| FireRed base | Expansion's FRLG support is newer; Emerald has more spots for legendaries (can build FRLG later from the same repo) |
+| Play Emerald Imperium | Difficulty-focused hack; no control over placement, trades or events |
+| Wild slot approach | See the approach table in Wild placement plan |
+
+## Testing
+
+Nothing guarantees zero crashes; the goal is to catch breakage early and cheaply. Three layers, cheapest first:
+
+1. Every change: build succeeds, the coverage checker passes, and the expansion's built-in test suite passes (`make check`, hundreds of automated battle and engine tests).
+2. Every feature: a targeted in-game check. Load a save state near the change, or use the expansion's debug menu to warp and give items, and test only that feature (for example, walk Route 101 and see the new encounters).
+3. Once at the end: a normal playthrough, which is just playing the game.
+
+**Coverage checker** (Python script, proves every species is obtainable)
+
+Built: `tools/coverage_checker/coverage_checker.py`. Baseline on vanilla expansion: **256 / 1,025** obtainable (259 with trade evolutions, 263 adding event-ticket islands). Flags: `--allow-trade-evolutions`, `--include-event-maps`, `--json <file>`.
+
+**Inputs**
+
+- `src/data/wild_encounters.json` (wild species)
+- Map scripts: gifts, static encounters, in-game trades
+- Species evolution data in the repo
+- PokeAPI species CSV (the 1,025 checklist)
+
+**Logic**
+
+1. Seed set S = species from wild, gift, static and trade sources.
+2. Repeat: add every species whose pre-evolution is in S and whose evolution method is marked reachable.
+3. Breeding: for every family with a breedable member in S, add the earlier stages and the family's baby (if its incense is obtainable).
+4. Stop when S stops growing.
+
+**Output:** count obtainable / 1,025, list of missing species, list of species whose only source is a 1% slot.
+
+**Open:** how to parse map scripts (`.inc` / `.pory`) reliably: \_\_\_
+
+## Risks and open questions
+
+**Risks**
+
+- Config changes that alter save structure can break existing saves: back up the .sav first
+- Crowded encounter tables make rare species tedious to find
+- Expansion updates may conflict with local edits: pin a version, update deliberately
+
+**Open questions**
+
+- [ ] Post-game legendaries: respawning statics or something else?
+- [ ] Use the Linking Cord / held-items-from-bag setting, or only the trade NPC?
+
+**Decided**
+
+- Regional forms: out of scope for now (same Pokedex entry)
+- Late-gen species: spread through the whole game
+- Time-of-day encounter tables: built into the expansion (phase 2)
+
+**How much rework each feature needs**
+
+| Feature | Rework |
+| --- | --- |
+| Exp Share as key item | Config change |
+| Day/night, time-of-day evolutions | Built in |
+| Friendship evolutions | Built in |
+| Time-of-day encounter tables | Config change + data |
+| Location evolutions | Data only |
+| Trainer AI tiers | Data only (flags per trainer) |
+| Trade NPC | New script (small) |
+| Egg incubator | New feature (moderate): new save data, hatch hook, menu |
+
+## Milestones
+
+Each milestone is one feature branch.
+
+1. Environment builds vanilla expansion ROM and boots in mGBA (no branch)
+2. Config toggles set (feature/battle-config-CM)
+3. Coverage checker reports the vanilla baseline (feature/coverage-checker-CM)
+4. Placement table to JSON generator (feature/encounter-generator-CM)
+5. Wild placement: every family placed at its level-appropriate stage (feature/wild-placement-CM)
+6. Breeding: Ditto catchable, breeding and hatching verified (feature/breeding-CM)
+7. Egg incubator, optional (feature/egg-incubator-CM)
+8. Trade NPC (feature/trade-npc-CM)
+9. Legendaries and mythicals (feature/legendaries-CM); checker now reports 1,025 / 1,025
+10. Revisit wild spawns: add more second and third stages on later routes as stronger encounters (feature/wild-evolved-stages-CM)
+11. Final playthrough
