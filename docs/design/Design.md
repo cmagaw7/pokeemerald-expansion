@@ -94,18 +94,20 @@ Slot rates and the full area list live in the Placement table tab.
 - Wild level = the area's level band (vanilla levels in the Placement table tab)
 - Stage by level: each species appears at the stage it would normally be at that level. Example: before Gym 7 (levels about 25 to 35), Litten (evolves at 17) appears as Torracat at about 28; Litten itself comes from breeding Torracat
 - Every family appears in the wild at least once; breeding covers earlier stages
-- Starters are wild: one generation's set reachable before each gym (8 gyms + post-game = 9 sets), at the stage that fits the level
+- Starters are wild: one generation's set reachable before each gym (8 gyms + post-game = 9 sets), at the stage that fits the level. Hoenn's set (Treecko, Torchic, Mudkip) is no longer a gift, so it must be placed too
+- Eevee and Emolga need wild spots: as Birch starters they are only one-of-three per save
 - Late-gen species spread across the whole game, not held back
 - Minimum rate for any family's only wild source: \_\_\_ %
 
-### Starter choices (planned: feature/starter-choices-CM)
+### Starter choices (done: feature/starter-choices-CM)
 
-Birch's bag on Route 101 offers **Emolga, Eevee and Pikachu** instead of Treecko, Torchic and Mudkip. My pick: Emolga.
+Birch's bag on Route 101 offers **Emolga, Eevee and Pikachu** (left, middle, right) instead of Treecko, Torchic and Mudkip. My pick: Emolga.
 
 - Where: `src/starter_choose.c`, the Emerald side of the `GRASS_STARTER`, `FIRE_STARTER` and `WATER_STARTER` defines (the FireRed side stays as is). The coverage checker already reads these defines
 - Treecko, Torchic and Mudkip are not lost: they come back through the wild starter sets (Placement rules) like every other generation's starters
 - Rival: the rival's team is picked from which bag slot you chose (VAR\_STARTER\_MON = 0, 1 or 2), and keeps its vanilla Hoenn starter. Example: picking the first slot (now Emolga) still gives the rival Torchic. No story or dialogue change
-- Level: same as vanilla (5)
+- Level: same as vanilla (5). Each has an attacking move by then (Emolga: Thunder Shock, Quick Attack), so the first Zigzagoon battle works
+- One save gets only one starter, so all three also need another source. Pikachu is already wild (Safari Zone); Eevee and Emolga need wild spots in the placement table. The coverage checker currently counts all three starters (and Eevee's evolutions), so it overstates by up to 8 for whichever two you skip
 - If I share the hack later, the three species may change; keep them in one place so that is a three-line edit
 
 **Decided:** the rival keeps vanilla teams. The new trio has no type triangle to counter, and Emolga does not evolve, so a matching rival would be a weak final fight. Revisit with the phase 2 battle revamp.
@@ -189,7 +191,7 @@ Every NPC, item source, event or line of dialogue the hack adds. Add a row whene
 | Content | Why | Status |
 | --- | --- | --- |
 | Trade NPC | Karrablast and Shelmet only (every other trade evolution uses an item from the bag) | On hold until Karrablast and Shelmet are placed |
-| Starter choices | Birch's bag offers Emolga, Eevee and Pikachu instead of Treecko, Torchic and Mudkip | Planned (feature/starter-choices-CM) |
+| Starter choices | Birch's bag offers Emolga, Eevee and Pikachu instead of Treecko, Torchic and Mudkip | Done (feature/starter-choices-CM) |
 | Linking Cord source | Classic trade evolutions without trading | Location: \_\_\_ (Item sources feature) |
 | Egg incubator source | How the player gets the key item: \_\_\_ | Open |
 | Legendary and mythical encounters | Most of the 94 have no Hoenn encounter; each needs a spot, event or story hook | To design per legendary |
