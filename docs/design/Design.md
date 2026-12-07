@@ -215,6 +215,18 @@ Built: `tools/coverage_checker/coverage_checker.py`. Baseline on vanilla expansi
 
 **Open:** how to parse map scripts (`.inc` / `.pory`) reliably: \_\_\_
 
+**Planned: automatic checks at review time** (feature request)
+
+When I approve a branch ("looks good to me"), Claude runs the checks on its own, cheapest first, and stops at the first failure:
+
+1. Build (`make`)
+2. Coverage checker, and report the count
+3. Only if 1 and 2 pass: `make check` (slow, thousands of tests), so a broken build doesn't cost a full test run
+
+Then report pass/fail, and push and merge only if everything passed.
+
+Blocker: `make check` can't run inside Claude's sandbox. The test runner (`tools/mgba-rom-test-hydra`) writes temp ROMs to a hard-coded `/tmp` path, and `/tmp` is read-only there. Options: allow `/tmp` writes in the sandbox settings, or patch the runner to use `$TMPDIR` (has to be re-checked on each expansion update). Until this is resolved, I run `make check` myself.
+
 ## Risks and open questions
 
 **Risks**
@@ -262,3 +274,5 @@ Each milestone is one feature branch.
 9. Legendaries and mythicals (feature/legendaries-CM); checker now reports 1,025 / 1,025
 10. Revisit wild spawns: add more second and third stages on later routes as stronger encounters (feature/wild-evolved-stages-CM)
 11. Final playthrough
+
+Dev tooling, any time: automatic checks at review time (feature/review-checks-CM), see Testing
