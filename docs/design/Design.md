@@ -16,7 +16,7 @@ No official Pokemon game lets one save catch all 1,025 species. This project bui
 
 **Phase 2** (after phase 1 ships; designed separately)
 
-- Battle revamp: trainer teams rebuilt with other-gen Pokemon
+- Battle revamp: trainer teams rebuilt with other-gen Pokemon, including the rival's team to fit the new starters
 - Trainer AI tiers by trainer importance (below)
 - More wild variety: time-of-day encounter tables (built into the expansion) or more slots per table
 
@@ -98,6 +98,18 @@ Slot rates and the full area list live in the Placement table tab.
 - Late-gen species spread across the whole game, not held back
 - Minimum rate for any family's only wild source: \_\_\_ %
 
+### Starter choices (planned: feature/starter-choices-CM)
+
+Birch's bag on Route 101 offers **Emolga, Eevee and Pikachu** instead of Treecko, Torchic and Mudkip. My pick: Emolga.
+
+- Where: `src/starter_choose.c`, the Emerald side of the `GRASS_STARTER`, `FIRE_STARTER` and `WATER_STARTER` defines (the FireRed side stays as is). The coverage checker already reads these defines
+- Treecko, Torchic and Mudkip are not lost: they come back through the wild starter sets (Placement rules) like every other generation's starters
+- Rival: the rival's team is picked from which bag slot you chose (VAR\_STARTER\_MON = 0, 1 or 2), and keeps its vanilla Hoenn starter. Example: picking the first slot (now Emolga) still gives the rival Torchic. No story or dialogue change
+- Level: same as vanilla (5)
+- If I share the hack later, the three species may change; keep them in one place so that is a three-line edit
+
+**Decided:** the rival keeps vanilla teams. The new trio has no type triangle to counter, and Emolga does not evolve, so a matching rival would be a weak final fight. Revisit with the phase 2 battle revamp.
+
 ### Special encounters
 
 **Legendaries and mythicals (94)**
@@ -131,18 +143,18 @@ All 457 evolved species, grouped by their easiest evolution method (PokeAPI data
 | Stone or item, used from the bag | 74 | Ice Stone, Dawn Stone, Linking Cord | Make every item obtainable (shop or item ball) | Data only |
 | Knows a move | 12 | Mamoswine, Tangrowth | Make sure the move is learnable | Data only |
 | Time of day | 10 | Espeon, Umbreon, Lycanroc | Built in (real-time clock + time conditions) | No |
-| Trade with held item | 9 | Kingdra, Politoed, Milotic | Trade NPC; held items obtainable | Yes: trade NPC |
+| Trade with held item | 9 | Kingdra, Politoed, Milotic | Use the item from the bag (I\_USE\_EVO\_HELD\_ITEMS\_FROM\_BAG); item obtainable | No (config) |
 | Level + condition | 9 | Goodra (rain), Pangoro (Dark type in party); Malamar is a plain level 30 evolution in the expansion | Check each in the expansion | Check |
 | Friendship | 6 | Crobat, Blissey, Sylveon | Built in | No |
-| Trade | 4 | Conkeldurr, Gigalith | Trade NPC | Yes: trade NPC |
+| Trade | 4 | Conkeldurr, Gigalith, Escavalier, Accelgor | Linking Cord from the bag; Karrablast and Shelmet only by the trade NPC | Linking Cord: data only. NPC: yes |
 | Location | 1 | Runerigus | Point its map condition at a Hoenn map | Data only |
 | One-off special | 12 | Shedinja, Kingambit, Gholdengo, Annihilape | Check each in the expansion | Check |
 
-Stones are used from the bag directly on the Pokemon. Held items (Metal Coat, Dragon Scale) are held during the trade. PokeAPI counts classic trade evolutions like Machamp and Gengar under "item" because the Linking Cord also works; those still need the trade NPC or the Linking Cord.
+**Decided:** every item evolution is used from the bag, like a stone. Held-item trade evolutions (Metal Coat on Onix, Dragon Scale on Seadra) use I\_USE\_EVO\_HELD\_ITEMS\_FROM\_BAG; the expansion's species data already lists an item-use evolution next to each trade one. Classic trade evolutions (Kadabra, Machoke, Graveler, Haunter, Boldore, Gurdurr, Phantump, Pumpkaboo) use the Linking Cord, which the expansion already supports; it only needs a source in Hoenn. Level-based replacements were considered and rejected: they would mean editing expansion species data, while the Linking Cord needs no code.
 
-**Trade NPC:** a character stuck with Pokemon that only evolve by trading. He "trades" with you and hands back your exact Pokemon evolved: same IVs, moves and nickname. Implementation idea: the script picks a party member and runs its trade evolution in place, with no real swap.
+**Trade NPC (scoped down, on hold):** only Karrablast and Shelmet still need it, because they evolve only when traded for each other and no item covers them. The NPC swaps them and hands back your exact Pokemon evolved: same IVs, moves and nickname. Implementation idea: the script picks a party member and runs its trade evolution in place, with no real swap. On hold until Karrablast and Shelmet are placed in the game.
 
-**Backups:** self-trading over mGBA link, or the expansion's I\_USE\_EVO\_HELD\_ITEMS\_FROM\_BAG setting, which lets held-item evolutions happen from the bag.
+**Backup:** self-trading over mGBA link.
 
 ### Battle mechanics config
 
@@ -154,13 +166,21 @@ The expansion already defaults every mechanic to the latest generation's behavio
 | Physical/special split | B\_PHYSICAL\_SPECIAL\_SPLIT | Latest (split on) | Keep |
 | Damage mechanics | Many B\_\* settings | Latest | Keep |
 | Exp for every Pokemon sent out | B\_SPLIT\_EXP | Latest (each gets full exp) | Keep |
-| Exp Share as a key item (benched Pokemon get a share, battlers get more) | I\_EXP\_SHARE\_ITEM | GEN\_5 (old held item) | Change to GEN\_6 |
+| Exp Share as a key item (benched Pokemon get a share, battlers get more) | I\_EXP\_SHARE\_ITEM, I\_EXP\_SHARE\_FLAG | GEN\_5 (old held item) | **Done:** GEN\_6, on/off stored in FLAG\_UNUSED\_0x264 |
 | Exp on catch | B\_EXP\_CATCH | Latest (on) | Keep |
 | Day/night and time of day | OW\_TIMES\_OF\_DAY, OW\_ENABLE\_DNS | On | Keep |
-| Held-item evolutions from the bag | I\_USE\_EVO\_HELD\_ITEMS\_FROM\_BAG | Off | \_\_\_ |
+| Held-item evolutions from the bag | I\_USE\_EVO\_HELD\_ITEMS\_FROM\_BAG | Off | **Done:** on (Metal Coat, Electirizer and the like work like stones) |
 | Trainer AI | Per-trainer AI flags | Vanilla trainers | Keep until phase 2 |
 
 Trainer AI tiers are defined under Phase 2.
+
+**Flags and vars claimed** (spare save flags this hack uses; check here before taking another)
+
+| Flag | Used for |
+| --- | --- |
+| FLAG\_UNUSED\_0x264 | Exp Share on/off (I\_EXP\_SHARE\_FLAG) |
+
+Using a spare flag does not change the save layout: the flag array is already in the save.
 
 ### New content log
 
@@ -168,12 +188,14 @@ Every NPC, item source, event or line of dialogue the hack adds. Add a row whene
 
 | Content | Why | Status |
 | --- | --- | --- |
-| Trade NPC | Trade evolutions: hands back your exact Pokemon, evolved | Planned |
+| Trade NPC | Karrablast and Shelmet only (every other trade evolution uses an item from the bag) | On hold until Karrablast and Shelmet are placed |
+| Starter choices | Birch's bag offers Emolga, Eevee and Pikachu instead of Treecko, Torchic and Mudkip | Planned (feature/starter-choices-CM) |
+| Linking Cord source | Classic trade evolutions without trading | Location: \_\_\_ (Item sources feature) |
 | Egg incubator source | How the player gets the key item: \_\_\_ | Open |
 | Legendary and mythical encounters | Most of the 94 have no Hoenn encounter; each needs a spot, event or story hook | To design per legendary |
 | Regional-form sources | 10 Pokedex entries evolve only from a regional form: Perrserker, Sirfetch'd, Mr. Rime, Cursola, Obstagoon, Runerigus (Galarian), Overqwil, Sneasler, Basculegion (Hisuian / White-Striped), Clodsire (Paldean). Plan: regional tourists trade the regional form for a regular one (Item and form sources tab) | Open |
 | Script-trigger evolutions | Kubfu (scroll towers) and similar need a trigger object placed on a map | Open |
-| Item sources | Evolution items missing in vanilla Hoenn: 39 missing, with a proposed Hoenn spot for each in the Item and form sources tab | Open |
+| Item sources | Evolution items missing in vanilla Hoenn: 39 missing, with a proposed Hoenn spot for each in the Item and form sources tab | Planned (feature/item-sources-CM); locations still to decide |
 | Upside-down trick for Malamar | Not needed: the expansion already evolves Inkay at level 30, no flip. Optional joke item that flips the screen | Optional |
 
 ## Alternatives considered
@@ -238,13 +260,14 @@ Blocker: `make check` can't run inside Claude's sandbox. The test runner (`tools
 **Open questions**
 
 - [ ] Post-game legendaries: respawning statics or something else?
-- [ ] Use the Linking Cord / held-items-from-bag setting, or only the trade NPC?
 
 **Decided**
 
 - Regional forms: out of scope for now (same Pokedex entry)
 - Late-gen species: spread through the whole game
 - Time-of-day encounter tables: built into the expansion (phase 2)
+- Trade evolutions: held items and the Linking Cord used from the bag; the trade NPC only for Karrablast and Shelmet
+- Rival: keeps vanilla teams with the new starters; revisit in phase 2
 
 **How much rework each feature needs**
 
@@ -256,7 +279,7 @@ Blocker: `make check` can't run inside Claude's sandbox. The test runner (`tools
 | Time-of-day encounter tables | Config change + data |
 | Location evolutions | Data only |
 | Trainer AI tiers | Data only (flags per trainer) |
-| Trade NPC | New script (small) |
+| Trade NPC (Karrablast and Shelmet only) | New script (small) |
 | Egg incubator | New feature (moderate): new save data, hatch hook, menu |
 
 ## Milestones
@@ -266,13 +289,15 @@ Each milestone is one feature branch.
 1. Environment builds vanilla expansion ROM and boots in mGBA (no branch)
 2. Config toggles set (feature/battle-config-CM)
 3. Coverage checker reports the vanilla baseline (feature/coverage-checker-CM)
-4. Placement table to JSON generator (feature/encounter-generator-CM)
-5. Wild placement: every family placed at its level-appropriate stage (feature/wild-placement-CM)
-6. Breeding: Ditto catchable, breeding and hatching verified (feature/breeding-CM)
-7. Egg incubator, optional (feature/egg-incubator-CM)
-8. Trade NPC (feature/trade-npc-CM)
-9. Legendaries and mythicals (feature/legendaries-CM); checker now reports 1,025 / 1,025
-10. Revisit wild spawns: add more second and third stages on later routes as stronger encounters (feature/wild-evolved-stages-CM)
-11. Final playthrough
+4. Starter choices: Emolga, Eevee, Pikachu (feature/starter-choices-CM)
+5. Placement table to JSON generator (feature/encounter-generator-CM)
+6. Wild placement: every family placed at its level-appropriate stage (feature/wild-placement-CM)
+7. Breeding: Ditto catchable, breeding and hatching verified (feature/breeding-CM)
+8. Egg incubator, optional (feature/egg-incubator-CM)
+9. Item sources: every evolution item obtainable, Linking Cord included; locations still to decide, starting from the Item and form sources tab (feature/item-sources-CM)
+10. Trade NPC, Karrablast and Shelmet only; on hold until both are placed (feature/trade-npc-CM)
+11. Legendaries and mythicals (feature/legendaries-CM); checker now reports 1,025 / 1,025
+12. Revisit wild spawns: add more second and third stages on later routes as stronger encounters (feature/wild-evolved-stages-CM)
+13. Final playthrough
 
 Dev tooling, any time: automatic checks at review time (feature/review-checks-CM), see Testing

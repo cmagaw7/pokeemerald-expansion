@@ -24,7 +24,7 @@ The "Hoenn suggestion" column is a proposal to edit. Original-game notes marked 
 | Prism Scale | Milotic (beauty also works) | Gen 5 Unova (approx.) | Route 119 fisherman near the Feebas tiles |
 | Sachet | Aromatisse | Gen 6 Kalos, version exclusive (approx.). ORAS: Battle Resort 32 BP | Lilycove Department Store |
 | Whipped Dream | Slurpuff | Gen 6 Kalos, version exclusive (approx.). ORAS: Battle Resort 32 BP | Lilycove Department Store |
-| Linking Cord | Trade evolutions without trading | Legends: Arceus, Hisui (Space-time distortions, shops) | Hisui tourist (optional; trade NPC covers these) |
+| Linking Cord | Trade evolutions without trading | Legends: Arceus, Hisui (Space-time distortions, shops) | Required now (no trade NPC for these); location \_\_\_ |
 | Peat Block | Ursaluna | Legends: Arceus, Hisui (approx.) | Hisui tourist |
 | Black Augurite | Kleavor | Legends: Arceus, Space-time distortions | Hisui tourist |
 | Sweets (Strawberry, Berry, Love, Star, Clover, Flower, Ribbon) | Alcremie (any one works) | Sword / Shield, Galar (approx.) | Galar tourist |
