@@ -16,7 +16,7 @@ No official Pokemon game lets one save catch all 1,025 species. This project bui
 
 **Phase 2** (after phase 1 ships; designed separately)
 
-- Battle revamp: trainer teams rebuilt with other-gen Pokemon
+- Battle revamp: trainer teams rebuilt with other-gen Pokemon, including the rival's team to fit the new starters
 - Trainer AI tiers by trainer importance (below)
 - More wild variety: time-of-day encounter tables (built into the expansion) or more slots per table
 
@@ -108,7 +108,7 @@ Birch's bag on Route 101 offers **Emolga, Eevee and Pikachu** instead of Treecko
 - Level: same as vanilla (5)
 - If I share the hack later, the three species may change; keep them in one place so that is a three-line edit
 
-**Open:** should the rival's starter change to match the new trio? \_\_\_
+**Decided:** the rival keeps vanilla teams. The new trio has no type triangle to counter, and Emolga does not evolve, so a matching rival would be a weak final fight. Revisit with the phase 2 battle revamp.
 
 ### Special encounters
 
@@ -267,6 +267,7 @@ Blocker: `make check` can't run inside Claude's sandbox. The test runner (`tools
 - Late-gen species: spread through the whole game
 - Time-of-day encounter tables: built into the expansion (phase 2)
 - Trade evolutions: held items and the Linking Cord used from the bag; the trade NPC only for Karrablast and Shelmet
+- Rival: keeps vanilla teams with the new starters; revisit in phase 2
 
 **How much rework each feature needs**
 
