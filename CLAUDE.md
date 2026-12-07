@@ -16,7 +16,7 @@ Read the relevant doc before starting a milestone. If a decision isn't in the do
 ## Commands
 
 - Build: `make -j$(nproc)` produces `pokeemerald.gba`
-- Engine tests: `make check`
+- Engine tests: `make check` (slow; only for branches that touch the ROM, see "Does a branch touch the ROM?" in Design.md Testing)
 - Coverage: `python3 tools/coverage_checker/coverage_checker.py` (add `--allow-trade-evolutions` once the trade NPC exists). Run it after any change to encounters, gifts, trades, items or evolutions, and report the new count.
 
 ## Rules
@@ -32,7 +32,7 @@ Read the relevant doc before starting a milestone. If a decision isn't in the do
 
 - One feature per branch: `feature/<description>-CM`, bugfixes `bugfix/<description>-CM`. Branch names match the milestones in Design.md.
 - Commit small but meaningful steps.
-- A feature isn't done until: the ROM builds, `make check` passes, the coverage checker runs, and I've given a targeted in-game check a pass.
+- A feature isn't done until: the ROM builds and the coverage checker runs. If the branch touches the ROM, also: `make check` passes and I've given a targeted in-game check a pass. Docs- and tool-only branches skip those two.
 - I like working through logic with hints; explain the why with concrete examples, briefly.
 
 ## Code style

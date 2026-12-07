@@ -51,7 +51,7 @@ No official Pokemon game lets one save catch all 1,025 species. This project bui
 Each requirement is testable; the Testing section says how.
 
 - [ ] Coverage checker reports 1,025 / 1,025 obtainable
-- [ ] Every milestone: the ROM builds, the expansion's test suite passes (`make check`), and the changed feature works in a targeted in-game check
+- [ ] Every milestone: the ROM builds and the coverage checker runs; if the branch touches the ROM (see Testing), the expansion's test suite passes (`make check`) and the changed feature works in a targeted in-game check
 - [ ] Before calling the project done: one normal playthrough to the Champion
 
 ## Design
@@ -211,9 +211,17 @@ Every NPC, item source, event or line of dialogue the hack adds. Add a row whene
 
 Nothing guarantees zero crashes; the goal is to catch breakage early and cheaply. Three layers, cheapest first:
 
-1. Every change: build succeeds, the coverage checker passes, and the expansion's built-in test suite passes (`make check`, hundreds of automated battle and engine tests).
-2. Every feature: a targeted in-game check. Load a save state near the change, or use the expansion's debug menu to warp and give items, and test only that feature (for example, walk Route 101 and see the new encounters).
+1. Every change: build succeeds and the coverage checker runs. If the change touches the ROM, the expansion's built-in test suite also passes (`make check`, thousands of automated battle and engine tests; slow).
+2. Every feature that touches the ROM: a targeted in-game check. Load a save state near the change, or use the expansion's debug menu to warp and give items, and test only that feature (for example, walk Route 101 and see the new encounters).
 3. Once at the end: a normal playthrough, which is just playing the game.
+
+**Does a branch touch the ROM?** It does not only when every changed file is in this list; anything else counts as touching the ROM. Check with `git diff --name-only master...HEAD`.
+
+- `docs/`, and Markdown files anywhere (`*.md`)
+- Our own Python tools: `tools/coverage_checker/` (later also the encounter generator)
+- `play.sh`, `.gitignore`, `.claude/`
+
+Why a list of safe files rather than a list of ROM folders: most of the repo ends up in the ROM (`src/`, `include/`, `data/`, `graphics/`, `sound/`, the Makefile, and even C tools in `tools/` such as `gbagfx` that convert assets during the build). If in doubt, run the tests. Example: a branch that only edits `coverage_checker.py` and `Design.md` skips `make check`; a branch that changes one line in `include/config/item.h` runs it.
 
 **Coverage checker** (Python script, proves every species is obtainable)
 
@@ -244,7 +252,7 @@ When I approve a branch ("looks good to me"), Claude runs the checks on its own,
 
 1. Build (`make`)
 2. Coverage checker, and report the count
-3. Only if 1 and 2 pass: `make check` (slow, thousands of tests), so a broken build doesn't cost a full test run
+3. Only if the branch touches the ROM (Testing: "Does a branch touch the ROM?") and 1 and 2 passed: `make check` (slow, thousands of tests). A broken build or a docs-only branch doesn't cost a full test run
 
 Then report pass/fail, and push and merge only if everything passed.
 
