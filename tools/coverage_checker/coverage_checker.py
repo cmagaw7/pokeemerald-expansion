@@ -7,9 +7,11 @@ Sources it understands:
     * Wild encounters in src/data/wild_encounters.json (Hoenn maps only)
     * Gift, egg and static encounters in Hoenn map scripts
       (givemon, giveegg, setwildbattle, seteventmon)
-    * In-game trades in src/data/trade.h
+    * In-game trades in src/data/trade.h that a Hoenn map script runs
     * The Latias / Latios roamer
     * Evolution data in src/data/pokemon/species_info/*.h
+    * Items: Hoenn map items, gifts and marts, shared Emerald scripts, and
+      items held by catchable wild Pokemon (taken with Thief or Covet)
     * Breeding at the Day Care (earlier stages of any breedable family member)
 
 Run from the repo root:
@@ -34,6 +36,9 @@ EVENT_TICKET_MAP_PREFIXES: tuple[str, ...] = (
     "NavelRock",
     "SouthernIsland",
 )
+
+# Shared scripts that are not Emerald item sources: the debug menu and FireRed-only scripts (*_frlg.inc).
+EXCLUDED_SHARED_SCRIPT_NAMES: tuple[str, ...] = ("debug.inc",)
 
 SCRIPT_SPECIES_PATTERN: re.Pattern[str] = re.compile(
     r"^\s*(givemon|giveegg|setwildbattle|seteventmon)\s+(SPECIES_\w+)", re.MULTILINE
@@ -63,6 +68,7 @@ class SpeciesInfo:
     egg_groups: list[str]
     gender_ratio: str
     evolutions: list[Evolution]
+    wild_held_items: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -151,6 +157,7 @@ def parse_species_info(repo_root: Path, dex_numbers: dict[str, int]) -> dict[str
                     evolution: Evolution | None = parse_evolution_entry(entry_text)
                     if evolution is not None:
                         evolutions.append(evolution)
+            wild_held_items: list[str] = re.findall(r"\.item(?:Common|Rare)\s*=\s*(ITEM_\w+)", block)
             species_constant: str = block_match.group(1)
             species_by_constant[species_constant] = SpeciesInfo(
                 species_constant=species_constant,
@@ -158,6 +165,7 @@ def parse_species_info(repo_root: Path, dex_numbers: dict[str, int]) -> dict[str
                 egg_groups=egg_groups,
                 gender_ratio=gender_match.group(1).strip() if gender_match else "",
                 evolutions=evolutions,
+                wild_held_items=wild_held_items,
             )
     return species_by_constant
 
@@ -181,9 +189,72 @@ def collect_obtainable_items(repo_root: Path, hoenn_maps: dict[str, Path]) -> se
         for script_path in list(map_folder.glob("*.inc")) + list(map_folder.glob("*.pory")):
             items.update(ITEM_SOURCE_PATTERN.findall(script_path.read_text()))
     for script_path in (repo_root / "data/scripts").glob("*.inc"):
+        if script_path.stem.endswith("_frlg") or script_path.name in EXCLUDED_SHARED_SCRIPT_NAMES:
+            continue
         items.update(ITEM_SOURCE_PATTERN.findall(script_path.read_text()))
     items.discard("ITEM_NONE")
     return items
+
+
+def collect_wild_held_items(species_by_constant: dict[str, SpeciesInfo], wild_species: set[str]) -> dict[str, str]:
+    """Map each item a catchable wild Pokemon can hold to one species that holds it.
+
+    Example: wild Skarmory on Route 113 can hold a Metal Coat, so the Metal Coat counts
+    as obtainable (by catching one or using Thief) even with no item ball for it.
+    """
+    holder_by_item: dict[str, str] = {}
+    for species_constant in sorted(wild_species):
+        species: SpeciesInfo | None = species_by_constant.get(species_constant)
+        if species is None:
+            continue
+        for item_constant in species.wild_held_items:
+            if item_constant != "ITEM_NONE":
+                holder_by_item.setdefault(item_constant, species_constant)
+    return holder_by_item
+
+
+def drop_firered_branches(text: str) -> str:
+    """Keep only the Emerald side of '#if defined(FIRERED) ... #else ... #endif' blocks."""
+    kept_lines: list[str] = []
+    in_firered_branch: bool = False
+    for line in text.splitlines():
+        stripped_line: str = line.strip()
+        if stripped_line.startswith("#if defined(FIRERED)"):
+            in_firered_branch = True
+            continue
+        if in_firered_branch and stripped_line.startswith(("#else", "#endif")):
+            in_firered_branch = False
+            continue
+        if not in_firered_branch:
+            kept_lines.append(line)
+    return "\n".join(kept_lines)
+
+
+def collect_hoenn_trades(repo_root: Path, hoenn_maps: dict[str, Path]) -> dict[str, str]:
+    """Map each species received in an in-game trade to its trade id, for trades a Hoenn map runs.
+
+    src/data/trade.h holds both games' trades; only the ones a Hoenn map script
+    names (for example INGAME_TRADE_MEOWTH at the Battle Frontier) exist in Emerald.
+    """
+    trades_used_in_hoenn: set[str] = set()
+    for map_folder in hoenn_maps.values():
+        for script_path in list(map_folder.glob("*.inc")) + list(map_folder.glob("*.pory")):
+            trades_used_in_hoenn.update(re.findall(r"\bINGAME_TRADE_\w+", script_path.read_text()))
+    trade_text: str = drop_firered_branches((repo_root / "src/data/trade.h").read_text())
+    trade_table_start: int = trade_text.index("sIngameTrades[]")
+    trade_table_text: str = trade_text[trade_table_start : trade_text.index("\n};", trade_table_start)]
+    trade_matches: list[re.Match[str]] = list(re.finditer(r"\[(INGAME_TRADE_\w+)\]\s*=", trade_table_text))
+    trade_id_by_species: dict[str, str] = {}
+    for trade_index, trade_match in enumerate(trade_matches):
+        trade_id: str = trade_match.group(1)
+        if trade_id not in trades_used_in_hoenn:
+            continue
+        entry_end: int = trade_matches[trade_index + 1].start() if trade_index + 1 < len(trade_matches) else len(trade_table_text)
+        entry_text: str = trade_table_text[trade_match.end() : entry_end]
+        species_match: re.Match[str] | None = re.search(r"\.species\s*=\s*(SPECIES_\w+)", entry_text)
+        if species_match is not None:
+            trade_id_by_species.setdefault(species_match.group(1), trade_id)
+    return trade_id_by_species
 
 
 def wild_rate_lookup(repo_root: Path, hoenn_maps: dict[str, Path]) -> dict[str, tuple[int, str]]:
@@ -218,9 +289,8 @@ def collect_script_sources(repo_root: Path, hoenn_maps: dict[str, Path], include
             for command, species_constant in SCRIPT_SPECIES_PATTERN.findall(script_path.read_text()):
                 kind: str = "event ticket" if is_event_map else ("gift" if command in ("givemon", "giveegg") else "static")
                 sources.setdefault(species_constant, SourceRecord(kind=kind, detail=f"{command} in {map_folder.name}"))
-    trade_text: str = (repo_root / "src/data/trade.h").read_text()
-    for species_constant in re.findall(r"\.species\s*=\s*(SPECIES_\w+)", trade_text):
-        sources.setdefault(species_constant, SourceRecord(kind="in-game trade", detail="src/data/trade.h"))
+    for species_constant, trade_id in collect_hoenn_trades(repo_root, hoenn_maps).items():
+        sources.setdefault(species_constant, SourceRecord(kind="in-game trade", detail=trade_id))
     for species_constant in re.findall(r"TryAddRoamer\((SPECIES_\w+)", (repo_root / "src/roamer.c").read_text()):
         sources.setdefault(species_constant, SourceRecord(kind="roamer", detail="src/roamer.c"))
     # Starter choice: the Emerald side of each "IS_FRLG ? kanto : hoenn" define.
@@ -384,6 +454,10 @@ def main() -> int:
     used_triggers: set[str] = set(re.findall(r"EVO_TRIGGER_\w+", "".join(p.read_text() for p in (repo_root / "data").rglob("*.inc"))))
     wild_best: dict[str, tuple[int, str]] = wild_rate_lookup(repo_root, hoenn_maps)
 
+    holder_by_wild_held_item: dict[str, str] = collect_wild_held_items(species_by_constant, set(wild_best))
+    wild_held_only_items: list[str] = sorted(set(holder_by_wild_held_item) - items)
+    items.update(holder_by_wild_held_item)
+
     seed_sources: dict[str, SourceRecord] = {
         species_constant: SourceRecord(kind="wild", detail=f"{rate}% {location}")
         for species_constant, (rate, location) in wild_best.items()
@@ -429,6 +503,8 @@ def main() -> int:
     print(f"\nNo source at all ({len(no_source)}):")
     print("  " + ", ".join(label(dex) for dex in no_source))
     print(f"\nOnly source is a 1% wild slot ({len(rare_only)}): " + ", ".join(sorted(rare_only)))
+    print(f"\nItems whose only source is a wild Pokemon's held item ({len(wild_held_only_items)}): "
+          + ", ".join(f"{item} ({holder_by_wild_held_item[item]})" for item in wild_held_only_items))
 
     if arguments.json:
         arguments.json.write_text(json.dumps({
@@ -436,6 +512,7 @@ def main() -> int:
             "sources": {label(dex): vars(record) for dex, record in sorted(dex_source.items())},
             "blocked": {label(dex): sorted(reasons) for dex, reasons in sorted(dex_blocked.items())},
             "no_source": [label(dex) for dex in no_source],
+            "wild_held_only_items": {item: holder_by_wild_held_item[item] for item in wild_held_only_items},
         }, indent=2))
     return 0 if not missing else 1
 
