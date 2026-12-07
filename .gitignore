@@ -71,3 +71,7 @@ tools/aif2pcm/aif2pcm
 __pycache__
 .map_version
 memory
+
+# Emulator saves and save states
+*.sav
+*.ss[0-9]
