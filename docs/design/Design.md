@@ -97,7 +97,23 @@ Slot rates and the full area list live in the Placement table tab.
 - Starters are wild: one generation's set reachable before each gym (8 gyms + post-game = 9 sets), at the stage that fits the level. Hoenn's set (Treecko, Torchic, Mudkip) is no longer a gift, so it must be placed too
 - Eevee and Emolga need wild spots: as Birch starters they are only one-of-three per save
 - Late-gen species spread across the whole game, not held back
-- Minimum rate for any family's only wild source: \_\_\_ %
+- Minimum rate for any family's only wild source: **4%** (one 4% land slot, or better)
+
+**Placement model (decided).** Built from an analysis of vanilla Emerald's encounters, so new families feel like vanilla ones. Strength is base stat total (BST).
+
+- Vanilla species stay as anchors: in every table it appears in, a vanilla species keeps its most common slot, so it is still found in every area it was in. Its other slots go to new families. Example: Route 101 had Wurmple in 5 slots; it keeps one 20% slot. With 1 slot each, vanilla species make up about 45% of grass encounters. Keeping 2 slots (about 69%) pushed most new families past Badge 6 and put far more outside their biome
+- A vanilla family whose best chance anywhere is under 4% (the 1% hunts) keeps that spot and gets a second spot at 4% or more
+- Strength ceiling by unlock point: Start 300, Badges 1 to 2: 405, Badge 3 on: 505. Vanilla never puts anything above 505 in the wild; above 505 is allowed only in rare slots (5% and under) from Badge 8 on
+- Target strength by unlock point (median of what is placed): Start 230, Badge 1 280, Badge 2 320, Badge 3 330, Badge 4 335, Badge 5 360, Badge 6 370, Badge 7 380, Badge 8 420, post-game 430. Rarer slots aim higher: common +0, uncommon (10%) +20, rare (5%) +80, very rare (4% and under) +130
+- Stage by level counts only pure level-up evolutions (gender, time of day or weather splits are fine; friendship, moves or items are not)
+- Type fits the area's biome (forest, cave, sea and so on; Fire also fits grassland). Water types go in water slots unless the area suits them; surf and fishing take Water types only, Rock Smash only Rock, Ground or Steel
+- Starter sets: in generation order, Kanto before Gym 1 through Paldea before the Elite Four. Set k sits in a rare slot reachable after gym k-2 and before gym k. Starters stop at their middle stage, at the area's level: Sprigatito appears as a level 38 Floragato and evolves on its next level-up. Starters may sit outside their biome (Mudkip in grass is fine)
+- One wild spot per new family for now. Leftover slots stay vanilla
+- Not used as an only source: Mirage Tower (it disappears) and Route 130's grass (Mirage Island, a rare daily roll)
+- Hand-placed: Dhelmise on Mt. Pyre 6F (517, over the ceiling but it fits a graveyard), Skwovet line on Route 120
+- Paradox Pokemon and Ultra Beasts are not wild (see Special encounters)
+
+The draft placer applies these rules and writes the Placement table (feature/wild-placement-CM). The first draft placed all 330 families that needed a spot: 2 outside their biome (Eldegoss, Snorlax; accepted) and 14 above 505.
 
 ### Starter choices (done: feature/starter-choices-CM)
 
@@ -122,6 +138,13 @@ Birch's bag on Route 101 offers **Emolga, Eevee and Pikachu** (left, middle, rig
 |  |  |  |  |  |
 
 **Post-game legendaries:** undecided. One option: static encounters that respawn after beating the Elite Four.
+
+**Paradox Pokemon and Ultra Beasts (31 species)** are not wild; they belong to the legendaries milestone. In their own games, Ultra Beasts are one-time post-game encounters (Ultra Sun and Ultra Moon add repeatable ones through Ultra Wormholes; Poipole is a gift), and paradox Pokemon live only in Area Zero, the endgame crater (the six DLC ones are one-time encounters). Species: Nihilego, Buzzwole, Pheromosa, Xurkitree, Celesteela, Kartana, Guzzlord, Poipole, Naganadel, Stakataka, Blacephalon, Great Tusk, Scream Tail, Brute Bonnet, Flutter Mane, Slither Wing, Sandy Shocks, Iron Treads, Iron Bundle, Iron Hands, Iron Jugulis, Iron Moth, Iron Thorns, Roaring Moon, Iron Valiant, Walking Wake, Iron Leaves, Gouging Fire, Raging Bolt, Iron Boulder, Iron Crown.
+
+**Future feature: a spawn method for species with no place to live** (legendaries without a vanilla spot, Ultra Beasts, paradox Pokemon). Ideas, undecided:
+
+- Random overworld spawn: a small chance, each time you enter a new area, that one appears somewhere in it
+- A device (for example at the Game Corner) that costs 10,000 coins and makes one appear
 
 **Shinies:** every species has shiny sprites. **Decided:** base odds raised from 8 in 65,536 (1 in 8,192, vanilla Gen 3) to 64 in 65,536 (**1 in 1,024**) so shinies show up in normal play; `SHINY_ODDS` in `include/constants/pokemon.h` (no config switch exists). May be tuned later. Applies to wild Pokemon, eggs, gifts and starters; trainer Pokemon are never randomly shiny (only if their party entry says `Shiny: Yes`). The Shiny Charm adds 2 extra rolls on top. Changing the odds mid-save does not change the save layout, but flips the shininess of a few existing Pokemon (about 7 in 1,024 when going from 8 to 64), because each Pokemon stores shininess relative to the threshold. The starter preview shows normal colors; a shiny starter only shows when it is sent out. Static legendaries can be shiny hunted by resetting to a save state before the encounter, so hunting never blocks catching.
 
@@ -221,7 +244,7 @@ Nothing guarantees zero crashes; the goal is to catch breakage early and cheaply
 **Does a branch touch the ROM?** It does not only when every changed file is in this list; anything else counts as touching the ROM. Check with `git diff --name-only master...HEAD`.
 
 - `docs/`, and Markdown files anywhere (`*.md`)
-- Our own Python tools: `tools/coverage_checker/` (later also the encounter generator)
+- Our own Python tools: `tools/coverage_checker/`, `tools/placement/` (the generator script itself; the `wild_encounters.json` it writes is ROM)
 - `play.sh`, `.gitignore`, `.claude/`
 
 Why a list of safe files rather than a list of ROM folders: most of the repo ends up in the ROM (`src/`, `include/`, `data/`, `graphics/`, `sound/`, the Makefile, and even C tools in `tools/` such as `gbagfx` that convert assets during the build). If in doubt, run the tests. Example: a branch that only edits `coverage_checker.py` and `Design.md` skips `make check`; a branch that changes one line in `include/config/item.h` runs it.
@@ -272,6 +295,7 @@ Blocker: `make check` can't run inside Claude's sandbox. The test runner (`tools
 **Open questions**
 
 - [ ] Post-game legendaries: respawning statics or something else?
+- [ ] Spawn method for species with no home (random overworld spawn, coin device, other)?
 
 **Decided**
 
@@ -280,6 +304,8 @@ Blocker: `make check` can't run inside Claude's sandbox. The test runner (`tools
 - Time-of-day encounter tables: built into the expansion (phase 2)
 - Trade evolutions: held items and the Linking Cord used from the bag; the trade NPC only for Karrablast and Shelmet
 - Rival: keeps vanilla teams with the new starters; revisit in phase 2
+- Wild placement model: see Placement model (vanilla anchors keep 1 grass slot, 4% minimum, generation-order starters at their middle stage, one spot per family)
+- Paradox Pokemon and Ultra Beasts: special encounters, not wild
 
 **How much rework each feature needs**
 
@@ -302,13 +328,13 @@ Each milestone is one feature branch.
 2. Config toggles set (feature/battle-config-CM)
 3. Coverage checker reports the vanilla baseline (feature/coverage-checker-CM)
 4. Starter choices: Emolga, Eevee, Pikachu (feature/starter-choices-CM)
-5. Placement table to JSON generator (feature/encounter-generator-CM)
+5. Placement table to JSON generator (feature/encounter-generator-CM): `tools/placement/generate_encounters.py`; the table now holds vanilla species and regenerates the JSON unchanged
 6. Wild placement: every family placed at its level-appropriate stage (feature/wild-placement-CM)
 7. Breeding: Ditto catchable, breeding and hatching verified (feature/breeding-CM)
 8. Egg incubator, optional (feature/egg-incubator-CM)
 9. Item sources: every evolution item obtainable, Linking Cord included; locations still to decide, starting from the Item and form sources tab (feature/item-sources-CM)
 10. Trade NPC, Karrablast and Shelmet only; on hold until both are placed (feature/trade-npc-CM)
-11. Legendaries and mythicals (feature/legendaries-CM); checker now reports 1,025 / 1,025
+11. Legendaries and mythicals, plus the 31 paradox Pokemon and Ultra Beasts, and possibly the new spawn method (feature/legendaries-CM); checker now reports 1,025 / 1,025
 12. Revisit wild spawns: add more second and third stages on later routes as stronger encounters (feature/wild-evolved-stages-CM)
 13. Final playthrough
 
