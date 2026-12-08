@@ -50,7 +50,10 @@ Evolution stones are used up, and vanilla Hoenn has only 3 each of Fire, Water, 
 
 Moon and Sun Stones are fine: Pickup finds them without limit. Leafeon, Glaceon, Magnezone, Probopass and Vikavolt evolve by location instead.
 
-Fix still to decide (part of feature/item-sources-CM): \_\_\_
+Fix (decided): sell the four stones in a shop (part of feature/item-sources-CM). The coverage checker counts mart items as unlimited, so it confirms the fix on its own. Still to decide:
+
+- Which shop: \_\_\_ (Lilycove Department Store fits; it already sells evolution-related items in this plan)
+- From when: \_\_\_. The shop's location sets the timing: a stone bought before Gym 1 means an early Arcanine or Starmie, which makes the early game easy. Lilycove opens at Badge 6 (Placement table)
 
 ## Regional tourists
 

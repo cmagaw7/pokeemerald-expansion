@@ -214,6 +214,7 @@ The expansion already defaults every mechanic to the latest generation's behavio
 | Held-item evolutions from the bag | I\_USE\_EVO\_HELD\_ITEMS\_FROM\_BAG | Off | **Done:** on (Metal Coat, Electirizer and the like work like stones) |
 | Trainer AI | Per-trainer AI flags | Vanilla trainers | Keep until phase 2 |
 | Shiny odds | SHINY\_ODDS (constant, not a config) | 8 (1 in 8,192) | **Done:** 64 (1 in 1,024) |
+| Reusable TMs (a TM is not used up, as in Gens 5 to 8) | I\_REUSABLE\_TMS (`include/config/item.h`) | FALSE | **Planned:** TRUE (feature/reusable-tms-CM). With hundreds of species, one TM should teach every one of them. Only item data changes, not the save layout. Side effect: the Move Relearner can also reteach TM moves |
 
 Trainer AI tiers are defined under Phase 2.
 
@@ -330,12 +331,16 @@ Blocker: `make check` can't run inside Claude's sandbox. The test runner (`tools
 - Rival: keeps vanilla teams with the new starters; revisit in phase 2
 - Wild placement model: see Placement model (vanilla anchors keep 1 grass slot, 4% minimum, generation-order starters at their middle stage, one spot per family)
 - Paradox Pokemon and Ultra Beasts: special encounters, not wild
+- Evolution stones: Fire, Water, Thunder and Leaf Stones are sold in a shop, so every species that needs one can get one (vanilla has only 3 of each). Which shop and from when: see Item and form sources
+- TMs: reusable (I\_REUSABLE\_TMS), see Battle mechanics config
 
 **How much rework each feature needs**
 
 | Feature | Rework |
 | --- | --- |
 | Exp Share as key item | Config change |
+| Reusable TMs | Config change |
+| Evolution stones in a shop | Data only (mart list) |
 | Day/night, time-of-day evolutions | Built in |
 | Friendship evolutions | Built in |
 | Time-of-day encounter tables | Config change + data |
@@ -356,11 +361,13 @@ Each milestone is one feature branch.
 6. Wild placement: every family placed at its level-appropriate stage (feature/wild-placement-CM): `tools/placement/place_families.py`, see Placement model
 7. Breeding: Ditto catchable, breeding and hatching verified (feature/breeding-CM)
 8. Egg incubator, optional (feature/egg-incubator-CM)
-9. Item sources: every evolution item obtainable, Linking Cord included; locations still to decide, starting from the Item and form sources tab (feature/item-sources-CM)
+9. Item sources: every evolution item obtainable, Linking Cord included, and the four evolution stones sold in a shop; locations still to decide, starting from the Item and form sources tab (feature/item-sources-CM)
 10. Trade NPC, Karrablast and Shelmet only; on hold until both are placed (feature/trade-npc-CM)
 11. Legendaries and mythicals, plus the 31 paradox Pokemon and Ultra Beasts, and possibly the new spawn method (feature/legendaries-CM); checker now reports 1,025 / 1,025
 12. Revisit wild spawns: add more second and third stages on later routes as stronger encounters (feature/wild-evolved-stages-CM)
 13. Pokedex app outside the game (feature/pokedex-app-CM), see Pokedex app
 14. Final playthrough
+
+Small config changes, any time: reusable TMs (feature/reusable-tms-CM), see Battle mechanics config
 
 Dev tooling, any time: automatic checks at review time (feature/review-checks-CM), see Testing
