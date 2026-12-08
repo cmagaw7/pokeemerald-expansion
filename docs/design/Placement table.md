@@ -121,7 +121,7 @@ Generate the JSON after editing: `python3 tools/placement/generate_encounters.py
 | Victory Road 1F | Badge 8 | 36-40 | Golbat, Hariyama, Lairon, Loudred, Zubat, Makuhita, Golbat, Hariyama, Aron, Whismur, Aron, Whismur | none | none | none |
 | Victory Road B1F | Badge 8 | 38-42 | Golbat, Hariyama, Lairon, Lairon, Golbat, Hariyama, Golbat, Hariyama, Lairon, Mawile, Lairon, Mawile | none | none | Graveler, Geodude, Graveler, Graveler, Graveler |
 | Victory Road B2F | Badge 8 | 40-44 | Golbat, Sableye, Lairon, Lairon, Golbat, Sableye, Golbat, Sableye, Lairon, Mawile, Lairon, Mawile | Golbat, Golbat, Golbat, Golbat, Golbat | Magikarp, Goldeen / Magikarp, Goldeen, Barboach / Barboach, Barboach, Whiscash, Whiscash, Whiscash | none |
-| Altering Cave | Post-game | 6-16 | Smeargle, Smeargle, Smeargle, Smeargle, Smeargle, Smeargle, Smeargle, Smeargle, Smeargle, Smeargle, Smeargle, Smeargle | none | none | none |
+| Altering Cave | Post-game | 6-16 | Zubat, Zubat, Zubat, Zubat, Zubat, Zubat, Zubat, Zubat, Zubat, Zubat, Zubat, Zubat | none | none | none |
 | Artisan Cave 1F | Post-game | 40-50 | Smeargle, Smeargle, Smeargle, Smeargle, Smeargle, Smeargle, Smeargle, Smeargle, Smeargle, Smeargle, Smeargle, Smeargle | none | none | none |
 | Artisan Cave B1F | Post-game | 40-50 | Smeargle, Smeargle, Smeargle, Smeargle, Smeargle, Smeargle, Smeargle, Smeargle, Smeargle, Smeargle, Smeargle, Smeargle | none | none | none |
 | Desert Underpass | Post-game | 35-45 | Ditto, Whismur, Ditto, Loudred, Ditto, Whismur, Loudred, Ditto, Whismur, Ditto, Loudred, Ditto | none | none | none |
