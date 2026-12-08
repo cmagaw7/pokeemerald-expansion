@@ -13,12 +13,14 @@ No official Pokemon game lets one save catch all 1,025 species. This project bui
 - Every species (Gens 1 to 9) obtainable in one save, no outside trading
 - Modern mechanics: Fairy type, physical/special split, modern Exp Share (smarter trainer AI in phase 2)
 - One-click launch from a desktop icon
+- A custom Pokedex app outside the game (see Pokedex app)
 
 **Phase 2** (after phase 1 ships; designed separately)
 
 - Battle revamp: trainer teams rebuilt with other-gen Pokemon, including the rival's team to fit the new starters
 - Trainer AI tiers by trainer importance (below)
-- More wild variety: time-of-day encounter tables (built into the expansion) or more slots per table
+- More wild variety: time-of-day encounter tables (built into the expansion) or more slots per table. This also fixes the grass shortage: about 80 grassland families (Rattata, Meowth, Patrat...) only fit in 1 or 2 areas because Hoenn has 228 suitable grass slots
+- Fossil rework: non-Hoenn fossil Pokemon (Omanyte, Kabuto, Aerodactyl, Cranidos, Shieldon, Tirtouga, Archen, Tyrunt, Amaura, and Galar's Dracozolt, Arctozolt, Dracovish, Arctovish) come from revived fossils instead of the wild. Phase 1 places them as wild Pokemon
 
 **Trainer AI tiers.** The expansion ships about 38 individual AI flags, each one behavior, plus a few preset bundles. Its "Smart" preset already includes knowing your moves, abilities and items, so phase 2 defines its own tiers from the flags:
 
@@ -101,19 +103,34 @@ Slot rates and the full area list live in the Placement table tab.
 
 **Placement model (decided).** Built from an analysis of vanilla Emerald's encounters, so new families feel like vanilla ones. Strength is base stat total (BST).
 
-- Vanilla species stay as anchors: in every table it appears in, a vanilla species keeps its most common slot, so it is still found in every area it was in. Its other slots go to new families. Example: Route 101 had Wurmple in 5 slots; it keeps one 20% slot. With 1 slot each, vanilla species make up about 45% of grass encounters. Keeping 2 slots (about 69%) pushed most new families past Badge 6 and put far more outside their biome
+- Vanilla families stay as anchors, in at most 4 areas each, spread over the game (the first area, the last, and evenly between). In each of those areas a vanilla species keeps its most common slot; its other slots go to new families. Example: Route 101 had Wurmple in 5 slots; it keeps one 20% slot. Zubat no longer fills every cave (it was in 23 areas)
 - A vanilla family whose best chance anywhere is under 4% (the 1% hunts) keeps that spot and gets a second spot at 4% or more
 - Strength ceiling by unlock point: Start 300, Badges 1 to 2: 405, Badge 3 on: 505. Vanilla never puts anything above 505 in the wild; above 505 is allowed only in rare slots (5% and under) from Badge 8 on
 - Target strength by unlock point (median of what is placed): Start 230, Badge 1 280, Badge 2 320, Badge 3 330, Badge 4 335, Badge 5 360, Badge 6 370, Badge 7 380, Badge 8 420, post-game 430. Rarer slots aim higher: common +0, uncommon (10%) +20, rare (5%) +80, very rare (4% and under) +130
 - Stage by level counts only pure level-up evolutions (gender, time of day or weather splits are fine; friendship, moves or items are not)
 - Type fits the area's biome (forest, cave, sea and so on; Fire also fits grassland). Water types go in water slots unless the area suits them; surf and fishing take Water types only, Rock Smash only Rock, Ground or Steel
 - Starter sets: in generation order, Kanto before Gym 1 through Paldea before the Elite Four. Set k sits in a rare slot reachable after gym k-2 and before gym k. Starters stop at their middle stage, at the area's level: Sprigatito appears as a level 38 Floragato and evolves on its next level-up. Starters may sit outside their biome (Mudkip in grass is fine)
-- One wild spot per new family for now. Leftover slots stay vanilla
+- Every family gets 3 to 4 areas where there is room: first one spot of 4% or more for each family that needs it, then leftover slots go to families under 3 areas, then up to 4. Extra spots must fit the area's type and stay at 505 or under; any rate is fine, since they are not a family's only source. Slots nothing fits stay vanilla, so seas keep Tentacool and Wingull (there are not enough Water families for every surf and rod slot)
 - Not used as an only source: Mirage Tower (it disappears) and Route 130's grass (Mirage Island, a rare daily roll)
-- Hand-placed: Dhelmise on Mt. Pyre 6F (517, over the ceiling but it fits a graveyard), Skwovet line on Route 120
+- Hand-placed: Dhelmise on Mt. Pyre 6F (517, over the ceiling but it fits a graveyard), Skwovet line on Route 120, Riolu in Route 101's last 1% slot (a rare surprise on the first route; Lucario's main spot is elsewhere)
+- Altering Cave: only its first table (Zubat) is active in the game; the other 8 need Mystery Events, so they are left alone
 - Paradox Pokemon and Ultra Beasts are not wild (see Special encounters)
 
-The draft placer applies these rules and writes the Placement table (feature/wild-placement-CM). The first draft placed all 330 families that needed a spot: 2 outside their biome (Eldegoss, Snorlax; accepted) and 14 above 505.
+**Placer:** `tools/placement/place_families.py` applies these rules and writes the Placement table; `generate_encounters.py` then writes the JSON. It starts from a snapshot of vanilla's tables (`tools/placement/data/vanilla_wild_encounters.json`), so it can be rerun after a rule change. Hand edits to the table are lost on a rerun: put them in the script's `PINNED_PLACEMENTS` or `FIXED_SLOTS` instead.
+
+Result (feature/wild-placement-CM): all 330 families that needed a spot are placed; 310 of 396 non-starter families are in 3 or 4 areas. Vanilla is about 27% of grass encounters. Outside their biome: Snorlax (accepted) and Riolu (hand-placed). Above 505: 16, all in rare slots from Badge 8 on, plus Dhelmise.
+
+### Pokedex app (planned: feature/pokedex-app-CM)
+
+A Pokedex that runs outside the game (on the PC, next to the emulator), built from this repo's data so it always matches the ROM. For each species:
+
+- Where to catch it: areas, method (grass, surf, rod, rock smash), rate and levels, from `wild_encounters.json`; plus gifts, trades and special encounters as they are added
+- Evolutions: how and at what level (or item, friendship, trade)
+- Moves learned by level, and by TM, tutor and egg
+- Types, with weaknesses, resistances and immunities worked out from the type chart
+- Base stats and total, abilities (including hidden), egg groups, gender ratio, catch rate, held items
+
+Like a Bulbapedia page, but for this hack's data. Format still to decide (a web page or a desktop app).
 
 ### Starter choices (done: feature/starter-choices-CM)
 
@@ -253,6 +270,8 @@ Why a list of safe files rather than a list of ROM folders: most of the repo end
 
 Built: `tools/coverage_checker/coverage_checker.py`. Baseline on vanilla expansion: **239 / 1,025** obtainable (242 with trade evolutions, 246 adding event-ticket islands). The first version reported 256: it counted FireRed's item balls and in-game trades, which share files with Emerald (fixed in bugfix/coverage-checker-sources-CM). It also counts items held by catchable wild Pokemon (Metal Coat from Magnemite) and lists the items whose only source is a held item. Flags: `--allow-trade-evolutions`, `--include-event-maps`, `--json <file>`.
 
+After wild placement (feature/wild-placement-CM): **826 / 1,025**. That undercounts: about 35 placed species defined through macros or forms (Scatterbug, Flabébé, Minior, Mimikyu, Basculin and others) are not parsed by the checker yet, and it counts all three Birch starters although a save gets one. Both are planned for bugfix/coverage-checker-forms-CM.
+
 **Inputs**
 
 - `src/data/wild_encounters.json` (wild species)
@@ -329,13 +348,14 @@ Each milestone is one feature branch.
 3. Coverage checker reports the vanilla baseline (feature/coverage-checker-CM)
 4. Starter choices: Emolga, Eevee, Pikachu (feature/starter-choices-CM)
 5. Placement table to JSON generator (feature/encounter-generator-CM): `tools/placement/generate_encounters.py`; the table now holds vanilla species and regenerates the JSON unchanged
-6. Wild placement: every family placed at its level-appropriate stage (feature/wild-placement-CM)
+6. Wild placement: every family placed at its level-appropriate stage (feature/wild-placement-CM): `tools/placement/place_families.py`, see Placement model
 7. Breeding: Ditto catchable, breeding and hatching verified (feature/breeding-CM)
 8. Egg incubator, optional (feature/egg-incubator-CM)
 9. Item sources: every evolution item obtainable, Linking Cord included; locations still to decide, starting from the Item and form sources tab (feature/item-sources-CM)
 10. Trade NPC, Karrablast and Shelmet only; on hold until both are placed (feature/trade-npc-CM)
 11. Legendaries and mythicals, plus the 31 paradox Pokemon and Ultra Beasts, and possibly the new spawn method (feature/legendaries-CM); checker now reports 1,025 / 1,025
 12. Revisit wild spawns: add more second and third stages on later routes as stronger encounters (feature/wild-evolved-stages-CM)
-13. Final playthrough
+13. Pokedex app outside the game (feature/pokedex-app-CM), see Pokedex app
+14. Final playthrough
 
 Dev tooling, any time: automatic checks at review time (feature/review-checks-CM), see Testing
