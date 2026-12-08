@@ -17,6 +17,7 @@ Read the relevant doc before starting a milestone. If a decision isn't in the do
 
 - Build: `make -j$(nproc)` produces `pokeemerald.gba`
 - Engine tests: `make check` (slow; only for branches that touch the ROM, see "Does a branch touch the ROM?" in Design.md Testing)
+- Encounters: `python3 tools/placement/generate_encounters.py` writes `src/data/wild_encounters.json` from the Placement table (`--check` to verify)
 - Coverage: `python3 tools/coverage_checker/coverage_checker.py` (add `--allow-trade-evolutions` once the trade NPC exists). Run it after any change to encounters, gifts, trades, items or evolutions, and report the new count.
 
 ## Rules
