@@ -110,9 +110,11 @@ static const u8 sStarterLabelCoords[STARTER_MON_COUNT][2] =
     {8, 4},
 };
 
-#define GRASS_STARTER (IS_FRLG ? SPECIES_BULBASAUR  : SPECIES_TREECKO)
-#define FIRE_STARTER  (IS_FRLG ? SPECIES_CHARMANDER : SPECIES_TORCHIC)
-#define WATER_STARTER (IS_FRLG ? SPECIES_SQUIRTLE   : SPECIES_MUDKIP )
+// Catch Them All: Birch's bag offers Emolga, Eevee and Pikachu (left, middle, right).
+// The names are vanilla slot names; the rival's team still follows the slot (VAR_STARTER_MON).
+#define GRASS_STARTER (IS_FRLG ? SPECIES_BULBASAUR  : SPECIES_EMOLGA)
+#define FIRE_STARTER  (IS_FRLG ? SPECIES_CHARMANDER : SPECIES_EEVEE)
+#define WATER_STARTER (IS_FRLG ? SPECIES_SQUIRTLE   : SPECIES_PIKACHU)
 
 static const u16 sStarterMon[STARTER_MON_COUNT] =
 {

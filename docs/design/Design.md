@@ -94,18 +94,20 @@ Slot rates and the full area list live in the Placement table tab.
 - Wild level = the area's level band (vanilla levels in the Placement table tab)
 - Stage by level: each species appears at the stage it would normally be at that level. Example: before Gym 7 (levels about 25 to 35), Litten (evolves at 17) appears as Torracat at about 28; Litten itself comes from breeding Torracat
 - Every family appears in the wild at least once; breeding covers earlier stages
-- Starters are wild: one generation's set reachable before each gym (8 gyms + post-game = 9 sets), at the stage that fits the level
+- Starters are wild: one generation's set reachable before each gym (8 gyms + post-game = 9 sets), at the stage that fits the level. Hoenn's set (Treecko, Torchic, Mudkip) is no longer a gift, so it must be placed too
+- Eevee and Emolga need wild spots: as Birch starters they are only one-of-three per save
 - Late-gen species spread across the whole game, not held back
 - Minimum rate for any family's only wild source: \_\_\_ %
 
-### Starter choices (planned: feature/starter-choices-CM)
+### Starter choices (done: feature/starter-choices-CM)
 
-Birch's bag on Route 101 offers **Emolga, Eevee and Pikachu** instead of Treecko, Torchic and Mudkip. My pick: Emolga.
+Birch's bag on Route 101 offers **Emolga, Eevee and Pikachu** (left, middle, right) instead of Treecko, Torchic and Mudkip. My pick: Emolga.
 
 - Where: `src/starter_choose.c`, the Emerald side of the `GRASS_STARTER`, `FIRE_STARTER` and `WATER_STARTER` defines (the FireRed side stays as is). The coverage checker already reads these defines
 - Treecko, Torchic and Mudkip are not lost: they come back through the wild starter sets (Placement rules) like every other generation's starters
 - Rival: the rival's team is picked from which bag slot you chose (VAR\_STARTER\_MON = 0, 1 or 2), and keeps its vanilla Hoenn starter. Example: picking the first slot (now Emolga) still gives the rival Torchic. No story or dialogue change
-- Level: same as vanilla (5)
+- Level: same as vanilla (5). Each has an attacking move by then (Emolga: Thunder Shock, Quick Attack), so the first Zigzagoon battle works
+- One save gets only one starter, so all three also need another source. Pikachu is already wild (Safari Zone); Eevee and Emolga need wild spots in the placement table. The coverage checker currently counts all three starters (and Eevee's evolutions), so it overstates by up to 8 for whichever two you skip
 - If I share the hack later, the three species may change; keep them in one place so that is a three-line edit
 
 **Decided:** the rival keeps vanilla teams. The new trio has no type triangle to counter, and Emolga does not evolve, so a matching rival would be a weak final fight. Revisit with the phase 2 battle revamp.
@@ -121,7 +123,7 @@ Birch's bag on Route 101 offers **Emolga, Eevee and Pikachu** instead of Treecko
 
 **Post-game legendaries:** undecided. One option: static encounters that respawn after beating the Elite Four.
 
-**Shinies:** every species has shiny sprites. Base odds are 8 in 65,536 (1 in 8,192); the Shiny Charm adds 2 extra rolls. Static legendaries can be shiny hunted by resetting to a save state before the encounter, so hunting never blocks catching.
+**Shinies:** every species has shiny sprites. **Decided:** base odds raised from 8 in 65,536 (1 in 8,192, vanilla Gen 3) to 64 in 65,536 (**1 in 1,024**) so shinies show up in normal play; `SHINY_ODDS` in `include/constants/pokemon.h` (no config switch exists). May be tuned later. Applies to wild Pokemon, eggs, gifts and starters; trainer Pokemon are never randomly shiny (only if their party entry says `Shiny: Yes`). The Shiny Charm adds 2 extra rolls on top. Changing the odds mid-save does not change the save layout, but flips the shininess of a few existing Pokemon (about 7 in 1,024 when going from 8 to 64), because each Pokemon stores shininess relative to the threshold. The starter preview shows normal colors; a shiny starter only shows when it is sent out. Static legendaries can be shiny hunted by resetting to a save state before the encounter, so hunting never blocks catching.
 
 **Breeding.** The Day Care breeds any two compatible Pokemon, or one with Ditto, into an egg of the family's first form. It supplies every first form not placed in the wild, plus the 19 babies.
 
@@ -171,6 +173,7 @@ The expansion already defaults every mechanic to the latest generation's behavio
 | Day/night and time of day | OW\_TIMES\_OF\_DAY, OW\_ENABLE\_DNS | On | Keep |
 | Held-item evolutions from the bag | I\_USE\_EVO\_HELD\_ITEMS\_FROM\_BAG | Off | **Done:** on (Metal Coat, Electirizer and the like work like stones) |
 | Trainer AI | Per-trainer AI flags | Vanilla trainers | Keep until phase 2 |
+| Shiny odds | SHINY\_ODDS (constant, not a config) | 8 (1 in 8,192) | **Done:** 64 (1 in 1,024) |
 
 Trainer AI tiers are defined under Phase 2.
 
@@ -189,7 +192,7 @@ Every NPC, item source, event or line of dialogue the hack adds. Add a row whene
 | Content | Why | Status |
 | --- | --- | --- |
 | Trade NPC | Karrablast and Shelmet only (every other trade evolution uses an item from the bag) | On hold until Karrablast and Shelmet are placed |
-| Starter choices | Birch's bag offers Emolga, Eevee and Pikachu instead of Treecko, Torchic and Mudkip | Planned (feature/starter-choices-CM) |
+| Starter choices | Birch's bag offers Emolga, Eevee and Pikachu instead of Treecko, Torchic and Mudkip | Done (feature/starter-choices-CM) |
 | Linking Cord source | Classic trade evolutions without trading | Location: \_\_\_ (Item sources feature) |
 | Egg incubator source | How the player gets the key item: \_\_\_ | Open |
 | Legendary and mythical encounters | Most of the 94 have no Hoenn encounter; each needs a spot, event or story hook | To design per legendary |
