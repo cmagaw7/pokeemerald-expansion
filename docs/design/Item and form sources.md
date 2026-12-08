@@ -37,6 +37,21 @@ The "Hoenn suggestion" column is a proposal to edit. Original-game notes marked 
 | Auspicious Armor, Malicious Armor | Armarouge, Ceruledge | Scarlet / Violet, version exclusives (approx.) | Paldea tourist |
 | Gimmighoul Coin | Gholdengo (needs 999) | Scarlet / Violet, collected from Gimmighoul (approx.) | Dropped by wild Gimmighoul + hidden coin piles |
 
+## Too few copies (found by the coverage checker)
+
+Evolution stones are used up, and vanilla Hoenn has only 3 each of Fire, Water, Thunder and Leaf Stone: one item ball plus two shards (two of each color) that the Route 124 treasure hunter trades for a stone. More species need them now:
+
+| Stone | Copies | Species that need one (no other route) | Short by |
+| --- | --- | --- | --- |
+| Water Stone | 3 | Poliwrath, Cloyster, Starmie, Vaporeon, Ludicolo, Simipour | 3 |
+| Leaf Stone | 3 | Vileplume, Victreebel, Exeggutor, Shiftry, Simisage | 2 |
+| Fire Stone | 3 | Ninetales, Arcanine, Flareon, Simisear, Scovillain | 2 |
+| Thunder Stone | 3 | Raichu, Jolteon, Eelektross, Bellibolt | 1 |
+
+Moon and Sun Stones are fine: Pickup finds them without limit. Leafeon, Glaceon, Magnezone, Probopass and Vikavolt evolve by location instead.
+
+Fix still to decide (part of feature/item-sources-CM): \_\_\_
+
 ## Regional tourists
 
 Travelers who arrive by ship at Slateport or Lilycove. Each trades a regular-form Pokemon for the same species in their region's form, and sells their region's items.

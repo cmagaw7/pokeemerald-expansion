@@ -268,9 +268,14 @@ Why a list of safe files rather than a list of ROM folders: most of the repo end
 
 **Coverage checker** (Python script, proves every species is obtainable)
 
-Built: `tools/coverage_checker/coverage_checker.py`. Baseline on vanilla expansion: **239 / 1,025** obtainable (242 with trade evolutions, 246 adding event-ticket islands). The first version reported 256: it counted FireRed's item balls and in-game trades, which share files with Emerald (fixed in bugfix/coverage-checker-sources-CM). It also counts items held by catchable wild Pokemon (Metal Coat from Magnemite) and lists the items whose only source is a held item. Flags: `--allow-trade-evolutions`, `--include-event-maps`, `--json <file>`.
+Built: `tools/coverage_checker/coverage_checker.py`. Baseline on vanilla expansion: **239 / 1,025** obtainable (242 with trade evolutions, 246 adding event-ticket islands). The first version reported 256: it counted FireRed's item balls and in-game trades, which share files with Emerald (fixed in bugfix/coverage-checker-sources-CM). It also counts items held by catchable wild Pokemon (Metal Coat from Magnemite) and lists the items whose only source is a held item. Flags: `--allow-trade-evolutions`, `--include-event-maps`, `--starter <name>`, `--json <file>`.
 
-After wild placement (feature/wild-placement-CM): **826 / 1,025**. That undercounts: about 35 placed species defined through macros or forms (Scatterbug, Flabébé, Minior, Mimikyu, Basculin and others) are not parsed by the checker yet, and it counts all three Birch starters although a save gets one. Both are planned for bugfix/coverage-checker-forms-CM.
+After wild placement (feature/wild-placement-CM): **826 / 1,025**. That undercounted macro-built species and overcounted starters and evolution stones; fixed in bugfix/coverage-checker-forms-CM, now **850 / 1,025** (860 with trade evolutions):
+
+- Macro-built species and forms are parsed (Scatterbug, Flabébé, Minior, Mimikyu, Basculin, Unown and others): +30
+- Only the chosen starter counts (`--starter`, default Emolga); Pikachu and Eevee are wild anyway
+- Hoenn location evolutions count (Leafeon in Petalburg Woods, Glaceon and Crabominable in Shoal Cave's Ice Room, Magnezone, Probopass and Vikavolt in New Mauville)
+- Item supply is counted: an evolution uses up its item, so two species cannot share one stone. Fire, Water, Thunder and Leaf Stones exist 3 times each (an item ball plus two shards for the Route 124 treasure hunter); 8 species go without: Vaporeon, Ludicolo, Simipour (Water), Shiftry, Simisage (Leaf), Simisear, Scovillain (Fire), Bellibolt (Thunder). Moon and Sun Stones are unlimited through Pickup. See Item and form sources
 
 **Inputs**
 
@@ -278,12 +283,12 @@ After wild placement (feature/wild-placement-CM): **826 / 1,025**. That undercou
 - Map scripts: gifts, static encounters, in-game trades
 - Species evolution data in the repo
 - PokeAPI species CSV (the 1,025 checklist)
-- Items: Hoenn map items, gifts and marts, shared scripts (not `*_frlg.inc` or `debug.inc`), and wild Pokemon held items
+- Items: Hoenn map items, gifts and marts, shared scripts (not `*_frlg.inc` or `debug.inc`), the Route 124 shard trader, Pickup, and wild Pokemon held items; finite sources are counted (one per item ball, hidden item or gift)
 
 **Logic**
 
 1. Seed set S = species from wild, gift, static and trade sources.
-2. Repeat: add every species whose pre-evolution is in S and whose evolution method is marked reachable.
+2. Repeat: add every species whose pre-evolution is in S and whose evolution method is marked reachable. Evolutions that use up a limited item wait until nothing else grows S, then take one copy each.
 3. Breeding: for every family with a breedable member in S, add the earlier stages and the family's baby (if its incense is obtainable).
 4. Stop when S stops growing.
 
