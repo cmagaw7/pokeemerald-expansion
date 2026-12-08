@@ -234,6 +234,10 @@ void NewGameInitData(void)
     ResetItemFlags();
     ResetDexNav();
     ClearFollowerNPCData();
+#if I_EXP_SHARE_ITEM >= GEN_6
+    // Catch Them All: party-wide Exp Share starts on; Mr. Stone's Exp. Share toggles it.
+    FlagSet(I_EXP_SHARE_FLAG);
+#endif
 }
 
 static void ResetMiniGamesRecords(void)
