@@ -48,6 +48,9 @@ HIGH_STRENGTH_CEILING: int = 600  # above 505: rare and very rare slots, Badge 8
 STARTER_CEILING: int = 535
 TIER_OFFSET: dict[str, int] = {"common": 0, "uncommon": 20, "rare": 80, "very rare": 130}
 MINIMUM_ONLY_SOURCE_RATE: int = 4
+# 1% slots are the rare finds: the fill pass puts only species within this much of the area's ceiling there.
+# Example: from Badge 3 (ceiling 505) a 1% slot needs 455 or more, so Snom (185) no longer lands in one.
+ONE_PERCENT_STRENGTH_MARGIN: int = 50
 STARTER_TRIOS: list[tuple[int, int, int]] = [
     (1, 4, 7), (152, 155, 158), (252, 255, 258), (387, 390, 393), (495, 498, 501),
     (650, 653, 656), (722, 725, 728), (810, 813, 816), (906, 909, 912),
@@ -624,6 +627,8 @@ def main() -> int:
                         continue
                     result = evaluate(family, slot, extra=True)
                     if result is None:
+                        continue
+                    if slot.rate <= 1 and strength_of(result[1]) < STRENGTH_CEILING_BY_UNLOCK[slot.unlock] - ONE_PERCENT_STRENGTH_MARGIN:
                         continue
                     score = result[0] - 2.5 * spot_count[family.chain_id] + (8.0 if spot_count[family.chain_id] < MINIMUM_SPOTS_PER_FAMILY else 0.0)
                     if best_extra is None or score > best_extra[0]:

@@ -95,7 +95,7 @@ Slot rates and the full area list live in the Placement table tab.
 - Strength by rarity: common slots hold weaker species; the rare slots (5% and under) hold the strongest, like predators in a real ecosystem
 - Wild level = the area's level band (vanilla levels in the Placement table tab)
 - Stage by level: each species appears at the stage it would normally be at that level. Example: before Gym 7 (levels about 25 to 35), Litten (evolves at 17) appears as Torracat at about 28; Litten itself comes from breeding Torracat
-- Every family appears in the wild at least once; breeding covers earlier stages
+- Every family appears in the wild at least once; breeding covers earlier stages. Decided: first stages (starters included) and babies may be breeding-only; they do not get their own wild spot. The one exception is Riolu's 1% slot on Route 101
 - Starters are wild: one generation's set reachable before each gym (8 gyms + post-game = 9 sets), at the stage that fits the level. Hoenn's set (Treecko, Torchic, Mudkip) is no longer a gift, so it must be placed too
 - Eevee and Emolga need wild spots: as Birch starters they are only one-of-three per save
 - Late-gen species spread across the whole game, not held back
@@ -110,7 +110,7 @@ Slot rates and the full area list live in the Placement table tab.
 - Stage by level counts only pure level-up evolutions (gender, time of day or weather splits are fine; friendship, moves or items are not)
 - Type fits the area's biome (forest, cave, sea and so on; Fire also fits grassland). Water types go in water slots unless the area suits them; surf and fishing take Water types only, Rock Smash only Rock, Ground or Steel
 - Starter sets: in generation order, Kanto before Gym 1 through Paldea before the Elite Four. Set k sits in a rare slot reachable after gym k-2 and before gym k. Starters stop at their middle stage, at the area's level: Sprigatito appears as a level 38 Floragato and evolves on its next level-up. Starters may sit outside their biome (Mudkip in grass is fine)
-- Every family gets 3 to 4 areas where there is room: first one spot of 4% or more for each family that needs it, then leftover slots go to families under 3 areas, then up to 4. Extra spots must fit the area's type and stay at 505 or under; any rate is fine, since they are not a family's only source. Slots nothing fits stay vanilla, so seas keep Tentacool and Wingull (there are not enough Water families for every surf and rod slot)
+- Every family gets 3 to 4 areas where there is room: first one spot of 4% or more for each family that needs it, then leftover slots go to families under 3 areas, then up to 4. Extra spots must fit the area's type and stay at 505 or under; any rate is fine, since they are not a family's only source. A 1% slot takes only a species within 50 of the area's strength ceiling (Start 250, Badges 1 to 2: 355, Badge 3 on: 455), so the 1% finds feel rare rather than holding leftovers like Snom; where nothing that strong fits, the slot stays vanilla (Graveler in Magma Hideout). Slots nothing fits stay vanilla, so seas keep Tentacool and Wingull (there are not enough Water families for every surf and rod slot)
 - Not used as an only source: Mirage Tower (it disappears) and Route 130's grass (Mirage Island, a rare daily roll)
 - Hand-placed: Dhelmise on Mt. Pyre 6F (517, over the ceiling but it fits a graveyard), Skwovet line on Route 120, Riolu in Route 101's last 1% slot (a rare surprise on the first route; Lucario's main spot is elsewhere)
 - Altering Cave: only its first table (Zubat) is active in the game; the other 8 need Mystery Events, so they are left alone
@@ -118,7 +118,7 @@ Slot rates and the full area list live in the Placement table tab.
 
 **Placer:** `tools/placement/place_families.py` applies these rules and writes the Placement table; `generate_encounters.py` then writes the JSON. It starts from a snapshot of vanilla's tables (`tools/placement/data/vanilla_wild_encounters.json`), so it can be rerun after a rule change. Hand edits to the table are lost on a rerun: put them in the script's `PINNED_PLACEMENTS` or `FIXED_SLOTS` instead.
 
-Result (feature/wild-placement-CM): all 330 families that needed a spot are placed; 310 of 396 non-starter families are in 3 or 4 areas. Vanilla is about 27% of grass encounters. Outside their biome: Snorlax (accepted) and Riolu (hand-placed). Above 505: 16, all in rare slots from Badge 8 on, plus Dhelmise.
+Result (feature/wild-placement-CM): all 330 families that needed a spot are placed; 310 of 396 non-starter families are in 3 or 4 areas (279 after the 1% strength rule on bugfix/rare-slot-strength-CM, which moved weak species out of 1% slots). Vanilla is about 27% of grass encounters. Outside their biome: Snorlax (accepted) and Riolu (hand-placed). Above 505: 16, all in rare slots from Badge 8 on, plus Dhelmise.
 
 ### Pokedex app (planned: feature/pokedex-app-CM)
 
