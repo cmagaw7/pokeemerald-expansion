@@ -293,7 +293,7 @@ After wild placement (feature/wild-placement-CM): **826 / 1,025**. That undercou
 3. Breeding: for every family with a breedable member in S, add the earlier stages and the family's baby (if its incense is obtainable).
 4. Stop when S stops growing.
 
-**Output:** count obtainable / 1,025, list of missing species, list of species whose only source is a 1% slot.
+**Output:** count obtainable / 1,025, list of missing species, list of species you can get only from a 1% slot or by breeding a later stage (a species whose earlier stage sits at 4% or more is not listed, since evolving it is a better route).
 
 **Open:** how to parse map scripts (`.inc` / `.pory`) reliably: \_\_\_
 

@@ -34,6 +34,8 @@ Evolutions use up their item (key items such as the Scrolls excepted), so the ch
 
 Evolutions that need no limited item go first; then limited items are handed out one per evolution, in National Dex order. With 3 Water Stones, Poliwrath, Cloyster and Starmie evolve and Vaporeon is reported as "only 3 in game, used by ...". The report lists every limited item that was used up.
 
+The 1% list names species you can get only from a 1% wild slot, or by breeding a later stage: the checker reruns without 1% slots and without breeding, and reports what drops out. Armaldo is 1% but Anorith is 30%, so evolving is a better route and it is not listed; Bergmite has no earlier stage, so it is.
+
 ## Known simplifications
 
 - Repeatable script gifts (daily or tide-based) count as one copy. Items stolen from trainers are not counted.
