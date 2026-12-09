@@ -169,7 +169,10 @@ def main() -> int:
     original_text: str = ENCOUNTERS_PATH.read_text(encoding="utf-8")
     encounters_data: dict = json.loads(original_text)
     main_group: dict = next(group for group in encounters_data["wild_encounter_groups"] if group["label"] == MAIN_GROUP_LABEL)
-    encounter_by_map: dict[str, dict] = {encounter["map"]: encounter for encounter in main_group["encounters"]}
+    # The first table per map is the one the game uses (Altering Cave's other 8 need Mystery Events).
+    encounter_by_map: dict[str, dict] = {}
+    for encounter in main_group["encounters"]:
+        encounter_by_map.setdefault(encounter["map"], encounter)
     try:
         lines, header, rows = read_table()
         indexes: dict[str, int] = column_indexes(header)
