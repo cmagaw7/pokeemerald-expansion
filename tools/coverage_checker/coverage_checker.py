@@ -51,8 +51,9 @@ SCRIPT_SPECIES_PATTERN: re.Pattern[str] = re.compile(
     r"^\s*(givemon|giveegg|setwildbattle|seteventmon)\s+(SPECIES_\w+)", re.MULTILINE
 )
 SPECIES_BLOCK_PATTERN: re.Pattern[str] = re.compile(r"^\s*\[(SPECIES_\w+)\]\s*=", re.MULTILINE)
-# "#define NAME(params) body" or "#define NAME body", with backslash-continued lines.
-MACRO_DEFINITION_PATTERN: re.Pattern[str] = re.compile(r"^#define\s+(\w+)(\([^)]*\))?[ \t]*((?:.*\\\n)*.*)$", re.MULTILINE)
+# "#define NAME(params) body" or "#define NAME body", with backslash-continued lines. Indented
+# definitions count too: egg groups are set that way inside an #if (BERGMITE_EGG_GROUPS).
+MACRO_DEFINITION_PATTERN: re.Pattern[str] = re.compile(r"^[ \t]*#define\s+(\w+)(\([^)]*\))?[ \t]*((?:.*\\\n)*.*)$", re.MULTILINE)
 # Single-use item sources: an item ball or hidden item in map.json, or a gift in a script.
 FINITE_SCRIPT_ITEM_PATTERN: re.Pattern[str] = re.compile(r"^\s*(?:giveitem|finditem|additem|giveitem_msg)\s+(ITEM_\w+)", re.MULTILINE)
 # Renewable sources: mart lists and the Battle Frontier exchange (paid in BP, which keeps coming).
@@ -200,7 +201,9 @@ def load_macros(header_paths: list[Path]) -> dict[str, tuple[list[str] | None, s
                 parameters = [parameter.strip() for parameter in macro_match.group(2)[1:-1].split(",") if parameter.strip()]
             body: str = macro_match.group(3).replace("\\\n", "\n")
             if body.strip():
-                macros[macro_match.group(1)] = (parameters, body)
+                # Keep the first definition: in "#if P_UPDATED_EGG_GROUPS >= GEN_8 ... #else ..." that is
+                # the branch the config (GEN_LATEST) selects.
+                macros.setdefault(macro_match.group(1), (parameters, body))
     return macros
 
 
