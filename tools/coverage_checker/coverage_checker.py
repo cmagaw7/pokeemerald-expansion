@@ -589,7 +589,6 @@ def run_fixed_point(
     used_triggers: set[str],
     hoenn_locations: set[str],
     allow_trade: bool,
-    allow_breeding: bool = True,
 ) -> FixedPointResult:
     """Grow the obtained set through evolution and breeding until it stops changing.
 
@@ -643,7 +642,7 @@ def run_fixed_point(
                     obtained[evolution.target_species] = SourceRecord(kind="evolution", detail=f"{evolution.method} from {species_constant}")
                     changed = True
                 ditto_obtained: bool = "SPECIES_DITTO" in obtained
-                if allow_breeding and can_breed(species, ditto_obtained):
+                if can_breed(species, ditto_obtained):
                     offspring: list[str] = []
                     current: str = species_constant
                     while current in pre_evolution:
@@ -660,7 +659,7 @@ def run_fixed_point(
                         if offspring_constant not in obtained:
                             obtained[offspring_constant] = SourceRecord(kind="breeding", detail=f"egg from {species_constant}")
                             changed = True
-                if allow_breeding and species_constant == "SPECIES_MANAPHY" and "SPECIES_PHIONE" not in obtained:
+                if species_constant == "SPECIES_MANAPHY" and "SPECIES_PHIONE" not in obtained:
                     obtained["SPECIES_PHIONE"] = SourceRecord(kind="breeding", detail="egg from SPECIES_MANAPHY")
                     changed = True
 
@@ -808,16 +807,15 @@ def main() -> int:
     count_by_kind: dict[str, int] = {}
     for record in dex_source.values():
         count_by_kind[record.kind] = count_by_kind.get(record.kind, 0) + 1
-    # A 1% hunt: rerun without the 1% slots and without breeding; what drops out has no better route.
-    # Example: Armaldo is 1% but Anorith is 30%, so evolving it is a better route; Bergmite has
-    # no earlier stage, so its only routes are the 1% slot or breeding a 5% Avalugg.
+    # A 1% hunt: rerun without the 1% slots; what drops out has no other route. Evolving and breeding
+    # both count: Armaldo is 1% but Anorith is 30%, and Riolu is 1% but breeding a 5% Lucario works.
     hunt_free_seeds: dict[str, SourceRecord] = {
         species_constant: record for species_constant, record in seed_sources.items()
         if not (record.kind == "wild" and species_constant in wild_best and wild_best[species_constant][0] <= 1)
     }
     hunt_free: FixedPointResult = run_fixed_point(
         species_by_constant, hunt_free_seeds, supply, key_items, used_triggers, load_hoenn_locations(hoenn_maps),
-        arguments.allow_trade_evolutions, allow_breeding=False,
+        arguments.allow_trade_evolutions,
     )
     rare_only: list[str] = [
         f"{names.get(species_by_constant[c].national_dex_number, c)} ({wild_best[c][0]}% {wild_best[c][1]})"
@@ -839,7 +837,7 @@ def main() -> int:
     no_source: list[int] = [dex for dex in missing if dex not in dex_blocked]
     print(f"\nNo source at all ({len(no_source)}):")
     print("  " + ", ".join(label(dex) for dex in no_source))
-    print(f"\nOnly from a 1% wild slot or by breeding a later stage ({len(rare_only)}): " + ", ".join(sorted(rare_only)))
+    print(f"\nOnly source is a 1% wild slot ({len(rare_only)}): " + ", ".join(sorted(rare_only)))
     limited_items: list[str] = sorted(
         item_constant for item_constant in result.item_uses if supply[item_constant].count != UNLIMITED
     )
