@@ -214,6 +214,7 @@ The expansion already defaults every mechanic to the latest generation's behavio
 | Held-item evolutions from the bag | I\_USE\_EVO\_HELD\_ITEMS\_FROM\_BAG | Off | **Done:** on (Metal Coat, Electirizer and the like work like stones) |
 | Trainer AI | Per-trainer AI flags | Vanilla trainers | Keep until phase 2 |
 | Shiny odds | SHINY\_ODDS (constant, not a config) | 8 (1 in 8,192) | **Done:** 64 (1 in 1,024) |
+| Reusable TMs (a TM is not used up, as in Gens 5 to 8) | I\_REUSABLE\_TMS (`include/config/item.h`) | FALSE | **Planned:** TRUE (feature/reusable-tms-CM). With hundreds of species, one TM should teach every one of them. Only item data changes, not the save layout. Side effect: the Move Relearner can also reteach TM moves |
 
 Trainer AI tiers are defined under Phase 2.
 
@@ -268,9 +269,14 @@ Why a list of safe files rather than a list of ROM folders: most of the repo end
 
 **Coverage checker** (Python script, proves every species is obtainable)
 
-Built: `tools/coverage_checker/coverage_checker.py`. Baseline on vanilla expansion: **239 / 1,025** obtainable (242 with trade evolutions, 246 adding event-ticket islands). The first version reported 256: it counted FireRed's item balls and in-game trades, which share files with Emerald (fixed in bugfix/coverage-checker-sources-CM). It also counts items held by catchable wild Pokemon (Metal Coat from Magnemite) and lists the items whose only source is a held item. Flags: `--allow-trade-evolutions`, `--include-event-maps`, `--json <file>`.
+Built: `tools/coverage_checker/coverage_checker.py`. Baseline on vanilla expansion: **239 / 1,025** obtainable (242 with trade evolutions, 246 adding event-ticket islands). The first version reported 256: it counted FireRed's item balls and in-game trades, which share files with Emerald (fixed in bugfix/coverage-checker-sources-CM). It also counts items held by catchable wild Pokemon (Metal Coat from Magnemite) and lists the items whose only source is a held item. Flags: `--allow-trade-evolutions`, `--include-event-maps`, `--starter <name>`, `--json <file>`.
 
-After wild placement (feature/wild-placement-CM): **826 / 1,025**. That undercounts: about 35 placed species defined through macros or forms (Scatterbug, Flabébé, Minior, Mimikyu, Basculin and others) are not parsed by the checker yet, and it counts all three Birch starters although a save gets one. Both are planned for bugfix/coverage-checker-forms-CM.
+After wild placement (feature/wild-placement-CM): **826 / 1,025**. That undercounted macro-built species and overcounted starters and evolution stones; fixed in bugfix/coverage-checker-forms-CM, now **850 / 1,025** (860 with trade evolutions):
+
+- Macro-built species and forms are parsed (Scatterbug, Flabébé, Minior, Mimikyu, Basculin, Unown and others): +30
+- Only the chosen starter counts (`--starter`, default Emolga); Pikachu and Eevee are wild anyway
+- Hoenn location evolutions count (Leafeon in Petalburg Woods, Glaceon and Crabominable in Shoal Cave's Ice Room, Magnezone, Probopass and Vikavolt in New Mauville)
+- Item supply is counted: an evolution uses up its item, so two species cannot share one stone. Fire, Water, Thunder and Leaf Stones exist 3 times each (an item ball plus two shards for the Route 124 treasure hunter); 8 species go without: Vaporeon, Ludicolo, Simipour (Water), Shiftry, Simisage (Leaf), Simisear, Scovillain (Fire), Bellibolt (Thunder). Moon and Sun Stones are unlimited through Pickup. See Item and form sources
 
 **Inputs**
 
@@ -278,16 +284,16 @@ After wild placement (feature/wild-placement-CM): **826 / 1,025**. That undercou
 - Map scripts: gifts, static encounters, in-game trades
 - Species evolution data in the repo
 - PokeAPI species CSV (the 1,025 checklist)
-- Items: Hoenn map items, gifts and marts, shared scripts (not `*_frlg.inc` or `debug.inc`), and wild Pokemon held items
+- Items: Hoenn map items, gifts and marts, shared scripts (not `*_frlg.inc` or `debug.inc`), the Route 124 shard trader, Pickup, and wild Pokemon held items; finite sources are counted (one per item ball, hidden item or gift)
 
 **Logic**
 
 1. Seed set S = species from wild, gift, static and trade sources.
-2. Repeat: add every species whose pre-evolution is in S and whose evolution method is marked reachable.
+2. Repeat: add every species whose pre-evolution is in S and whose evolution method is marked reachable. Evolutions that use up a limited item wait until nothing else grows S, then take one copy each.
 3. Breeding: for every family with a breedable member in S, add the earlier stages and the family's baby (if its incense is obtainable).
 4. Stop when S stops growing.
 
-**Output:** count obtainable / 1,025, list of missing species, list of species whose only source is a 1% slot.
+**Output:** count obtainable / 1,025, list of missing species, list of species whose only source is a 1% slot (evolving or breeding from a species at 4% or more counts as another route, since breeding-only is accepted).
 
 **Open:** how to parse map scripts (`.inc` / `.pory`) reliably: \_\_\_
 
@@ -325,12 +331,16 @@ Blocker: `make check` can't run inside Claude's sandbox. The test runner (`tools
 - Rival: keeps vanilla teams with the new starters; revisit in phase 2
 - Wild placement model: see Placement model (vanilla anchors keep 1 grass slot, 4% minimum, generation-order starters at their middle stage, one spot per family)
 - Paradox Pokemon and Ultra Beasts: special encounters, not wild
+- Evolution stones: Fire, Water, Thunder and Leaf Stones are sold in a shop, so every species that needs one can get one (vanilla has only 3 of each). Which shop and from when: see Item and form sources
+- TMs: reusable (I\_REUSABLE\_TMS), see Battle mechanics config
 
 **How much rework each feature needs**
 
 | Feature | Rework |
 | --- | --- |
 | Exp Share as key item | Config change |
+| Reusable TMs | Config change |
+| Evolution stones in a shop | Data only (mart list) |
 | Day/night, time-of-day evolutions | Built in |
 | Friendship evolutions | Built in |
 | Time-of-day encounter tables | Config change + data |
@@ -351,11 +361,13 @@ Each milestone is one feature branch.
 6. Wild placement: every family placed at its level-appropriate stage (feature/wild-placement-CM): `tools/placement/place_families.py`, see Placement model
 7. Breeding: Ditto catchable, breeding and hatching verified (feature/breeding-CM)
 8. Egg incubator, optional (feature/egg-incubator-CM)
-9. Item sources: every evolution item obtainable, Linking Cord included; locations still to decide, starting from the Item and form sources tab (feature/item-sources-CM)
+9. Item sources: every evolution item obtainable, Linking Cord included, and the four evolution stones sold in a shop; locations still to decide, starting from the Item and form sources tab (feature/item-sources-CM)
 10. Trade NPC, Karrablast and Shelmet only; on hold until both are placed (feature/trade-npc-CM)
 11. Legendaries and mythicals, plus the 31 paradox Pokemon and Ultra Beasts, and possibly the new spawn method (feature/legendaries-CM); checker now reports 1,025 / 1,025
 12. Revisit wild spawns: add more second and third stages on later routes as stronger encounters (feature/wild-evolved-stages-CM)
 13. Pokedex app outside the game (feature/pokedex-app-CM), see Pokedex app
 14. Final playthrough
+
+Small config changes, any time: reusable TMs (feature/reusable-tms-CM), see Battle mechanics config
 
 Dev tooling, any time: automatic checks at review time (feature/review-checks-CM), see Testing
