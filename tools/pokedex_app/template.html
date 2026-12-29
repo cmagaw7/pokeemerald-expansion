@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catch Them All Pokédex</title>
+<meta name="claude:search" content="A Pokédex cheat sheet for a Pokémon Emerald ROM hack: search every species for its types, type matchups, base stats, abilities, evolutions, moves and where to catch it. Area pages list each route's wild encounter table with rates and levels, a type calculator shows weaknesses, and a debug tab lists coverage gaps. Like a Pokémon database site, on one page.">
+<style>
+:root {
+  color-scheme: light dark;
+  --surface: light-dark(#ffffff, #191919); --surface-2: light-dark(#f4f4f5, #242426); --border: light-dark(#e2e2e5, #38383b);
+  --text: light-dark(#191919, #efefef); --text-2: light-dark(#666666, #9c9c9c); --accent: light-dark(#257de0, #4d9cf0);
+  --bar: var(--accent); --good: light-dark(#0a8a23, #2fbf4a); --bad: light-dark(#d23c3d, #eb6263);
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+body { overflow-x: clip; }
+body { margin: 0; font: 15px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--surface); color: var(--text); }
+header { position: sticky; top: 0; z-index: 5; background: var(--surface); border-bottom: 1px solid var(--border); padding: 8px 12px 0; }
+header h1 { font-size: 16px; margin: 0 0 6px; }
+nav { display: flex; gap: 4px; overflow-x: auto; }
+nav a { padding: 8px 12px; border-radius: 8px 8px 0 0; color: var(--text-2); text-decoration: none; font-weight: 600; white-space: nowrap; }
+nav a.active { color: var(--accent); box-shadow: inset 0 -3px 0 var(--accent); }
+main { max-width: 860px; margin: 0 auto; padding: 12px; }
+input[type=search], select { width: 100%; padding: 10px 12px; font-size: 16px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); color: var(--text); }
+.controls { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-bottom: 8px; }
+.controls label { display: flex; align-items: center; gap: 6px; color: var(--text-2); font-size: 13px; white-space: nowrap; }
+.list a { display: grid; grid-template-columns: 52px 1fr auto; align-items: center; gap: 8px; padding: 9px 4px; border-bottom: 1px solid var(--border); color: inherit; text-decoration: none; }
+.list a:active { background: var(--surface-2); }
+.num { color: var(--text-2); font-variant-numeric: tabular-nums; font-size: 13px; }
+.muted { color: var(--text-2); }
+.small { font-size: 13px; }
+.type { display: inline-block; min-width: 58px; white-space: nowrap; padding: 2px 8px; margin: 1px 2px 1px 0; border-radius: 6px; color: #fff; font-size: 12px; font-weight: 700; text-align: center; text-shadow: 0 1px 1px rgba(0,0,0,.35); }
+.card { border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin: 10px 0; background: var(--surface); }
+.card h2 { font-size: 14px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-2); margin: 0 0 8px; }
+.title { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.title h1 { margin: 4px 0; font-size: 24px; }
+.chips a, .chips span { display: inline-block; padding: 4px 10px; margin: 2px 4px 2px 0; border-radius: 999px; border: 1px solid var(--border); color: inherit; text-decoration: none; font-size: 13px; }
+.chips .on { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.matchups div { display: grid; grid-template-columns: 54px 1fr; gap: 6px; align-items: start; margin: 4px 0; }
+.matchups b { font-variant-numeric: tabular-nums; }
+.stat { display: grid; grid-template-columns: 38px 34px 1fr; gap: 8px; align-items: center; margin: 3px 0; font-variant-numeric: tabular-nums; }
+.stat .track { height: 10px; border-radius: 5px; background: var(--surface-2); overflow: hidden; }
+.stat .fill { height: 100%; border-radius: 5px; background: var(--bar); }
+.tip { background: var(--surface-2); border-radius: 8px; padding: 8px 10px; margin-top: 8px; font-size: 14px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; color: var(--text-2); font-weight: 600; font-size: 12px; padding: 4px; border-bottom: 1px solid var(--border); }
+td { padding: 5px 4px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; }
+td a { color: var(--accent); text-decoration: none; }
+.tabs { display: flex; gap: 4px; margin-bottom: 8px; flex-wrap: wrap; }
+.tabs button { border: 1px solid var(--border); background: var(--surface-2); color: var(--text); border-radius: 8px; padding: 6px 10px; font-size: 13px; }
+.tabs button.on { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.evo { margin: 4px 0; }
+.evo a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.evo .current { color: var(--text); }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 0; }
+dt { color: var(--text-2); }
+dd { margin: 0; }
+.back { display: inline-block; margin-bottom: 4px; color: var(--accent); text-decoration: none; }
+.group-title { margin: 16px 0 4px; font-weight: 700; color: var(--text-2); font-size: 13px; text-transform: uppercase; }
+.picker { display: flex; flex-wrap: wrap; gap: 4px; }
+.picker button { border: 2px solid transparent; border-radius: 8px; padding: 0; background: none; }
+.picker button.on { border-color: var(--text); }
+.warn { color: var(--bad); }
+.ok { color: var(--good); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Catch Them All Pokédex</h1>
+  <nav id="nav">
+    <a href="#pokemon" data-tab="pokemon">Pokémon</a>
+    <a href="#areas" data-tab="areas">Areas</a>
+    <a href="#types" data-tab="types">Types</a>
+    <a href="#debug" data-tab="debug">Debug</a>
+  </nav>
+</header>
+<main id="app"></main>
+<script>
+"use strict";
+const DATA = /*__POKEDEX_DATA__*/null;
+
+const TYPE_COLORS = {
+  Normal: "#9a9a6c", Fighting: "#c03028", Flying: "#8f7ae6", Poison: "#a040a0", Ground: "#c9a74e", Rock: "#b8a038",
+  Bug: "#8fa21b", Ghost: "#705898", Steel: "#8f8fb0", Fire: "#ee7230", Water: "#5582ea", Grass: "#5fb846",
+  Electric: "#e8b800", Psychic: "#f05282", Ice: "#6cc8c8", Dragon: "#6038f0", Dark: "#705848", Fairy: "#e27fb0",
+};
+const STAT_NAMES = ["HP", "Atk", "Def", "SpA", "SpD", "Spe"];
+// Abilities that change what hits a Pokémon (shown as notes beside the type matchups).
+const ABILITY_MATCHUPS = {
+  "Levitate": { Ground: 0 }, "Flash Fire": { Fire: 0 }, "Well-Baked Body": { Fire: 0 }, "Water Absorb": { Water: 0 },
+  "Storm Drain": { Water: 0 }, "Dry Skin": { Water: 0, Fire: 1.25 }, "Volt Absorb": { Electric: 0 }, "Lightning Rod": { Electric: 0 },
+  "Motor Drive": { Electric: 0 }, "Sap Sipper": { Grass: 0 }, "Earth Eater": { Ground: 0 }, "Thick Fat": { Fire: 0.5, Ice: 0.5 },
+  "Heatproof": { Fire: 0.5 }, "Water Bubble": { Fire: 0.5 }, "Purifying Salt": { Ghost: 0.5 }, "Fluffy": { Fire: 2 },
+  "Wonder Guard": { "*": "only super-effective moves hit" },
+};
+
+const speciesById = new Map(DATA.species.map(s => [s.id, s]));
+const formsByDex = new Map();
+for (const s of DATA.species) {
+  if (!formsByDex.has(s.dex)) formsByDex.set(s.dex, []);
+  formsByDex.get(s.dex).push(s);
+}
+const baseByDex = new Map([...formsByDex].map(([dex, list]) => [dex, list[0]]));
+const preEvolution = new Map();  // species id -> [{from, text}]
+for (const s of DATA.species) for (const e of s.evolutions) {
+  if (!preEvolution.has(e.target)) preEvolution.set(e.target, []);
+  preEvolution.get(e.target).push({ from: s.id, text: e.text });
+}
+const spotsBySpecies = new Map();  // species id -> [{area, unlock, method, rate, levels}]
+for (const area of DATA.areas) for (const table of area.tables) {
+  const combined = new Map();
+  for (const slot of table.slots) {
+    const entry = combined.get(slot.species) || { rate: 0, minLevel: 99, maxLevel: 0 };
+    entry.rate += slot.rate; entry.minLevel = Math.min(entry.minLevel, slot.minLevel); entry.maxLevel = Math.max(entry.maxLevel, slot.maxLevel);
+    combined.set(slot.species, entry);
+  }
+  for (const [species, entry] of combined) {
+    if (!spotsBySpecies.has(species)) spotsBySpecies.set(species, []);
+    spotsBySpecies.get(species).push({ area: area.name, unlock: area.unlock, method: table.method, ...entry });
+  }
+}
+const coverageByName = new Map(Object.entries(DATA.coverage.sources || {}).map(([key, value]) => [key.replace(/^#\d+ /, ""), value]));
+const blockedByName = new Map(Object.entries(DATA.coverage.blocked || {}).map(([key, value]) => [key.replace(/^#\d+ /, ""), value]));
+
+// Links use plain #names (letters, digits, hyphens): #p-emolga-starter, #a-granite-cave-b2f.
+const slug = text => text.toLowerCase().replace(/^species_/, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const speciesBySlug = new Map(DATA.species.map(s => [slug(s.id), s]));
+const areaBySlug = new Map(DATA.areas.map(area => [slug(area.name), area]));
+const speciesHref = id => "#p-" + slug(id);
+const areaHref = name => "#a-" + slug(name);
+const escapeHtml = text => String(text).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const pad = number => "#" + String(number).padStart(4, "0");
+const typeBadge = type => `<span class="type" style="background:${TYPE_COLORS[type] || "#888"}">${type}</span>`;
+const levelText = (minLevel, maxLevel) => minLevel === maxLevel ? `Lv ${minLevel}` : `Lv ${minLevel}–${maxLevel}`;
+
+function formLabel(species) {
+  const base = baseByDex.get(species.dex);
+  if (species.id === base.id) return "Base";
+  const suffix = species.id.startsWith(base.id + "_") ? species.id.slice(base.id.length + 1) : species.id.replace("SPECIES_", "");
+  return suffix.toLowerCase().split("_").map(word => word[0].toUpperCase() + word.slice(1)).join(" ");
+}
+function displayName(species) {
+  const base = baseByDex.get(species.dex);
+  if (!base) return species.name;
+  return species.id === base.id ? species.name : `${species.name} (${formLabel(species)})`;
+}
+function speciesLink(id) {
+  const species = speciesById.get(id);
+  if (!species) return escapeHtml(id.replace("SPECIES_", ""));
+  return `<a href="${speciesHref(species.id)}">${escapeHtml(displayName(species))}</a>`;
+}
+
+function defensiveMultipliers(types) {
+  const result = {};
+  for (const attacker of DATA.types) {
+    result[attacker] = types.reduce((product, defender) => product * (DATA.typeChart[attacker][defender] ?? 1), 1);
+  }
+  return result;
+}
+function matchupHtml(types) {
+  const multipliers = defensiveMultipliers(types);
+  const rows = [[4, "4×"], [2, "2×"], [0.5, "½×"], [0.25, "¼×"], [0, "0×"]];
+  let html = '<div class="matchups">';
+  for (const [value, label] of rows) {
+    const list = DATA.types.filter(type => multipliers[type] === value);
+    if (list.length) html += `<div><b class="${value > 1 ? "warn" : "ok"}">${label}</b><span>${list.map(typeBadge).join("")}</span></div>`;
+  }
+  return html + "</div>";
+}
+
+// --- Views ---
+
+function renderPokemonList(app, query) {
+  const state = renderPokemonList.state || (renderPokemonList.state = { text: "", type: "", forms: false });
+  app.innerHTML = `
+    <div class="controls"><input type="search" id="search" placeholder="Search name or number" value="${escapeHtml(state.text)}" autocomplete="off">
+      <label><input type="checkbox" id="forms" ${state.forms ? "checked" : ""}> Forms</label></div>
+    <div class="controls"><select id="typeFilter"><option value="">All types</option>${DATA.types.map(t => `<option ${state.type === t ? "selected" : ""}>${t}</option>`).join("")}</select><span></span></div>
+    <div class="list" id="list"></div>`;
+  const draw = () => {
+    const text = state.text.trim().toLowerCase();
+    const number = parseInt(text.replace("#", ""), 10);
+    const pool = state.forms ? DATA.species : [...baseByDex.values()];
+    const matches = pool.filter(s => (!text || (isNaN(number) ? displayName(s).toLowerCase().includes(text) : s.dex === number))
+      && (!state.type || s.types.includes(state.type)));
+    document.getElementById("list").innerHTML = matches.slice(0, 400).map(s =>
+      `<a href="${speciesHref(s.id)}"><span class="num">${pad(s.dex)}</span><span>${escapeHtml(displayName(s))}<br>${s.types.map(typeBadge).join("")}</span><span class="num">${s.stats.reduce((a, b) => a + b, 0)}</span></a>`
+    ).join("") + (matches.length > 400 ? `<p class="muted small">${matches.length - 400} more; narrow the search.</p>` : "")
+      + (matches.length === 0 ? '<p class="muted">No match.</p>' : "");
+  };
+  document.getElementById("search").addEventListener("input", event => { state.text = event.target.value; draw(); });
+  document.getElementById("typeFilter").addEventListener("change", event => { state.type = event.target.value; draw(); });
+  document.getElementById("forms").addEventListener("change", event => { state.forms = event.target.checked; draw(); });
+  draw();
+}
+
+function familyRoot(id) {
+  let current = id;
+  const seen = new Set();
+  while (preEvolution.has(current) && !seen.has(current)) {
+    seen.add(current);
+    current = preEvolution.get(current)[0].from;
+  }
+  return current;
+}
+function evolutionHtml(id) {
+  const root = familyRoot(id);
+  const lines = [];
+  const walk = (speciesId, depth, viaText, seen) => {
+    if (seen.has(speciesId)) return;
+    seen.add(speciesId);
+    const label = speciesId === id ? `<span class="current">${escapeHtml(displayName(speciesById.get(speciesId)))}</span>` : speciesLink(speciesId);
+    lines.push(`<div class="evo" style="padding-left:${depth * 18}px">${depth ? "↳ " : ""}${label}${viaText ? ` <span class="muted small">— ${escapeHtml(viaText)}</span>` : ""}</div>`);
+    for (const evolution of (speciesById.get(speciesId)?.evolutions || [])) walk(evolution.target, depth + 1, evolution.text, seen);
+  };
+  walk(root, 0, "", new Set());
+  return lines.length > 1 ? lines.join("") : '<p class="muted">Does not evolve.</p>';
+}
+function familyMembers(id) {
+  const members = [];
+  const walk = (speciesId, seen) => {
+    if (seen.has(speciesId)) return;
+    seen.add(speciesId); members.push(speciesId);
+    for (const evolution of (speciesById.get(speciesId)?.evolutions || [])) walk(evolution.target, seen);
+  };
+  walk(familyRoot(id), new Set());
+  return members;
+}
+function spotsTable(spots, showSpecies) {
+  return `<table><tr>${showSpecies ? "<th>Pokémon</th>" : ""}<th>Area</th><th>Method</th><th class="r">Rate</th><th class="r">Levels</th></tr>` +
+    spots.map(spot => `<tr>${showSpecies ? `<td>${speciesLink(spot.species)}</td>` : ""}<td><a href="${areaHref(spot.area)}">${escapeHtml(spot.area)}</a><br><span class="muted small">${escapeHtml(spot.unlock)}</span></td><td class="small">${spot.method}</td><td class="r">${spot.rate}%</td><td class="r small">${levelText(spot.minLevel, spot.maxLevel)}</td></tr>`).join("") + "</table>";
+}
+function whereHtml(species) {
+  const own = spotsBySpecies.get(species.id) || [];
+  let html = own.length ? spotsTable(own, false) : '<p class="muted">Not in the wild as this stage.</p>';
+  if (!own.length) {
+    const familySpots = familyMembers(species.id).filter(member => member !== species.id)
+      .flatMap(member => (spotsBySpecies.get(member) || []).map(spot => ({ ...spot, species: member })));
+    if (familySpots.length) html += `<p class="small">Its family in the wild (evolve it, or breed it from them):</p>` + spotsTable(familySpots, true);
+  }
+  const source = coverageByName.get(species.name);
+  const blocked = blockedByName.get(species.name);
+  if (species.id === baseByDex.get(species.dex).id) {
+    if (source) html += `<p class="small muted">Coverage checker: <span class="ok">obtainable</span> — ${escapeHtml(source.kind)}: ${escapeHtml(source.detail)}</p>`;
+    else if (blocked) html += `<p class="small muted">Coverage checker: <span class="warn">blocked</span> — ${escapeHtml(blocked.join("; "))}</p>`;
+    else html += `<p class="small muted">Coverage checker: <span class="warn">no source yet</span></p>`;
+  }
+  return html;
+}
+function movesTable(entries, withLevel) {
+  if (!entries.length) return '<p class="muted">None.</p>';
+  return `<table><tr>${withLevel ? '<th class="r">Lv</th>' : ""}<th>Move</th><th>Type</th><th>Cat.</th><th class="r">Pow</th><th class="r">Acc</th><th class="r">PP</th></tr>` +
+    entries.map(([level, moveId]) => {
+      const move = DATA.moves[moveId];
+      if (!move) return "";
+      return `<tr title="${escapeHtml(move.description)}">${withLevel ? `<td class="r">${level}</td>` : ""}<td>${escapeHtml(move.name)}${move.priority ? ` <span class="muted small">(+${move.priority})</span>` : ""}</td><td>${typeBadge(move.type)}</td><td class="small">${move.category}</td><td class="r">${move.power > 1 ? move.power : move.power === 1 ? "var" : "—"}</td><td class="r">${move.accuracy || "—"}</td><td class="r">${move.pp}</td></tr>`;
+    }).join("") + "</table>";
+}
+function battleTips(species) {
+  const [hp, attack, defense, specialAttack, specialDefense, speed] = species.stats;
+  const tips = [];
+  if (Math.abs(defense - specialDefense) >= 10) {
+    tips.push(defense < specialDefense ? `Hit it with <b>physical</b> moves: Defense ${defense} is lower than Sp. Def ${specialDefense}.`
+                                       : `Hit it with <b>special</b> moves: Sp. Def ${specialDefense} is lower than Defense ${defense}.`);
+  } else tips.push(`Defense ${defense} and Sp. Def ${specialDefense} are about even: physical or special both work.`);
+  if (Math.abs(attack - specialAttack) >= 10) tips.push(attack > specialAttack ? `It attacks mostly <b>physically</b> (Atk ${attack} vs SpA ${specialAttack}).` : `It attacks mostly with <b>special</b> moves (SpA ${specialAttack} vs Atk ${attack}).`);
+  tips.push(`Speed ${speed}.`);
+  return tips.map(tip => `<div class="tip">${tip}</div>`).join("");
+}
+function abilityNotes(species) {
+  const notes = [];
+  for (const ability of species.abilities) {
+    const effect = ABILITY_MATCHUPS[ability.name];
+    if (!effect) continue;
+    const parts = Object.entries(effect).map(([type, value]) => type === "*" ? value : `${type} ${value === 0 ? "immune" : value + "×"}`);
+    notes.push(`<b>${escapeHtml(ability.name)}</b>${ability.hidden ? " (hidden)" : ""}: ${parts.join(", ")}`);
+  }
+  return notes.length ? `<p class="small muted">If it has: ${notes.join("; ")}.</p>` : "";
+}
+
+function renderSpecies(app, id) {
+  const species = speciesById.get(id);
+  id = species ? species.id : id;
+  if (!species) { app.innerHTML = '<p>Not found.</p>'; return; }
+  const forms = formsByDex.get(species.dex);
+  const total = species.stats.reduce((a, b) => a + b, 0);
+  const moveTabs = [["Level-up", species.levelUp, true], ["TM & tutor", species.teachable.map(move => ["", move]).sort((a, b) => (DATA.moves[a[1]]?.name || "").localeCompare(DATA.moves[b[1]]?.name || "")), false], ["Egg", species.eggMoves.map(move => ["", move]), false]];
+  app.innerHTML = `
+    <a class="back" href="#pokemon">‹ All Pokémon</a>
+    <div class="title"><span class="num">${pad(species.dex)}</span><h1>${escapeHtml(species.name)}</h1><span class="muted">${escapeHtml(species.category)} Pokémon</span></div>
+    <div>${species.types.map(typeBadge).join("")}</div>
+    ${forms.length > 1 ? `<div class="chips">${forms.map(form => form.id === id ? `<span class="on">${escapeHtml(formLabel(form))}</span>` : `<a href="${speciesHref(form.id)}">${escapeHtml(formLabel(form))}</a>`).join("")}</div>` : ""}
+    <div class="card"><h2>Type matchups (hits on it)</h2>${matchupHtml(species.types)}${abilityNotes(species)}</div>
+    <div class="card"><h2>Base stats</h2>
+      ${species.stats.map((value, index) => `<div class="stat"><span class="muted">${STAT_NAMES[index]}</span><b>${value}</b><span class="track"><span class="fill" style="display:block;width:${Math.min(100, value / 2.55)}%"></span></span></div>`).join("")}
+      <div class="stat"><span class="muted">Total</span><b>${total}</b><span></span></div>
+      ${battleTips(species)}</div>
+    <div class="card"><h2>Abilities</h2>${species.abilities.map(ability => `<p style="margin:4px 0"><b>${escapeHtml(ability.name)}</b>${ability.hidden ? ' <span class="muted small">(hidden)</span>' : ""}<br><span class="small muted">${escapeHtml(ability.description)}</span></p>`).join("")}</div>
+    <div class="card"><h2>Evolution</h2>${evolutionHtml(id)}</div>
+    <div class="card"><h2>Where to find</h2>${whereHtml(species)}</div>
+    <div class="card"><h2>Moves</h2><div class="tabs">${moveTabs.map(([label, list], index) => `<button data-tab="${index}" class="${index === 0 ? "on" : ""}">${label} (${list.length})</button>`).join("")}</div><div id="moves"></div></div>
+    <div class="card"><h2>Info</h2><dl>
+      <dt>Catch rate</dt><dd>${species.catchRate}</dd>
+      <dt>Gender</dt><dd>${species.genderFemalePercent === null ? "Genderless" : `${100 - species.genderFemalePercent}% male, ${species.genderFemalePercent}% female`}</dd>
+      <dt>Egg groups</dt><dd>${species.eggGroups.join(", ") || "—"}</dd>
+      <dt>Growth</dt><dd>${escapeHtml(species.growth)}</dd>
+      <dt>Size</dt><dd>${species.heightMeters} m, ${species.weightKilograms} kg</dd>
+      <dt>Wild items</dt><dd>${species.heldItems.map(escapeHtml).join(", ") || "—"}</dd>
+      ${species.cannotBeTraded ? "<dt>Trade</dt><dd>Cannot be traded</dd>" : ""}
+    </dl>${species.description ? `<p class="small muted">${escapeHtml(species.description)}</p>` : ""}</div>`;
+  const movesBox = document.getElementById("moves");
+  const showMoves = index => {
+    movesBox.innerHTML = movesTable(moveTabs[index][1], moveTabs[index][2]);
+    app.querySelectorAll(".tabs button").forEach(button => button.classList.toggle("on", Number(button.dataset.tab) === index));
+  };
+  app.querySelectorAll(".tabs button").forEach(button => button.addEventListener("click", () => showMoves(Number(button.dataset.tab))));
+  showMoves(0);
+  window.scrollTo(0, 0);
+}
+
+function renderAreaList(app) {
+  const state = renderAreaList.state || (renderAreaList.state = { text: "" });
+  app.innerHTML = `<div class="controls"><input type="search" id="search" placeholder="Search area, or a Pokémon to see where it is" value="${escapeHtml(state.text)}" autocomplete="off"><span></span></div><div id="list"></div>`;
+  const draw = () => {
+    const text = state.text.trim().toLowerCase();
+    let html = "";
+    let lastUnlock = "";
+    for (const area of DATA.areas) {
+      const speciesNames = area.tables.flatMap(table => table.slots.map(slot => displayName(speciesById.get(slot.species) || { dex: 0, name: slot.species, id: slot.species })));
+      const nameMatch = area.name.toLowerCase().includes(text);
+      const speciesMatch = text && speciesNames.some(name => name.toLowerCase().includes(text));
+      if (text && !nameMatch && !speciesMatch) continue;
+      if (area.unlock !== lastUnlock) { html += `<div class="group-title">${escapeHtml(area.unlock)}</div>`; lastUnlock = area.unlock; }
+      const levels = area.tables[0].slots;
+      const minLevel = Math.min(...levels.map(slot => slot.minLevel)), maxLevel = Math.max(...levels.map(slot => slot.maxLevel));
+      html += `<div class="list"><a href="${areaHref(area.name)}"><span class="num">${levelText(minLevel, maxLevel)}</span><span>${escapeHtml(area.name)}<br><span class="muted small">${area.tables.map(table => table.method).join(" · ")}</span></span><span class="num">›</span></a></div>`;
+    }
+    document.getElementById("list").innerHTML = html || '<p class="muted">No match.</p>';
+  };
+  document.getElementById("search").addEventListener("input", event => { state.text = event.target.value; draw(); });
+  draw();
+}
+
+function renderArea(app, area) {
+  if (!area) { app.innerHTML = "<p>Not found.</p>"; return; }
+  app.innerHTML = `<a class="back" href="#areas">‹ All areas</a>
+    <div class="title"><h1>${escapeHtml(area.name)}</h1><span class="muted">${escapeHtml(area.unlock)} · ${escapeHtml(area.map)}</span></div>` +
+    area.tables.map(table => {
+      const totals = new Map();
+      for (const slot of table.slots) totals.set(slot.species, (totals.get(slot.species) || 0) + slot.rate);
+      return `<div class="card"><h2>${table.method}</h2><table><tr><th class="r">Slot</th><th>Pokémon</th><th>Type</th><th class="r">Rate</th><th class="r">Levels</th></tr>` +
+        table.slots.map((slot, index) => {
+          const species = speciesById.get(slot.species);
+          const total = totals.get(slot.species);
+          return `<tr><td class="r muted">${index + 1}</td><td>${speciesLink(slot.species)}${total !== slot.rate ? ` <span class="muted small">(${total}% total)</span>` : ""}</td><td>${(species?.types || []).map(typeBadge).join("")}</td><td class="r">${slot.rate}%</td><td class="r small">${levelText(slot.minLevel, slot.maxLevel)}</td></tr>`;
+        }).join("") + "</table></div>";
+    }).join("");
+  window.scrollTo(0, 0);
+}
+
+function renderTypes(app) {
+  const state = renderTypes.state || (renderTypes.state = { picked: [] });
+  const draw = () => {
+    const picked = state.picked;
+    app.innerHTML = `<div class="card"><h2>Defending types (pick up to 2)</h2><div class="picker">${DATA.types.map(type => `<button data-type="${type}" class="${picked.includes(type) ? "on" : ""}">${typeBadge(type)}</button>`).join("")}</div></div>` +
+      (picked.length ? `<div class="card"><h2>Hits on ${picked.join(" / ")}</h2>${matchupHtml(picked)}</div>` : "") +
+      (picked.length === 1 ? `<div class="card"><h2>${picked[0]} attacking</h2>${attackHtml(picked[0])}</div>` : "");
+    app.querySelectorAll(".picker button").forEach(button => button.addEventListener("click", () => {
+      const type = button.dataset.type;
+      state.picked = picked.includes(type) ? picked.filter(t => t !== type) : [...picked, type].slice(-2);
+      draw();
+    }));
+  };
+  draw();
+}
+function attackHtml(attacker) {
+  const row = DATA.typeChart[attacker];
+  const groups = [[2, "2×"], [0.5, "½×"], [0, "0×"]];
+  return '<div class="matchups">' + groups.map(([value, label]) => {
+    const list = DATA.types.filter(type => row[type] === value);
+    return list.length ? `<div><b class="${value > 1 ? "ok" : "warn"}">${label}</b><span>${list.map(typeBadge).join("")}</span></div>` : "";
+  }).join("") + "</div>";
+}
+
+function renderDebug(app) {
+  const coverage = DATA.coverage;
+  const notWild = [...baseByDex.values()].filter(s => !familyMembers(s.id).some(member => spotsBySpecies.has(member)) && !s.legendary);
+  const onePercent = [...baseByDex.values()].filter(s => {
+    const spots = familyMembers(s.id).flatMap(member => spotsBySpecies.get(member) || []);
+    return spots.length && spots.every(spot => spot.rate <= 1);
+  });
+  const list = items => items.length ? `<p class="small">${items.join(", ")}</p>` : '<p class="muted">None.</p>';
+  app.innerHTML = `
+    <div class="card"><h2>Coverage</h2><p style="font-size:28px;margin:0"><b>${coverage.obtainable_count}</b> <span class="muted">/ 1025 obtainable</span></p></div>
+    <div class="card"><h2>Blocked (${Object.keys(coverage.blocked || {}).length})</h2><table>${Object.entries(coverage.blocked || {}).map(([name, reasons]) => `<tr><td>${escapeHtml(name)}</td><td class="small muted">${escapeHtml(reasons.join("; "))}</td></tr>`).join("")}</table></div>
+    <div class="card"><h2>No source (${(coverage.no_source || []).length})</h2>${list((coverage.no_source || []).map(escapeHtml))}</div>
+    <div class="card"><h2>Family only at 1% in the wild (${onePercent.length})</h2>${list(onePercent.map(s => speciesLink(s.id)))}</div>
+    <div class="card"><h2>Family not in the wild, not legendary (${notWild.length})</h2>${list(notWild.map(s => speciesLink(s.id)))}</div>
+    <div class="card"><h2>Limited evolution items</h2><table>${Object.entries(coverage.limited_item_uses || {}).map(([item, use]) => `<tr><td>${escapeHtml(item.replace("ITEM_", ""))}</td><td class="small">${use.used_by.length} of ${use.supply} used: ${use.used_by.map(id => speciesLink(id)).join(", ")}</td></tr>`).join("")}</table></div>`;
+}
+
+function route() {
+  const app = document.getElementById("app");
+  const hash = location.hash.slice(1) || "pokemon";
+  const view = hash.startsWith("p-") ? "p" : hash.startsWith("a-") ? "a" : hash;
+  const tab = { p: "pokemon", a: "areas" }[view] || view;
+  document.querySelectorAll("#nav a").forEach(link => link.classList.toggle("active", link.dataset.tab === tab));
+  if (view === "p") renderSpecies(app, speciesBySlug.get(hash.slice(2))?.id || "");
+  else if (view === "a") renderArea(app, areaBySlug.get(hash.slice(2)));
+  else if (view === "areas") renderAreaList(app);
+  else if (view === "types") renderTypes(app);
+  else if (view === "debug") renderDebug(app);
+  else renderPokemonList(app);
+}
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
