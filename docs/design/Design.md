@@ -144,9 +144,19 @@ Birch's bag on Route 101 offers **Emolga, Eevee and Pikachu** (left, middle, rig
 - One save gets only one starter, so all three also need another source. Pikachu is already wild (Safari Zone); Eevee and Emolga need wild spots in the placement table. The coverage checker currently counts all three starters (and Eevee's evolutions), so it overstates by up to 8 for whichever two you skip
 - If I share the hack later, the three species may change; keep them in one place so that is a three-line edit
 
-**Boosted starter (feature/starter-boost-CM).** Whichever starter you pick is shiny, has 31 IVs in every stat and a Timid nature (+Speed, -Attack), so it stays usable all game. Personal choice for my own save; a shared version would drop this. Where: `GiveBoostedStarter` in `src/battle_setup.c`, which builds the starter from a `PokemonTemplate` instead of a random one. The starter-pick screen still shows the normal colors; the shiny shows from the first battle on.
+**Starter forms (feature/starter-boost-CM).** Birch's bag gives starter forms, like Let's Go's starter Pikachu and Eevee: Starter Emolga, Starter Eevee and Starter Pikachu (`src/starter_choose.c`). Personal choice for my own save; a shared version would drop this.
 
-- Ability: \_\_\_ (to decide). Emolga's normal ability, Static, makes Electric-type wild encounters more likely while it leads the party (`src/wild_encounter.c`), which I don't want. Its hidden ability is Motor Drive
+| | HP | Atk | Def | SpA | SpD | Spe | Total | Ability | Nature |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Starter Emolga (new, `SPECIES_EMOLGA_STARTER`) | 55 | 75 | 60 | 75 | 60 | 110 | 435 | Transistor (Electric moves x1.3, stacks with STAB for x1.95); hidden: Motor Drive | Timid |
+| Starter Pikachu (expansion) | 45 | 80 | 50 | 75 | 60 | 120 | 430 | Static | Random |
+| Starter Eevee (expansion) | 65 | 75 | 70 | 65 | 85 | 75 | 435 | Run Away or Adaptability | Random |
+
+- All three are shiny, with 31 IVs in every stat (`GiveBoostedStarter` in `src/battle_setup.c`; the forms also set `perfectIVCount`). The starter-pick screen still shows the normal colors
+- Like Let's Go's starters they cannot evolve, breed or be traded. They count as their species in the Pokedex. Wild Pikachu and Eevee still exist, so Raichu and the Eeveelutions stay obtainable
+- Starter Emolga's total matches the other two (435), a small step up from Emolga's 428: Speed 103 to 110, and Transistor in place of Static. Normal Emolga keeps Static, including its overworld effect (an Emolga with Static leading the party makes Electric-type encounters more likely)
+- Adding the species does not change the save layout: the only save array sized by species count (DexNav search levels) is turned off
+- Moves: same as Emolga for now; a custom move list is still to decide
 
 **Decided:** the rival keeps vanilla teams. The new trio has no type triangle to counter, and Emolga does not evolve, so a matching rival would be a weak final fight. Revisit with the phase 2 battle revamp.
 
@@ -245,7 +255,7 @@ Every NPC, item source, event or line of dialogue the hack adds. Add a row whene
 | Regional-form sources | 10 Pokedex entries evolve only from a regional form: Perrserker, Sirfetch'd, Mr. Rime, Cursola, Obstagoon, Runerigus (Galarian), Overqwil, Sneasler, Basculegion (Hisuian / White-Striped), Clodsire (Paldean). Plan: regional tourists trade the regional form for a regular one (Item and form sources tab) | Open |
 | Script-trigger evolutions | Kubfu (scroll towers) and similar need a trigger object placed on a map | Open |
 | Item sources | Evolution items missing in vanilla Hoenn: 39 missing, with a proposed Hoenn spot for each in the Item and form sources tab | Planned (feature/item-sources-CM); locations still to decide |
-| Boosted starter | The starter is shiny, with perfect IVs and a Timid nature; ability to decide | In progress (feature/starter-boost-CM) |
+| Starter forms | Birch's bag gives Starter Emolga (new species: Speed 110, Transistor), Starter Eevee and Starter Pikachu; all shiny with perfect IVs, Emolga Timid | In progress (feature/starter-boost-CM); custom moves to decide |
 | Exp Share on at new game | Party-wide exp from the first battle; Mr. Stone's Exp. Share turns it off and on | Done (feature/exp-share-default-on-CM) |
 | Upside-down trick for Malamar | Not needed: the expansion already evolves Inkay at level 30, no flip. Optional joke item that flips the screen | Optional |
 

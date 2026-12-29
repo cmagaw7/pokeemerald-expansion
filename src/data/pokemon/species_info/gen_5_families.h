@@ -8565,6 +8565,79 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .levelUpLearnset = sEmolgaLevelUpLearnset,
         .teachableLearnset = sEmolgaTeachableLearnset,
         .eggMoveLearnset = sEmolgaEggMoveLearnset,
+        .formSpeciesIdTable = sEmolgaFormSpeciesIdTable,
+    },
+    // Catch Them All: starter form, like Let's Go's starter Pikachu. Speed 110 (435 total), Transistor, no eggs.
+    [SPECIES_EMOLGA_STARTER] =
+    {
+        .baseHP        = 55,
+        .baseAttack    = 75,
+        .baseDefense   = 60,
+        .baseSpeed     = 110,
+        .baseSpAttack  = 75,
+        .baseSpDefense = 60,
+        .types = MON_TYPES(TYPE_ELECTRIC, TYPE_FLYING),
+        .catchRate = 200,
+        .expYield = 150,
+        .evYield_Speed = 2,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED),
+        .abilities = { ABILITY_TRANSISTOR, ABILITY_NONE, ABILITY_MOTOR_DRIVE },
+        .bodyColor = BODY_COLOR_WHITE,
+        .speciesName = _("Emolga"),
+        .cryId = CRY_EMOLGA,
+        .natDexNum = NATIONAL_DEX_EMOLGA,
+        .categoryName = _("Sky Squirrel"),
+        .height = 4,
+        .weight = 50,
+        .description = COMPOUND_STRING(
+            "It glides using its cape-like membrane.\n"
+            "It grills berries and bug Pokémon with\n"
+            "electric shocks from the pouches on its\n"
+            "cheeks and makes a meal of them."),
+        .pokemonScale = 491,
+        .pokemonOffset = 12,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Emolga,
+        .frontPicSize = MON_COORDS_SIZE(64, 48),
+        .frontPicYOffset = 17,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 21),
+            ANIMCMD_FRAME(1, 45),
+            ANIMCMD_FRAME(1, 10),
+            ANIMCMD_FRAME(0, 10),
+        ),
+        .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE_SLOW,
+        .enemyMonElevation = 19,
+        .backPic = gMonBackPic_Emolga,
+        .backPicSize = MON_COORDS_SIZE(56, 40),
+        .backPicYOffset = 16,
+        .backAnimId = BACK_ANIM_CONVEX_DOUBLE_ARC,
+        .palette = gMonPalette_Emolga,
+        .shinyPalette = gMonShinyPalette_Emolga,
+        .iconSprite = gMonIcon_Emolga,
+        .iconPalIndex = 2,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(0, 13, SHADOW_SIZE_S)
+        FOOTPRINT(Emolga)
+        OVERWORLD(
+            sPicTable_Emolga,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Emolga,
+            gShinyOverworldPalette_Emolga
+        )
+        .levelUpLearnset = sEmolgaLevelUpLearnset,
+        .teachableLearnset = sEmolgaTeachableLearnset,
+        .cannotBeTraded = TRUE,
+        .perfectIVCount = NUM_STATS,
+        .formSpeciesIdTable = sEmolgaFormSpeciesIdTable,
     },
 #endif //P_FAMILY_EMOLGA
 

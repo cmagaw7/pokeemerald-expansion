@@ -1434,6 +1434,14 @@ static const u16 sSawsbuckFormSpeciesIdTable[] = {
 };
 #endif //P_FAMILY_DEERLING
 
+#if P_FAMILY_EMOLGA
+static const u16 sEmolgaFormSpeciesIdTable[] = {
+    SPECIES_EMOLGA,
+    SPECIES_EMOLGA_STARTER,
+    FORM_SPECIES_END,
+};
+#endif //P_FAMILY_EMOLGA
+
 #if P_FAMILY_TYNAMO
 static const u16 sEelektrossFormSpeciesIdTable[] = {
     SPECIES_EELEKTROSS,

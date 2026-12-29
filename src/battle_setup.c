@@ -1008,7 +1008,8 @@ void ChooseStarter(void)
     gMain.savedCallback = CB2_GiveStarter;
 }
 
-// Catch Them All: the starter is shiny, has perfect IVs and a Timid nature.
+// Catch Them All: the starter (a starter form, like Let's Go's) is shiny with perfect IVs.
+// Starter Emolga is Timid; Starter Eevee and Pikachu get a random nature.
 static void GiveBoostedStarter(enum Species species)
 {
     u32 i;
@@ -1017,7 +1018,7 @@ static void GiveBoostedStarter(enum Species species)
     monTemplate.species = species;
     monTemplate.level = 5;
     monTemplate.heldItem = ITEM_NONE;
-    monTemplate.nature = NATURE_TIMID;
+    monTemplate.nature = (species == SPECIES_EMOLGA_STARTER) ? NATURE_TIMID : NATURE_RANDOM;
     monTemplate.gender = MON_GENDER_RANDOM;
     monTemplate.isShiny = TRUE;
     monTemplate.doNotUseDefaultShinyness = TRUE;

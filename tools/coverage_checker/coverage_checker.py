@@ -780,7 +780,7 @@ def main() -> int:
     }
     chosen_starter: str = f"SPECIES_{arguments.starter}"
     for species_constant, record in collect_script_sources(repo_root, hoenn_maps, arguments.include_event_maps).items():
-        if record.detail == "starter choice" and species_constant != chosen_starter:
+        if record.detail == "starter choice" and species_constant not in (chosen_starter, f"{chosen_starter}_STARTER"):
             continue  # one save gets one starter
         seed_sources.setdefault(canonical_species(species_constant, aliases), record)
 
