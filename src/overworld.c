@@ -10,6 +10,7 @@
 #include "clock.h"
 #include "dexnav.h"
 #include "event_data.h"
+#include "starter_choose.h"
 #include "event_object_movement.h"
 #include "event_scripts.h"
 #include "fake_rtc.h"
@@ -2144,6 +2145,9 @@ void CB2_ContinueSavedGame(void)
     // Catch Them All: saves from before the National Dex change switch to it on load.
     if (!IsNationalPokedexEnabled())
         EnableNationalPokedex();
+    // Catch Them All: saves from before followers learn which species is their starter.
+    if (VarGet(VAR_STARTER_FOLLOWER_SPECIES) == SPECIES_NONE && FlagGet(FLAG_SYS_POKEMON_GET))
+        VarSet(VAR_STARTER_FOLLOWER_SPECIES, GetStarterPokemon(VarGet(VAR_STARTER_MON)));
     if (gMapHeader.mapLayoutId == LAYOUT_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR)
         InitBattlePyramidMap(TRUE);
     else if (trainerHillMapId != 0)

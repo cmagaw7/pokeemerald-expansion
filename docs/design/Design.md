@@ -280,6 +280,7 @@ Every NPC, item source, event or line of dialogue the hack adds. Add a row whene
 | Early stone balls | Six new item balls give one early stone each (Water, Leaf, Sun, Dawn, Shiny, Dusk); see Item and form sources | Done (feature/item-sources-CM) |
 | Starter forms | Birch's bag gives Starter Emolga (new species: Speed 110, Transistor), Starter Eevee and Starter Pikachu; all shiny with perfect IVs, Emolga Timid | Done (feature/starter-boost-CM) |
 | National Dex from the start | The Pokedex lists all 1,025 species in National order from the beginning; older saves switch on load | Done (feature/hgss-pokedex-CM) |
+| Starter follower | Only the starter follows the player in the overworld (HGSS-style followers, `OW_FOLLOWERS_ENABLED`), whenever it is in the party and not fainted, even if it is not the lead. Shiny like the starter. Species kept in VAR_STARTER_FOLLOWER_SPECIES (was VAR_UNUSED_0x404E); older saves fill it on load | In progress (feature/starter-follower-CM) |
 | Exp Share on at new game | Party-wide exp from the first battle; Mr. Stone's Exp. Share turns it off and on | Done (feature/exp-share-default-on-CM) |
 | Upside-down trick for Malamar | Not needed: the expansion already evolves Inkay at level 30, no flip. Optional joke item that flips the screen | Optional |
 
