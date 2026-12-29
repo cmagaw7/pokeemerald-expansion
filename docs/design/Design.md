@@ -123,6 +123,10 @@ Slot rates and the full area list live in the Placement table tab.
 
 Result (feature/wild-placement-CM): all 330 families that needed a spot are placed; 310 of 396 non-starter families are in 3 or 4 areas. Vanilla is about 27% of grass encounters. Outside their biome: Snorlax (accepted) and Riolu (hand-placed). Above 505: 16, all in rare slots from Badge 8 on, plus Dhelmise.
 
+### In-game Pokedex (in progress: feature/hgss-pokedex-CM)
+
+The expansion's HeartGold/SoulSilver-style Pokedex, one config switch (`POKEDEX_PLUS_HGSS` in `include/config/pokedex_plus_hgss.h`): pages for stats, moves (level, egg, TM, tutor) and evolutions with their methods, next to the usual area map. No save data. Rates, type matchups and route tables are left to the Pokedex app below. Decided: route tables fill in from the Pokedex's seen flag (seen anywhere, wild or trainer battle), not per route, so no new save data; spawn rates are shown.
+
 ### Pokedex app (planned: feature/pokedex-app-CM)
 
 A Pokedex that runs outside the game (on the PC, next to the emulator), built from this repo's data so it always matches the ROM. For each species:
