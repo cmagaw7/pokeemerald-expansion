@@ -155,6 +155,7 @@ Birch's bag on Route 101 offers **Emolga, Eevee and Pikachu** (left, middle, rig
 - All three are shiny, with 31 IVs in every stat (`GiveBoostedStarter` in `src/battle_setup.c`; the forms also set `perfectIVCount`). The starter-pick screen still shows the normal colors
 - Like Let's Go's starters they cannot evolve, breed or be traded. They count as their species in the Pokedex. Wild Pikachu and Eevee still exist, so Raichu and the Eeveelutions stay obtainable
 - Starter Emolga's total matches the other two (435), a small step up from Emolga's 428: Speed 103 to 110, and Transistor in place of Static. Normal Emolga keeps Static, including its overworld effect (an Emolga with Static leading the party makes Electric-type encounters more likely)
+- Growth rate: Medium Slow, like the real starters (Pikachu, Eevee and Emolga are normally Medium Fast). It needs less exp than Medium Fast until level 68, so the starter levels a bit faster through the story
 - Adding the species does not change the save layout: the only save array sized by species count (DexNav search levels) is turned off
 - Balance: each starter's own-type moves hit at about x2: Transistor plus STAB is x1.95 (Emolga, Pikachu), Adaptability is x2.0 (Eevee). Wild Pikachu and Eevee are unchanged
 - Partner moves (from Let's Go), in three groups that follow Let's Go's three partner tutors (Cerulean, Celadon, Fuchsia), placed at Emerald's Gym 2, 4 and 5 levels (`src/data/pokemon/level_up_learnsets/catch_them_all.h`), added to each species' Gen 9 list:
