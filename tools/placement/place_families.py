@@ -62,21 +62,20 @@ TEMPORARY_TABLES: set[tuple[str, str]] = {("Route 130", "land")}
 # Hand-picked spots, placed before everything else and allowed past the strength ceiling.
 PINNED_PLACEMENTS: dict[str, tuple[str, str]] = {"Dhelmise": ("Mt. Pyre 6F", "land"), "Skwovet": ("Route 120", "land")}
 # Single slots set by hand: (area, method, slot index) -> species. 1% surprises that fit the place:
-# Riolu on the first route, Dreepy in dark Granite Cave, Gible on warm Fiery Path, Goomy on rainy Route 120.
+# Riolu on the first route, Ditto on Route 103 (early breeding), Dreepy in dark Granite Cave, Gible on warm Fiery Path, Goomy on rainy Route 120.
 FIXED_SLOTS: dict[tuple[str, str, int], str] = {
     ("Route 101", "land", 11): "SPECIES_RIOLU",
+    ("Route 103", "land", 11): "SPECIES_DITTO",
     ("Granite Cave B2F", "land", 11): "SPECIES_DREEPY",
     ("Fiery Path", "land", 11): "SPECIES_GIBLE",
     ("Route 120", "land", 11): "SPECIES_GOOMY",
 }
-# Families that get no extra spots in the fill pass: Ditto stays post-game (Desert Underpass), as decided.
-NO_EXTRA_SPOTS: set[str] = {"Ditto"}
 # Pseudo-legendaries (three stages ending at 600, like Dragonite): rare slots only, and only from this unlock on.
 PSEUDO_LEGENDARY_FINAL_STRENGTH: int = 600
 PSEUDO_LEGENDARY_MAXIMUM_RATE: int = 5
 PSEUDO_LEGENDARY_EARLIEST_UNLOCK: str = "Badge 6"
 # Early areas lean toward early generations: score bonus for Gen 1-3 (full) and Gen 4 (half), by unlock.
-EARLY_GENERATION_BONUS: dict[str, float] = {"Start": 4.0, "Badge 1": 4.0, "Badge 2": 3.0, "Badge 3": 2.0, "Badge 4": 2.0, "Badge 5": 1.0}
+EARLY_GENERATION_BONUS: dict[str, float] = {"Start": 8.0, "Badge 1": 8.0, "Badge 2": 6.0, "Badge 3": 4.0, "Badge 4": 4.0, "Badge 5": 2.0, "Badge 6": 1.0}
 # Starters stop at their middle stage, so the final form is still earned by levelling.
 STARTER_MAXIMUM_STAGE: int = 1
 # Fill pass: most areas one new family appears in, so leftovers spread over many families.
@@ -639,7 +638,7 @@ def main() -> int:
             if slot.status in ("anchor", "new", "starter") and slot.family in family_by_name:
                 areas_of_family[family_by_name[slot.family].chain_id].add(slot.area_name)
         spot_count: dict[str, int] = defaultdict(int, {chain_id: len(names) for chain_id, names in areas_of_family.items()})
-        candidates: list[Family] = [family for family in families.values() if not family.starter_set and family.name not in NO_EXTRA_SPOTS]
+        candidates: list[Family] = [family for family in families.values() if not family.starter_set]
         for round_limit in (MINIMUM_SPOTS_PER_FAMILY, MAXIMUM_SPOTS_PER_FAMILY):  # everyone up to 3 first, then a 4th
             for slot in sorted((s for s in slots if s.status == "free"), key=lambda s: -s.rate):
                 best_extra: tuple[float, Family, int] | None = None
