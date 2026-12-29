@@ -127,9 +127,9 @@ Result (feature/wild-placement-CM): all 330 families that needed a spot are plac
 
 The expansion's HeartGold/SoulSilver-style Pokedex, one config switch (`POKEDEX_PLUS_HGSS` in `include/config/pokedex_plus_hgss.h`): pages for stats, moves (level, egg, TM, tutor) and evolutions with their methods, next to the usual area map. National Dex order (1 to 1,025) from the start instead of the Hoenn list, which hid every non-Hoenn species: `EnableNationalPokedex` runs on a new game and when an older save loads (`src/new_game.c`, `src/overworld.c`). It uses save fields that already exist, so saves stay compatible; Birch's post-game upgrade scene still plays, with nothing left to upgrade. No new save data. Rates, type matchups and route tables are left to the Pokedex app below. Decided: route tables fill in from the Pokedex's seen flag (seen anywhere, wild or trainer battle), not per route, so no new save data; spawn rates are shown.
 
-### Pokedex app (planned: feature/pokedex-app-CM)
+### Pokedex app (in progress: feature/pokedex-app-CM)
 
-A Pokedex that runs outside the game (on the PC, next to the emulator), built from this repo's data so it always matches the ROM. For each species:
+A Pokedex that runs outside the game (on the PC or phone, next to the emulator), built from this repo's data so it always matches the ROM. Built as one HTML file: `python3 tools/pokedex_app/build_pokedex.py` writes `build/pokedex/index.html` (see `tools/pokedex_app/README.md`). It lists every species whatever the save has seen (a cheat sheet and a debugging tool), plus every area's spawn table and a Debug tab with the coverage checker's results. Reading the save file to mark seen and caught species is a later option. For each species:
 
 - Where to catch it: areas, method (grass, surf, rod, rock smash), rate and levels, from `wild_encounters.json`; plus gifts, trades and special encounters as they are added
 - Evolutions: how and at what level (or item, friendship, trade)
@@ -137,7 +137,7 @@ A Pokedex that runs outside the game (on the PC, next to the emulator), built fr
 - Types, with weaknesses, resistances and immunities worked out from the type chart
 - Base stats and total, abilities (including hidden), egg groups, gender ratio, catch rate, held items
 
-Like a Bulbapedia page, but for this hack's data. Format still to decide (a web page or a desktop app).
+Like a Bulbapedia page, but for this hack's data. Format: a single web page.
 
 ### Starter choices (done: feature/starter-choices-CM)
 
@@ -398,7 +398,7 @@ Each milestone is one feature branch.
 10. Trade NPC, Karrablast and Shelmet only; on hold until both are placed (feature/trade-npc-CM)
 11. Legendaries and mythicals, plus the 31 paradox Pokemon and Ultra Beasts, and possibly the new spawn method (feature/legendaries-CM); checker now reports 1,025 / 1,025
 12. Revisit wild spawns: add more second and third stages on later routes as stronger encounters (feature/wild-evolved-stages-CM)
-13. Pokedex app outside the game (feature/pokedex-app-CM), see Pokedex app
+13. Pokedex app outside the game (feature/pokedex-app-CM), see Pokedex app; moved ahead of 8 to 12 because it helps testing
 14. Final playthrough
 
 Small config changes, any time: reusable TMs (feature/reusable-tms-CM, done), see Battle mechanics config
