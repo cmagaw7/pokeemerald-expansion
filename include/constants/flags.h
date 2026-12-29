@@ -665,8 +665,8 @@
 #define FLAG_HIDDEN_ITEM_ROUTE_105_BIG_PEARL                 (FLAG_HIDDEN_ITEMS_START + 0x6F)
 
 #define FLAG_UNUSED_0x264  0x264 // Unused Flag
-#define FLAG_UNUSED_0x265  0x265 // Unused Flag
-#define FLAG_UNUSED_0x266  0x266 // Unused Flag
+#define FLAG_ITEM_SAFARI_ZONE_NORTH_PEAT_BLOCK                      0x265 // Catch Them All: evolution item
+#define FLAG_ITEM_SAFARI_ZONE_NORTH_BLACK_AUGURITE                  0x266 // Catch Them All: evolution item
 #define FLAG_UNUSED_0x267  0x267 // Unused Flag
 #define FLAG_UNUSED_0x268  0x268 // Unused Flag
 #define FLAG_UNUSED_0x269  0x269 // Unused Flag
@@ -1077,7 +1077,7 @@
 #define FLAG_ITEM_ROUTE_119_SUPER_REPEL                             0x400
 #define FLAG_ITEM_ROUTE_119_ZINC                                    0x401
 #define FLAG_ITEM_ROUTE_119_ELIXIR_1                                0x402
-#define FLAG_ITEM_ROUTE_119_LEAF_STONE                              0x403
+#define FLAG_ITEM_ROUTE_119_WHIPPED_DREAM                           0x403 // Catch Them All: was a stone, now in the Lilycove store
 #define FLAG_ITEM_ROUTE_119_RARE_CANDY                              0x404
 #define FLAG_ITEM_ROUTE_119_HYPER_POTION_1                          0x405
 #define FLAG_ITEM_ROUTE_120_NUGGET                                  0x406
@@ -1151,7 +1151,7 @@
 #define FLAG_ITEM_ABANDONED_SHIP_ROOMS_B1F_TM_ICE_BEAM              0x44A
 #define FLAG_ITEM_ABANDONED_SHIP_ROOMS_2_1F_REVIVE                  0x44B
 #define FLAG_ITEM_ABANDONED_SHIP_CAPTAINS_OFFICE_STORAGE_KEY        0x44C
-#define FLAG_ITEM_ABANDONED_SHIP_HIDDEN_FLOOR_ROOM_3_WATER_STONE    0x44D
+#define FLAG_ITEM_ABANDONED_SHIP_HIDDEN_FLOOR_ROOM_REAPER_CLOTH     0x44D // Catch Them All: was a stone, now in the Lilycove store
 #define FLAG_ITEM_ABANDONED_SHIP_HIDDEN_FLOOR_ROOM_1_TM_RAIN_DANCE  0x44E
 #define FLAG_ITEM_ROUTE_121_CARBOS                                  0x44F
 #define FLAG_ITEM_ROUTE_123_ULTRA_BALL                              0x450
@@ -1178,7 +1178,7 @@
 #define FLAG_ITEM_OLD_MAGMA_HIDEOUT_B1F_MASTER_BALL                 0x465 // Unused Flag, leftover from the Ruby Magma hideout
 #define FLAG_ITEM_OLD_MAGMA_HIDEOUT_B1F_MAX_ELIXIR                  0x466 // Unused Flag, leftover from the Ruby Magma hideout
 #define FLAG_ITEM_OLD_MAGMA_HIDEOUT_B2F_NEST_BALL                   0x467 // Unused Flag, leftover from the Ruby Magma hideout
-#define FLAG_UNUSED_0x468                                           0x468 // Unused Flag
+#define FLAG_ITEM_ROUTE_111_PROTECTOR                               0x468 // Catch Them All: evolution item
 #define FLAG_ITEM_MT_PYRE_2F_ULTRA_BALL                             0x469
 #define FLAG_ITEM_MT_PYRE_4F_SEA_INCENSE                            0x46A
 #define FLAG_ITEM_SAFARI_ZONE_SOUTH_WEST_MAX_REVIVE                 0x46B
@@ -1186,16 +1186,16 @@
 #define FLAG_ITEM_MOSSDEEP_STEVENS_HOUSE_HM08                       0x46D // Unused Flag, leftover from R/S. HM08 is given to the player directly in Emerald
 #define FLAG_ITEM_ROUTE_119_NUGGET                                  0x46E
 #define FLAG_ITEM_ROUTE_104_POTION                                  0x46F
-#define FLAG_UNUSED_0x470                                           0x470 // Unused Flag
+#define FLAG_ITEM_MAGMA_HIDEOUT_1F_AUSPICIOUS_ARMOR                 0x470 // Catch Them All: evolution item
 #define FLAG_ITEM_ROUTE_103_PP_UP                                   0x471
-#define FLAG_UNUSED_0x472                                           0x472 // Unused Flag
+#define FLAG_ITEM_MAGMA_HIDEOUT_1F_MALICIOUS_ARMOR                  0x472 // Catch Them All: evolution item
 #define FLAG_ITEM_ROUTE_108_STAR_PIECE                              0x473
 #define FLAG_ITEM_ROUTE_109_POTION                                  0x474
 #define FLAG_ITEM_ROUTE_110_ELIXIR                                  0x475
 #define FLAG_ITEM_ROUTE_111_ELIXIR                                  0x476
 #define FLAG_ITEM_ROUTE_113_HYPER_POTION                            0x477
 #define FLAG_ITEM_ROUTE_115_HEAL_POWDER                             0x478
-#define FLAG_UNUSED_0x479                                           0x479 // Unused Flag
+#define FLAG_RECEIVED_SWEET_WINSTRATES                              0x479 // Catch Them All: Vicky's Strawberry Sweet
 #define FLAG_ITEM_ROUTE_116_POTION                                  0x47A
 #define FLAG_ITEM_ROUTE_119_ELIXIR_2                                0x47B
 #define FLAG_ITEM_ROUTE_120_REVIVE                                  0x47C
@@ -1222,24 +1222,24 @@
 #define FLAG_ITEM_SAFARI_ZONE_NORTH_EAST_NUGGET                     0x491
 #define FLAG_ITEM_SAFARI_ZONE_SOUTH_EAST_BIG_PEARL                  0x492
 
-#define FLAG_UNUSED_0x493                                           0x493 // Unused Flag
-#define FLAG_UNUSED_0x494                                           0x494 // Unused Flag
-#define FLAG_UNUSED_0x495                                           0x495 // Unused Flag
-#define FLAG_UNUSED_0x496                                           0x496 // Unused Flag
-#define FLAG_UNUSED_0x497                                           0x497 // Unused Flag
-#define FLAG_UNUSED_0x498                                           0x498 // Unused Flag
-#define FLAG_UNUSED_0x499                                           0x499 // Unused Flag
-#define FLAG_UNUSED_0x49A                                           0x49A // Unused Flag
-#define FLAG_UNUSED_0x49B                                           0x49B // Unused Flag
-#define FLAG_UNUSED_0x49C                                           0x49C // Unused Flag
-#define FLAG_UNUSED_0x49D                                           0x49D // Unused Flag
-#define FLAG_UNUSED_0x49E                                           0x49E // Unused Flag
-#define FLAG_UNUSED_0x49F                                           0x49F // Unused Flag
-#define FLAG_UNUSED_0x4A0                                           0x4A0 // Unused Flag
-#define FLAG_UNUSED_0x4A1                                           0x4A1 // Unused Flag
-#define FLAG_UNUSED_0x4A2                                           0x4A2 // Unused Flag
-#define FLAG_UNUSED_0x4A3                                           0x4A3 // Unused Flag
-#define FLAG_UNUSED_0x4A4                                           0x4A4 // Unused Flag
+#define FLAG_ITEM_ROUTE_109_WATER_STONE                             0x493 // Catch Them All: early evolution item
+#define FLAG_ITEM_ROUTE_117_LEAF_STONE                              0x494 // Catch Them All: early evolution item
+#define FLAG_ITEM_ROUTE_111_SUN_STONE                               0x495 // Catch Them All: early evolution item
+#define FLAG_ITEM_JAGGED_PASS_DAWN_STONE                            0x496 // Catch Them All: early evolution item
+#define FLAG_ITEM_ROUTE_113_SHINY_STONE                             0x497 // Catch Them All: early evolution item
+#define FLAG_ITEM_METEOR_FALLS_1F_1R_DUSK_STONE                     0x498 // Catch Them All: early evolution item
+#define FLAG_ITEM_FIERY_PATH_LINKING_CORD                           0x499 // Catch Them All: early evolution item
+#define FLAG_RECEIVED_UPGRADE                                       0x49A // Catch Them All: Mr. Stone's Upgrade
+#define FLAG_RECEIVED_METAL_ALLOY                                   0x49B // Catch Them All: post-game Victory Road hiker
+#define FLAG_ITEM_MT_PYRE_1F_GIMMIGHOUL_COINS                       0x49C // Catch Them All: pile of 100 Gimmighoul Coins
+#define FLAG_ITEM_MT_PYRE_2F_GIMMIGHOUL_COINS                       0x49D // Catch Them All: pile of 100 Gimmighoul Coins
+#define FLAG_ITEM_MT_PYRE_3F_GIMMIGHOUL_COINS                       0x49E // Catch Them All: pile of 100 Gimmighoul Coins
+#define FLAG_ITEM_MT_PYRE_4F_GIMMIGHOUL_COINS                       0x49F // Catch Them All: pile of 100 Gimmighoul Coins
+#define FLAG_ITEM_MT_PYRE_5F_GIMMIGHOUL_COINS                       0x4A0 // Catch Them All: pile of 100 Gimmighoul Coins
+#define FLAG_RECEIVED_BERRY_MASTER_APPLES                           0x4A1 // Catch Them All: Tart, Sweet and Syrupy Apples
+#define FLAG_RECEIVED_SACHET                                        0x4A2 // Catch Them All: flower shop perfume girl
+#define FLAG_RECEIVED_UNREMARKABLE_TEACUP                           0x4A3 // Catch Them All: Mt. Pyre 2F old woman
+#define FLAG_RECEIVED_CRACKED_POT                                   0x4A4 // Catch Them All: Mt. Pyre 3F old woman
 #define FLAG_UNUSED_0x4A5                                           0x4A5 // Unused Flag
 #define FLAG_UNUSED_0x4A6                                           0x4A6 // Unused Flag
 #define FLAG_UNUSED_0x4A7                                           0x4A7 // Unused Flag

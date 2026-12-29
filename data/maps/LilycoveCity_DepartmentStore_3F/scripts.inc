@@ -19,6 +19,17 @@ LilycoveCity_DepartmentStore_3F_Pokemart_Vitamins:
 	.2byte ITEM_ZINC
 	.2byte ITEM_CARBOS
 	.2byte ITEM_HP_UP
+	.2byte ITEM_FIRE_STONE
+	.2byte ITEM_WATER_STONE
+	.2byte ITEM_LEAF_STONE
+	.2byte ITEM_THUNDER_STONE
+	.2byte ITEM_MOON_STONE
+	.2byte ITEM_SUN_STONE
+	.2byte ITEM_ICE_STONE
+	.2byte ITEM_SHINY_STONE
+	.2byte ITEM_DUSK_STONE
+	.2byte ITEM_DAWN_STONE
+	.2byte ITEM_LINKING_CORD
 	pokemartlistend
 
 LilycoveCity_DepartmentStore_3F_EventScript_ClerkRight::
@@ -70,3 +81,37 @@ LilycoveCity_DepartmentStore_3F_Text_GaveCarbosToSpeedUpMon:
 	.string "I gave a CARBOS to my POKéMON,\n"
 	.string "and its SPEED went up.$"
 
+@ Catch Them All: after the Elite Four, sells more of each one-copy evolution item the player has found.
+LilycoveCity_DepartmentStore_3F_EventScript_EvolutionItemClerk::
+	lock
+	faceplayer
+	goto_if_unset FLAG_SYS_GAME_CLEAR, LilycoveCity_DepartmentStore_3F_EventScript_EvolutionItemClerkClosed
+	specialvar VAR_RESULT, CountDiscoveredEvolutionItems
+	goto_if_eq VAR_RESULT, 0, LilycoveCity_DepartmentStore_3F_EventScript_EvolutionItemClerkNothing
+	message gText_HowMayIServeYou
+	waitmessage
+	special OpenDiscoveredEvolutionItemShop
+	waitstate
+	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
+	release
+	end
+
+LilycoveCity_DepartmentStore_3F_EventScript_EvolutionItemClerkClosed::
+	msgbox LilycoveCity_DepartmentStore_3F_Text_EvolutionItemsClosed, MSGBOX_DEFAULT
+	release
+	end
+
+LilycoveCity_DepartmentStore_3F_EventScript_EvolutionItemClerkNothing::
+	msgbox LilycoveCity_DepartmentStore_3F_Text_EvolutionItemsNothing, MSGBOX_DEFAULT
+	release
+	end
+
+LilycoveCity_DepartmentStore_3F_Text_EvolutionItemsClosed:
+	.string "This counter will sell rare items\n"
+	.string "that make POKéMON evolve.\p"
+	.string "We're still gathering stock. Please\n"
+	.string "come back once you're CHAMPION!$"
+
+LilycoveCity_DepartmentStore_3F_Text_EvolutionItemsNothing:
+	.string "We restock any rare evolution item\n"
+	.string "you show us. Find one and come back!$"

@@ -304,3 +304,40 @@ RustboroCity_DevonCorp_3F_Text_RareRocksDisplay:
 	.string "It's a collection of rare rocks and\n"
 	.string "stones assembled by the PRESIDENT.$"
 
+@ Catch Them All: a Devon scientist finishes the Upgrade (Porygon to Porygon2) once Mr. Stone has given the Exp. Share.
+RustboroCity_DevonCorp_3F_EventScript_UpgradeScientist::
+	lock
+	faceplayer
+	goto_if_set FLAG_RECEIVED_UPGRADE, RustboroCity_DevonCorp_3F_EventScript_UpgradeScientistDone
+	goto_if_unset FLAG_RECEIVED_EXP_SHARE, RustboroCity_DevonCorp_3F_EventScript_UpgradeScientistNotYet
+	msgbox RustboroCity_DevonCorp_3F_Text_UpgradeFinished, MSGBOX_DEFAULT
+	giveitem ITEM_UPGRADE
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_RECEIVED_UPGRADE
+	msgbox RustboroCity_DevonCorp_3F_Text_UpgradeExplain, MSGBOX_DEFAULT
+	release
+	end
+
+RustboroCity_DevonCorp_3F_EventScript_UpgradeScientistNotYet::
+	msgbox RustboroCity_DevonCorp_3F_Text_UpgradeAlmostDone, MSGBOX_DEFAULT
+	release
+	end
+
+RustboroCity_DevonCorp_3F_EventScript_UpgradeScientistDone::
+	msgbox RustboroCity_DevonCorp_3F_Text_UpgradeExplain, MSGBOX_DEFAULT
+	release
+	end
+
+RustboroCity_DevonCorp_3F_Text_UpgradeAlmostDone:
+	.string "I'm almost done with a new device.\p"
+	.string "It could make certain POKéMON\n"
+	.string "evolve. Just a few more tests!$"
+
+RustboroCity_DevonCorp_3F_Text_UpgradeFinished:
+	.string "You helped the PRESIDENT? Then you\n"
+	.string "should have this. It's finished!$"
+
+RustboroCity_DevonCorp_3F_Text_UpgradeExplain:
+	.string "That UPGRADE holds new programs.\p"
+	.string "A POKéMON made of data, like\n"
+	.string "PORYGON, evolves when it uses it.$"

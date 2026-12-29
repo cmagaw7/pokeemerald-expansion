@@ -50,10 +50,62 @@ Evolution stones are used up, and vanilla Hoenn has only 3 each of Fire, Water, 
 
 Moon and Sun Stones are fine: Pickup finds them without limit. Leafeon, Glaceon, Magnezone, Probopass and Vikavolt evolve by location instead.
 
-Fix (decided): sell the four stones in a shop (part of feature/item-sources-CM). The coverage checker counts mart items as unlimited, so it confirms the fix on its own. Still to decide:
+Fix (decided): sell the stones at the Lilycove Department Store, and put one early copy of each stone in an item ball around when its users can first be caught and are ready to evolve.
 
-- Which shop: \_\_\_ (Lilycove Department Store fits; it already sells evolution-related items in this plan)
-- From when: \_\_\_. The shop's location sets the timing: a stone bought before Gym 1 means an early Arcanine or Starmie, which makes the early game easy. Lilycove opens at Badge 6 (Placement table)
+**Rule:** one stone early, all of them later. Each stone gets one copy about 1 to 2 badges after its first user appears in the wild (usually when that Pokemon is level 20 to 30, the level it would evolve at in other games). The rest come from the store at Badge 6. Each early ball sits in its own nook (a dead end or corner on the walkable path, away from other items), checked reachable without Surf; Fiery Path's needs Strength.
+
+**Lilycove Department Store (Badge 6):** the 3F vitamin clerk also sells Fire, Water, Leaf, Thunder, Moon, Sun, Ice, Shiny, Dusk and Dawn Stones, without limit.
+
+**Early copies:**
+
+| Item | Where | Reachable | Users and where they are caught |
+| --- | --- | --- | --- |
+| Fire Stone | Fiery Path (vanilla ball) | Badge 4 (Strength) | Growlithe (Route 116, Badge 1), Vulpix (Fiery Path), Eevee (Route 110). Pansear, Capsakid are Badge 6, the store's time |
+| Thunder Stone | New Mauville (vanilla ball) | Badge 5 (Surf, Basement Key) | Eelektrik, Tadbulb, Magneton are caught in New Mauville itself; Nosepass (Granite Cave), Eevee |
+| Moon Stone | Meteor Falls 1F (vanilla ball), plus Pickup | Badge 3 | Nidorina, Nidorino, Jigglypuff, Skitty (from the start), Clefairy (Route 117), Munna (Meteor Falls) |
+| Water Stone | **New:** Route 109 beach, west side by a beach float | Badge 2 | Poliwhirl, Lombre (Petalburg), Panpour (Route 103), Shellder (Dewford), Eevee (Route 110). Staryu is Badge 5. Vanilla's Abandoned Ship copy is Badge 7 (Dive), too late |
+| Leaf Stone | **New:** Route 117, corner of the flower garden (west end) | Badge 2 | Weepinbell, Nuzleaf (Route 102), Exeggcute (Route 116), Gloom and Eevee (Route 110). Vanilla's Route 119 copy is Badge 5 |
+| Sun Stone | **New:** Route 111 desert, north-east corner by a rock | Badge 4 (Go-Goggles) | Petilil, Cottonee, Helioptile (from the start), Gloom (Route 110). Vanilla's Mossdeep gift is Badge 7; Pickup is random |
+| Dawn Stone | **New:** Jagged Pass, upper slope by the ash-covered rocks | Badge 3 | Kirlia (Route 102) to Gallade; Kirlia is about level 25 to 30 here. Snorunt to Froslass is Badge 6 |
+| Shiny Stone | **New:** Route 113, nook in the trees east of the Glass Workshop | Badge 3 | Roselia (Granite Cave B2F, Badge 1), Togetic (Route 112, Badge 3). Minccino is Badge 6 |
+| Dusk Stone | **New:** Meteor Falls 1F, dead end by the rubble on the middle path | Badge 3 | Murkrow (Granite Cave 1F, Badge 1); Badge 3 avoids a level 15 Honchkrow. Misdreavus, Lampent, Doublade are Badge 6 |
+| Ice Stone | Store only | Badge 6 | Cetoddle, Crabrawler are first caught at Badge 6; Glaceon evolves by location |
+| Linking Cord | **New:** Fiery Path, nook by the Strength boulders in the middle | Badge 4 (Strength) | Kadabra (Route 116), Haunter, Graveler (Granite Cave), Machoke (Fiery Path); Boldore, Phantump (Badge 6), Gurdurr (Badge 7). Single use; more copies \_\_\_ |
+
+**Late vanilla stones, replaced** (the store sells them by then):
+
+| Was | Now | Why |
+| --- | --- | --- |
+| Water Stone ball, Abandoned Ship hidden floor (Badge 7) | Reaper Cloth | Ghost ship; Dusclops is on Mt. Pyre from Badge 6 |
+| Leaf Stone ball, Route 119 (Badge 5) | Whipped Dream | Swirlix is on Route 120, next door, from Badge 5 |
+| Sun Stone gift, Mossdeep Space Center (Badge 7) | Dubious Disc | Same "found it on the beach" line; Porygon2 to Porygon-Z, tech fits the Space Center |
+
+**Other placed items** (all visible item balls or NPC gifts, never hidden items; decided):
+
+| Item | Where | Users |
+| --- | --- | --- |
+| Protector | Ball, Route 111 desert, south part by a rock (Badge 4, Go-Goggles) | Rhydon (Granite Cave, Badge 1) |
+| Peat Block | Ball, Safari Zone North, inside the ring of Rock Smash rocks (Badge 6) | Ursaring (Safari Zone North). Ursaluna's Hisui region lock is removed; use the Peat Block at night |
+| Black Augurite | Ball, Safari Zone North, by the rocks (Badge 6) | Scyther (Mirage Tower, Badge 4) |
+| Auspicious Armor, Malicious Armor | Balls, Magma Hideout 1F, two dead ends (Badge 6) | Charcadet (Magma Hideout 1F) |
+| Strawberry Sweet | Gift from Vicky (grandmother) in the Winstrate house, Route 111, besides Victoria's Macho Brace | Milcery (Route 103, from the start) |
+| Upgrade | Gift from a new Devon scientist on 3F, next to Mr. Stone's office. Before the Exp. Share he is "almost done" with a device that evolves certain Pokemon; once Mr. Stone has given the Exp. Share, he gives it | Porygon (Route 110, Badge 2) |
+| Tart, Sweet and Syrupy Apple | Gift from the Berry Master, Route 123, once, on top of his daily berries (Badge 6) | Applin (Granite Cave, Badge 1) |
+| Linking Cord | Also sold at the Lilycove Department Store 3F (Badge 6), besides the Fiery Path ball | See above |
+| Metal Alloy | New hiker NPC, Victory Road B1F, gives it only after the player is Champion (DLC-like) | Duraludon (Victory Road, Badge 8) |
+| Gimmighoul Coin | Five visible piles of 100 on Mt. Pyre 1F to 5F (Badge 6), and every wild Gimmighoul beaten or caught drops 30 to 60 (1 in 10 drops 100). 999 needed: about 500 from piles plus about 11 battles | Gimmighoul (Mt. Pyre 1F and 3F) |
+
+| Sachet | Gift from a new perfume maker in the Pretty Petal Flower Shop, Route 104 (from the start; early on purpose) | Spritzee (Route 117, Badge 2) |
+| Unremarkable Teacup | Gift from a new old woman on Mt. Pyre 2F, who brings tea to a grave (Badge 6) | Poltchageist (Mt. Pyre 2F) |
+| Cracked Pot | Gift from a new old woman on Mt. Pyre 3F: her late Pokemon's teapot (Badge 6) | Sinistea (Mt. Pyre 1F) |
+
+**More copies (decided):** after the Elite Four, a new clerk on Lilycove Department Store 3F (left of the counter) sells every one-copy item above, for money and without limit, but only items the player has already found once (the first copy's ball or gift flag is set). Before that she says the stock is still coming. Stones and the Linking Cord are already unlimited at the same store; held items come from wild Pokemon; Gimmighoul Coins keep dropping. Code: `src/catch_them_all_shop.c`.
+
+Rule (decided): one item per NPC. Each gift NPC gives a single item; a new NPC is added rather than giving an existing one a second item.
+
+Not placed: Chipped Pot, Masterpiece Teacup (only for the rare Antique and Artisan forms, which are not needed for the Pokedex). Still open: Kubfu's scrolls (with the legendaries).
+
+Rock Smash items (`OW_ROCK_SMASH_ITEMS`): off. Random drops would need a full loot table and are less reliable than fixed sources.
 
 ## Regional tourists
 
@@ -65,6 +117,8 @@ Travelers who arrive by ship at Slateport or Lilycove. Each trades a regular-for
 | Hisui | Qwilfish, Sneasel, Basculin (White-Striped) | Overqwil, Sneasler, Basculegion | Linking Cord, Peat Block, Black Augurite |
 | Paldea | Wooper | Clodsire | Syrupy Apple, teacups, Metal Alloy, armors |
 | Alola (optional) | Alolan forms, for fun | None required | \_\_\_ |
+
+**All forms (later feature, with the tourists):** besides the regional forms (Alolan Raichu and so on), add the items for the rare forms the Pokedex does not need: Chipped Pot (Antique Sinistea to Antique Polteageist) and Masterpiece Teacup (Artisan Poltchageist to Masterpiece Sinistcha).
 
 Open: one tourist per region, or one cruise-ship NPC hub? Unlock timing: \_\_\_
 

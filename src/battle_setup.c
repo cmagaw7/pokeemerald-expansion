@@ -697,8 +697,40 @@ static void DowngradeBadPoison(void)
     }
 }
 
+// Catch Them All: coins a beaten or caught wild Gimmighoul drops. Usually 30 to 60; 1 in 10 drops 100.
+#define GIMMIGHOUL_COINS_MIN          30
+#define GIMMIGHOUL_COINS_MAX          60
+#define GIMMIGHOUL_COINS_JACKPOT      100
+#define GIMMIGHOUL_JACKPOT_CHANCE     10
+
+// Returns how many coins to give after a wild battle, or 0 if the foe was not a Gimmighoul or the bag is full of them.
+static u32 GetGimmighoulCoinDrop(void)
+{
+    u32 species = GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES);
+    u32 coinsHeld;
+    u32 coins;
+
+    if (gBattleOutcome != B_OUTCOME_WON && gBattleOutcome != B_OUTCOME_CAUGHT)
+        return 0;
+    if (species != SPECIES_GIMMIGHOUL_CHEST && species != SPECIES_GIMMIGHOUL_ROAMING)
+        return 0;
+
+    coinsHeld = CountTotalItemQuantityInBag(ITEM_GIMMIGHOUL_COIN);
+    if (coinsHeld >= MAX_BAG_ITEM_CAPACITY)
+        return 0;
+
+    if (RandomPercentage(RNG_NONE, GIMMIGHOUL_JACKPOT_CHANCE))
+        coins = GIMMIGHOUL_COINS_JACKPOT;
+    else
+        coins = GIMMIGHOUL_COINS_MIN + Random() % (GIMMIGHOUL_COINS_MAX - GIMMIGHOUL_COINS_MIN + 1);
+
+    return min(coins, MAX_BAG_ITEM_CAPACITY - coinsHeld);
+}
+
 static void CB2_EndWildBattle(void)
 {
+    u32 gimmighoulCoins;
+
     CpuFill16(0, (void *)(BG_PLTT), BG_PLTT_SIZE);
     ResetOamRange(0, 128);
 
@@ -714,6 +746,14 @@ static void CB2_EndWildBattle(void)
     if (IsPlayerDefeated(gBattleOutcome) == TRUE && CurrentBattlePyramidLocation() == PYRAMID_LOCATION_NONE && !InBattlePike())
     {
         SetMainCallback2(CB2_WhiteOut);
+    }
+    else if ((gimmighoulCoins = GetGimmighoulCoinDrop()) != 0)
+    {
+        DowngradeBadPoison();
+        gSpecialVar_0x8004 = gimmighoulCoins;
+        ScriptContext_SetupScript(CatchThemAll_EventScript_GimmighoulDroppedCoins);
+        ScriptContext_Stop();
+        SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
     }
     else
     {

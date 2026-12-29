@@ -97,3 +97,29 @@ MtPyre_3F_Text_GabriellePostRematch:
 	.string "They are all to be equally cherished.\n"
 	.string "I see that you've remembered that.$"
 
+@ Catch Them All: an old woman visiting the graves gives one ITEM_CRACKED_POT.
+MtPyre_3F_EventScript_PotWoman::
+	lock
+	faceplayer
+	goto_if_set FLAG_RECEIVED_CRACKED_POT, MtPyre_3F_EventScript_PotWomanDone
+	msgbox MtPyre_3F_Text_PotWomanIntro, MSGBOX_DEFAULT
+	giveitem ITEM_CRACKED_POT
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_RECEIVED_CRACKED_POT
+	release
+	end
+
+MtPyre_3F_EventScript_PotWomanDone::
+	msgbox MtPyre_3F_Text_PotWomanDone, MSGBOX_DEFAULT
+	release
+	end
+
+MtPyre_3F_Text_PotWomanIntro:
+	.string "This old teapot was my late\n"
+	.string "POKéMON's favorite. It's cracked now.\p"
+	.string "I think it should go to someone\n"
+	.string "who will use it. Please take it.$"
+
+MtPyre_3F_Text_PotWomanDone:
+	.string "A SINISTEA that moves into a pot\n"
+	.string "like that grows stronger.$"

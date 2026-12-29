@@ -733,6 +733,9 @@ def load_species_names(pokeapi_folder: Path) -> tuple[dict[int, str], set[int], 
     return names, legendary, mythical
 
 
+GIMMIGHOUL_FORMS: tuple[str, ...] = ("SPECIES_GIMMIGHOUL", "SPECIES_GIMMIGHOUL_CHEST", "SPECIES_GIMMIGHOUL_ROAMING")
+
+
 def main() -> int:
     """Run the checker and print the report; exit 1 if coverage is incomplete."""
     parser: argparse.ArgumentParser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -766,6 +769,10 @@ def main() -> int:
     wild_held_only_items: list[str] = sorted(item for item in holder_by_wild_held_item if item not in supply)
     for item_constant, holder in holder_by_wild_held_item.items():
         supply.setdefault(item_constant, ItemSupply()).add(UNLIMITED, f"held by wild {holder}")
+    # Catch Them All: every wild Gimmighoul beaten or caught drops coins (src/battle_setup.c).
+    gimmighoul_forms: list[str] = [form for form in GIMMIGHOUL_FORMS if form in wild_best]
+    if gimmighoul_forms:
+        supply.setdefault("ITEM_GIMMIGHOUL_COIN", ItemSupply()).add(UNLIMITED, f"dropped by wild {gimmighoul_forms[0]}")
     pickup_holders: list[str] = sorted(
         species_constant for species_constant in wild_best
         if species_constant in species_by_constant and "ABILITY_PICKUP" in species_by_constant[species_constant].abilities

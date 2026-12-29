@@ -15501,9 +15501,9 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Linking Cord"),
         .price = 8000,
         .description = COMPOUND_STRING(
-            "A string exuding\n"
-            "energy loved by\n"
-            "certain Pokémon."),
+            "Use on a Pokémon\n"
+            "that evolves by\n"
+            "trade to evolve it."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_PARTY_MENU,
