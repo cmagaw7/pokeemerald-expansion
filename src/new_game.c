@@ -238,6 +238,8 @@ void NewGameInitData(void)
     // Catch Them All: party-wide Exp Share starts on; Mr. Stone's Exp. Share toggles it.
     FlagSet(I_EXP_SHARE_FLAG);
 #endif
+    // Catch Them All: the Pokedex uses National Dex order (1-1025) from the start, so every species shows.
+    EnableNationalPokedex();
 }
 
 static void ResetMiniGamesRecords(void)
