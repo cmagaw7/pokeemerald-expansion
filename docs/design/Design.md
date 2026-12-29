@@ -144,6 +144,26 @@ Birch's bag on Route 101 offers **Emolga, Eevee and Pikachu** (left, middle, rig
 - One save gets only one starter, so all three also need another source. Pikachu is already wild (Safari Zone); Eevee and Emolga need wild spots in the placement table. The coverage checker currently counts all three starters (and Eevee's evolutions), so it overstates by up to 8 for whichever two you skip
 - If I share the hack later, the three species may change; keep them in one place so that is a three-line edit
 
+**Starter forms (feature/starter-boost-CM).** Birch's bag gives starter forms, like Let's Go's starter Pikachu and Eevee: Starter Emolga, Starter Eevee and Starter Pikachu (`src/starter_choose.c`). Personal choice for my own save; a shared version would drop this.
+
+| | HP | Atk | Def | SpA | SpD | Spe | Total | Ability | Nature |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Starter Emolga (new, `SPECIES_EMOLGA_STARTER`) | 55 | 75 | 60 | 75 | 60 | 110 | 435 | Transistor (Electric moves x1.3, stacks with STAB for x1.95); hidden: Motor Drive | Timid |
+| Starter Pikachu (expansion) | 45 | 80 | 50 | 75 | 60 | 120 | 430 | Transistor (changed from Static; hidden: Lightning Rod) | Random |
+| Starter Eevee (expansion) | 65 | 75 | 70 | 65 | 85 | 75 | 435 | Always Adaptability (STAB x2.0 instead of x1.5); hidden: Anticipation | Random |
+
+- All three are shiny, with 31 IVs in every stat (`GiveBoostedStarter` in `src/battle_setup.c`; the forms also set `perfectIVCount`). The starter-pick screen still shows the normal colors
+- Like Let's Go's starters they cannot evolve, breed or be traded. They count as their species in the Pokedex. Wild Pikachu and Eevee still exist, so Raichu and the Eeveelutions stay obtainable
+- Starter Emolga's total matches the other two (435), a small step up from Emolga's 428: Speed 103 to 110, and Transistor in place of Static. Normal Emolga keeps Static, including its overworld effect (an Emolga with Static leading the party makes Electric-type encounters more likely)
+- Growth rate: Medium Slow, like the real starters (Pikachu, Eevee and Emolga are normally Medium Fast). It needs less exp than Medium Fast until level 68, so the starter levels a bit faster through the story
+- Adding the species does not change the save layout: the only save array sized by species count (DexNav search levels) is turned off
+- Balance: each starter's own-type moves hit at about x2: Transistor plus STAB is x1.95 (Emolga, Pikachu), Adaptability is x2.0 (Eevee). Wild Pikachu and Eevee are unchanged
+- Partner moves (from Let's Go), in three groups that follow Let's Go's three partner tutors (Cerulean, Celadon, Fuchsia), placed at Emerald's Gym 2, 4 and 5 levels (`src/data/pokemon/level_up_learnsets/catch_them_all.h`), added to each species' Gen 9 list:
+  - Starter Pikachu: Zippy Zap 18, Floaty Fall 26, Splishy Splash 30
+  - Starter Eevee: Bouncy Bubble 18, Buzzy Buzz 18, Sizzly Slide 19; Glitzy Glow 26, Baddy Bad 27; Sappy Seed 30, Freezy Frost 31, Sparkly Swirl 31 (one type each, like Eevee's evolutions)
+- Starter Emolga's moves: Emolga's Gen 9 list plus, at Starter Pikachu's levels for the special Electric moves: Thunder Shock 1 (was 15), Electro Ball 12, Pika Papow 20, Splishy Splash 30, Discharge 32 (was 50), Thunderbolt 36, Thunder 44; special Flying moves Air Slash 26 and Hurricane 46; and moved: Acrobatics 16 (was 25), Charge 18 (was 20), Spark 19 (was 30). Starter Pikachu's Spark is at 19 (was 20)
+- Friendship moves at level 20 for all three: Pika Papow (Pikachu, Emolga), Veevee Volley (Eevee)
+
 **Decided:** the rival keeps vanilla teams. The new trio has no type triangle to counter, and Emolga does not evolve, so a matching rival would be a weak final fight. Revisit with the phase 2 battle revamp.
 
 ### Special encounters
@@ -241,6 +261,7 @@ Every NPC, item source, event or line of dialogue the hack adds. Add a row whene
 | Regional-form sources | 10 Pokedex entries evolve only from a regional form: Perrserker, Sirfetch'd, Mr. Rime, Cursola, Obstagoon, Runerigus (Galarian), Overqwil, Sneasler, Basculegion (Hisuian / White-Striped), Clodsire (Paldean). Plan: regional tourists trade the regional form for a regular one (Item and form sources tab) | Open |
 | Script-trigger evolutions | Kubfu (scroll towers) and similar need a trigger object placed on a map | Open |
 | Item sources | Evolution items missing in vanilla Hoenn: 39 missing, with a proposed Hoenn spot for each in the Item and form sources tab | Planned (feature/item-sources-CM); locations still to decide |
+| Starter forms | Birch's bag gives Starter Emolga (new species: Speed 110, Transistor), Starter Eevee and Starter Pikachu; all shiny with perfect IVs, Emolga Timid | In progress (feature/starter-boost-CM); custom moves to decide |
 | Exp Share on at new game | Party-wide exp from the first battle; Mr. Stone's Exp. Share turns it off and on | Done (feature/exp-share-default-on-CM) |
 | Upside-down trick for Malamar | Not needed: the expansion already evolves Inkay at level 30, no flip. Optional joke item that flips the screen | Optional |
 

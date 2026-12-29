@@ -1008,13 +1008,35 @@ void ChooseStarter(void)
     gMain.savedCallback = CB2_GiveStarter;
 }
 
+// Catch Them All: the starter (a starter form, like Let's Go's) is shiny with perfect IVs.
+// Starter Emolga is Timid; Starter Eevee and Pikachu get a random nature.
+static void GiveBoostedStarter(enum Species species)
+{
+    u32 i;
+    struct PokemonTemplate monTemplate = {0};
+
+    monTemplate.species = species;
+    monTemplate.level = 5;
+    monTemplate.heldItem = ITEM_NONE;
+    monTemplate.nature = (species == SPECIES_EMOLGA_STARTER) ? NATURE_TIMID : NATURE_RANDOM;
+    monTemplate.gender = MON_GENDER_RANDOM;
+    monTemplate.isShiny = TRUE;
+    monTemplate.doNotUseDefaultShinyness = TRUE;
+    for (i = 0; i < NUM_STATS; i++)
+        monTemplate.ivs[i] = MAX_PER_STAT_IVS;
+    for (i = 0; i < MAX_MON_MOVES; i++)
+        monTemplate.moves[i] = MOVE_DEFAULT;
+    monTemplate.origin = GIFTMON_ORIGIN;
+    ScriptGiveMonParameterized(B_SIDE_PLAYER, PARTY_SIZE, &monTemplate);
+}
+
 static void CB2_GiveStarter(void)
 {
     u16 starterMon;
 
     *GetVarPointer(VAR_STARTER_MON) = gSpecialVar_Result;
     starterMon = GetStarterPokemon(gSpecialVar_Result);
-    ScriptGiveMon(starterMon, 5, ITEM_NONE);
+    GiveBoostedStarter(starterMon);
     ResetTasks();
     PlayBattleBGM();
     SetMainCallback2(CB2_StartFirstBattle);
