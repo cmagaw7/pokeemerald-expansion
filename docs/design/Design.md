@@ -160,7 +160,7 @@ Birch's bag on Route 101 offers **Emolga, Eevee and Pikachu** (left, middle, rig
 - Partner moves (from Let's Go), in three groups that follow Let's Go's three partner tutors (Cerulean, Celadon, Fuchsia), placed at Emerald's Gym 2, 4 and 5 levels (`src/data/pokemon/level_up_learnsets/catch_them_all.h`), added to each species' Gen 9 list:
   - Starter Pikachu: Zippy Zap 18, Floaty Fall 26, Splishy Splash 30
   - Starter Eevee: Bouncy Bubble 18, Buzzy Buzz 18, Sizzly Slide 19; Glitzy Glow 26, Baddy Bad 27; Sappy Seed 30, Freezy Frost 31, Sparkly Swirl 31 (one type each, like Eevee's evolutions)
-- Starter Emolga's moves: Emolga's Gen 9 list plus, at Starter Pikachu's levels for the special Electric moves: Thunder Shock 1 (was 15), Electro Ball 12, Pika Papow 20, Splishy Splash 30, Discharge 32 (was 50), Thunderbolt 36, Thunder 44; and special Flying moves Air Slash 24 and Hurricane 46
+- Starter Emolga's moves: Emolga's Gen 9 list plus, at Starter Pikachu's levels for the special Electric moves: Thunder Shock 1 (was 15), Electro Ball 12, Pika Papow 20, Splishy Splash 30, Discharge 32 (was 50), Thunderbolt 36, Thunder 44; special Flying moves Air Slash 26 and Hurricane 46; and moved: Acrobatics 16 (was 25), Charge 18 (was 20), Spark 19 (was 30). Starter Pikachu's Spark is at 19 (was 20)
 - Friendship moves at level 20 for all three: Pika Papow (Pikachu, Emolga), Veevee Volley (Eevee)
 
 **Decided:** the rival keeps vanilla teams. The new trio has no type triangle to counter, and Emolga does not evolve, so a matching rival would be a weak final fight. Revisit with the phase 2 battle revamp.
