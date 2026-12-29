@@ -8633,7 +8633,7 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
             gOverworldPalette_Emolga,
             gShinyOverworldPalette_Emolga
         )
-        .levelUpLearnset = sEmolgaLevelUpLearnset,
+        .levelUpLearnset = sEmolgaStarterLevelUpLearnset,
         .teachableLearnset = sEmolgaTeachableLearnset,
         .cannotBeTraded = TRUE,
         .perfectIVCount = NUM_STATS,

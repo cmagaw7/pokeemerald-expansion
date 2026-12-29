@@ -61,3 +61,29 @@ static const struct LevelUpMove sEeveeStarterLevelUpLearnset[] = {
     LEVEL_UP_MOVE(55, MOVE_LAST_RESORT),
     LEVEL_UP_END
 };
+
+// Emolga's Gen 9 list, with its special Electric moves at Starter Pikachu's
+// levels, the shared partner moves, and special Flying moves early and late.
+static const struct LevelUpMove sEmolgaStarterLevelUpLearnset[] = {
+    LEVEL_UP_MOVE( 1, MOVE_NUZZLE),
+    LEVEL_UP_MOVE( 1, MOVE_TAIL_WHIP),
+    LEVEL_UP_MOVE( 1, MOVE_THUNDER_SHOCK),
+    LEVEL_UP_MOVE( 5, MOVE_DOUBLE_TEAM),
+    LEVEL_UP_MOVE(10, MOVE_QUICK_ATTACK),
+    LEVEL_UP_MOVE(12, MOVE_ELECTRO_BALL),
+    LEVEL_UP_MOVE(20, MOVE_CHARGE),
+    LEVEL_UP_MOVE(20, MOVE_PIKA_PAPOW),
+    LEVEL_UP_MOVE(24, MOVE_AIR_SLASH),
+    LEVEL_UP_MOVE(25, MOVE_ACROBATICS),
+    LEVEL_UP_MOVE(30, MOVE_SPARK),
+    LEVEL_UP_MOVE(30, MOVE_SPLISHY_SPLASH),
+    LEVEL_UP_MOVE(32, MOVE_DISCHARGE),
+    LEVEL_UP_MOVE(35, MOVE_ENCORE),
+    LEVEL_UP_MOVE(36, MOVE_THUNDERBOLT),
+    LEVEL_UP_MOVE(40, MOVE_VOLT_SWITCH),
+    LEVEL_UP_MOVE(44, MOVE_THUNDER),
+    LEVEL_UP_MOVE(45, MOVE_LIGHT_SCREEN),
+    LEVEL_UP_MOVE(46, MOVE_HURRICANE),
+    LEVEL_UP_MOVE(55, MOVE_AGILITY),
+    LEVEL_UP_END
+};
