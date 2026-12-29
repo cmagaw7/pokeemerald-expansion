@@ -99,6 +99,8 @@ Fix (decided): sell the stones at the Lilycove Department Store, and put one ear
 | Unremarkable Teacup | Gift from a new old woman on Mt. Pyre 2F, who brings tea to a grave (Badge 6) | Poltchageist (Mt. Pyre 2F) |
 | Cracked Pot | Gift from a new old woman on Mt. Pyre 3F: her late Pokemon's teapot (Badge 6) | Sinistea (Mt. Pyre 1F) |
 
+**More copies (decided):** after the Elite Four, a new clerk on Lilycove Department Store 3F (left of the counter) sells every one-copy item above, for money and without limit, but only items the player has already found once (the first copy's ball or gift flag is set). Before that she says the stock is still coming. Stones and the Linking Cord are already unlimited at the same store; held items come from wild Pokemon; Gimmighoul Coins keep dropping. Code: `src/catch_them_all_shop.c`.
+
 Rule (decided): one item per NPC. Each gift NPC gives a single item; a new NPC is added rather than giving an existing one a second item.
 
 Not placed: Chipped Pot, Masterpiece Teacup (only for the rare Antique and Artisan forms, which are not needed for the Pokedex). Still open: Kubfu's scrolls (with the legendaries).

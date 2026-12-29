@@ -272,6 +272,7 @@ Every NPC, item source, event or line of dialogue the hack adds. Add a row whene
 | Winstrate Sweet | Vicky in the Winstrate house gives a Strawberry Sweet once | In progress (feature/item-sources-CM) |
 | Devon Upgrade scientist | New scientist on Devon 3F: "almost done" with an evolution device before the Exp. Share, gives the Upgrade after | In progress (feature/item-sources-CM) |
 | Flower shop perfume maker | New NPC in the Pretty Petal Flower Shop gives a Sachet | In progress (feature/item-sources-CM) |
+| Post-game evolution item clerk | New clerk on Lilycove Department Store 3F; after the Elite Four she sells more of each one-copy evolution item the player has already found | In progress (feature/item-sources-CM) |
 | Mt. Pyre old women | Two new old women visiting graves: 2F gives an Unremarkable Teacup, 3F a Cracked Pot | In progress (feature/item-sources-CM) |
 | Berry Master's apples | The Berry Master gives Tart, Sweet and Syrupy Apples once | In progress (feature/item-sources-CM) |
 | Victory Road hiker | New hiker on Victory Road B1F gives a Metal Alloy after the player is Champion | In progress (feature/item-sources-CM) |
