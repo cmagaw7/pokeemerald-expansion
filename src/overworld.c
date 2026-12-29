@@ -2141,6 +2141,9 @@ void CB2_ContinueSavedGame(void)
     UnfreezeObjectEvents();
     DoTimeBasedEvents();
     UpdateMiscOverworldStates();
+    // Catch Them All: saves from before the National Dex change switch to it on load.
+    if (!IsNationalPokedexEnabled())
+        EnableNationalPokedex();
     if (gMapHeader.mapLayoutId == LAYOUT_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR)
         InitBattlePyramidMap(TRUE);
     else if (trainerHillMapId != 0)

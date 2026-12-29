@@ -125,7 +125,7 @@ Result (feature/wild-placement-CM): all 330 families that needed a spot are plac
 
 ### In-game Pokedex (in progress: feature/hgss-pokedex-CM)
 
-The expansion's HeartGold/SoulSilver-style Pokedex, one config switch (`POKEDEX_PLUS_HGSS` in `include/config/pokedex_plus_hgss.h`): pages for stats, moves (level, egg, TM, tutor) and evolutions with their methods, next to the usual area map. No save data. Rates, type matchups and route tables are left to the Pokedex app below. Decided: route tables fill in from the Pokedex's seen flag (seen anywhere, wild or trainer battle), not per route, so no new save data; spawn rates are shown.
+The expansion's HeartGold/SoulSilver-style Pokedex, one config switch (`POKEDEX_PLUS_HGSS` in `include/config/pokedex_plus_hgss.h`): pages for stats, moves (level, egg, TM, tutor) and evolutions with their methods, next to the usual area map. National Dex order (1 to 1,025) from the start instead of the Hoenn list, which hid every non-Hoenn species: `EnableNationalPokedex` runs on a new game and when an older save loads (`src/new_game.c`, `src/overworld.c`). It uses save fields that already exist, so saves stay compatible; Birch's post-game upgrade scene still plays, with nothing left to upgrade. No new save data. Rates, type matchups and route tables are left to the Pokedex app below. Decided: route tables fill in from the Pokedex's seen flag (seen anywhere, wild or trainer battle), not per route, so no new save data; spawn rates are shown.
 
 ### Pokedex app (planned: feature/pokedex-app-CM)
 
@@ -267,7 +267,8 @@ Every NPC, item source, event or line of dialogue the hack adds. Add a row whene
 | Regional-form sources | 10 Pokedex entries evolve only from a regional form: Perrserker, Sirfetch'd, Mr. Rime, Cursola, Obstagoon, Runerigus (Galarian), Overqwil, Sneasler, Basculegion (Hisuian / White-Striped), Clodsire (Paldean). Plan: regional tourists trade the regional form for a regular one (Item and form sources tab) | Open |
 | Script-trigger evolutions | Kubfu (scroll towers) and similar need a trigger object placed on a map | Open |
 | Item sources | Evolution items missing in vanilla Hoenn: 39 missing, with a proposed Hoenn spot for each in the Item and form sources tab | Planned (feature/item-sources-CM); locations still to decide |
-| Starter forms | Birch's bag gives Starter Emolga (new species: Speed 110, Transistor), Starter Eevee and Starter Pikachu; all shiny with perfect IVs, Emolga Timid | In progress (feature/starter-boost-CM); custom moves to decide |
+| Starter forms | Birch's bag gives Starter Emolga (new species: Speed 110, Transistor), Starter Eevee and Starter Pikachu; all shiny with perfect IVs, Emolga Timid | Done (feature/starter-boost-CM) |
+| National Dex from the start | The Pokedex lists all 1,025 species in National order from the beginning; older saves switch on load | In progress (feature/hgss-pokedex-CM) |
 | Exp Share on at new game | Party-wide exp from the first battle; Mr. Stone's Exp. Share turns it off and on | Done (feature/exp-share-default-on-CM) |
 | Upside-down trick for Malamar | Not needed: the expansion already evolves Inkay at level 30, no flip. Optional joke item that flips the screen | Optional |
 
