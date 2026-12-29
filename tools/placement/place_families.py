@@ -280,7 +280,7 @@ def main() -> int:
 
     # --- Species data from the expansion ---
     dex_numbers: dict[str, int] = coverage_checker.parse_national_dex_numbers(repo_root)
-    species_by_constant: dict = coverage_checker.parse_species_info(repo_root, dex_numbers)
+    species_by_constant: dict = coverage_checker.parse_species_info(repo_root, dex_numbers, coverage_checker.load_species_aliases(repo_root))
     canonical_by_dex: dict[int, str] = {}
     for national_dex_constant, dex_number in dex_numbers.items():
         candidate: str = "SPECIES_" + national_dex_constant.removeprefix("NATIONAL_DEX_")
@@ -342,7 +342,7 @@ def main() -> int:
         for evolution in species_by_constant[constant].evolutions:
             target_dex: int = species_by_constant[evolution.target_species].national_dex_number if evolution.target_species in species_by_constant else 0
             if evolution.method == "EVO_LEVEL" and evolution.parameter.isdigit() and int(evolution.parameter) >= 2 and target_dex and target_dex not in REGIONAL_ONLY_DEX:
-                if all(name in PURE_LEVEL_CONDITIONS or (name == "IF_NOT_REGION") for name, _ in evolution.conditions):
+                if all(name in PURE_LEVEL_CONDITIONS or (name == "IF_NOT_REGION") for name, *_ in evolution.conditions):
                     level_evolutions[dex_number].append((int(evolution.parameter), target_dex))
 
     def species_name(dex_number: int) -> str:
