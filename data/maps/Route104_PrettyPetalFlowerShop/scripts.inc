@@ -93,3 +93,28 @@ Route104_PrettyPetalFlowerShop_EventScript_AlreadyReceivedBerry::
 	msgbox Route104_PrettyPetalFlowerShop_Text_MachineMixesBerries, MSGBOX_DEFAULT
 	release
 	end
+
+@ Catch Them All: a perfume maker gives one Sachet (Spritzee to Aromatisse).
+Route104_PrettyPetalFlowerShop_EventScript_SachetWoman::
+	lock
+	faceplayer
+	goto_if_set FLAG_RECEIVED_SACHET, Route104_PrettyPetalFlowerShop_EventScript_SachetWomanDone
+	msgbox Route104_PrettyPetalFlowerShop_Text_HaveASachet, MSGBOX_DEFAULT
+	giveitem ITEM_SACHET
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_RECEIVED_SACHET
+	release
+	end
+
+Route104_PrettyPetalFlowerShop_EventScript_SachetWomanDone::
+	msgbox Route104_PrettyPetalFlowerShop_Text_SachetExplain, MSGBOX_DEFAULT
+	release
+	end
+
+Route104_PrettyPetalFlowerShop_Text_HaveASachet:
+	.string "I make perfume from our flowers.\n"
+	.string "Here, this SACHET is for you!$"
+
+Route104_PrettyPetalFlowerShop_Text_SachetExplain:
+	.string "Use a SACHET on a SPRITZEE that\n"
+	.string "loves perfume, and it will change!$"

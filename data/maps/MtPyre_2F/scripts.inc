@@ -133,3 +133,29 @@ MtPyre_2F_Text_ZanderPostBattle:
 	.string "anything move…\p"
 	.string "I shouldn't have come here to train…$"
 
+@ Catch Them All: an old woman visiting the graves gives one ITEM_UNREMARKABLE_TEACUP.
+MtPyre_2F_EventScript_TeacupWoman::
+	lock
+	faceplayer
+	goto_if_set FLAG_RECEIVED_UNREMARKABLE_TEACUP, MtPyre_2F_EventScript_TeacupWomanDone
+	msgbox MtPyre_2F_Text_TeacupWomanIntro, MSGBOX_DEFAULT
+	giveitem ITEM_UNREMARKABLE_TEACUP
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_RECEIVED_UNREMARKABLE_TEACUP
+	release
+	end
+
+MtPyre_2F_EventScript_TeacupWomanDone::
+	msgbox MtPyre_2F_Text_TeacupWomanDone, MSGBOX_DEFAULT
+	release
+	end
+
+MtPyre_2F_Text_TeacupWomanIntro:
+	.string "I bring tea to my old friend's grave\n"
+	.string "every day. I have a spare cup.\p"
+	.string "Some say a POKéMON lives in old\n"
+	.string "teacups. Would you look after this?$"
+
+MtPyre_2F_Text_TeacupWomanDone:
+	.string "A POLTCHAGEIST that finds a cup\n"
+	.string "it likes will settle into it.$"

@@ -164,24 +164,13 @@ RustboroCity_DevonCorp_3F_EventScript_GiveExpShare::
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_RECEIVED_EXP_SHARE
 	msgbox RustboroCity_DevonCorp_3F_Text_ExplainExpShare, MSGBOX_DEFAULT
-	call RustboroCity_DevonCorp_3F_EventScript_GiveUpgrade
 	closemessage
 	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
 	waitmovement 0
 	release
 	end
 
-@ Catch Them All: Mr. Stone also gives an Upgrade (evolves Porygon into Porygon2).
-RustboroCity_DevonCorp_3F_EventScript_GiveUpgrade::
-	goto_if_set FLAG_RECEIVED_UPGRADE, Common_EventScript_NopReturn
-	msgbox RustboroCity_DevonCorp_3F_Text_HaveAnUpgrade, MSGBOX_DEFAULT
-	giveitem ITEM_UPGRADE
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_NopReturn
-	setflag FLAG_RECEIVED_UPGRADE
-	return
-
 RustboroCity_DevonCorp_3F_EventScript_MrStoneAfterFavor::
-	call RustboroCity_DevonCorp_3F_EventScript_GiveUpgrade
 	msgbox RustboroCity_DevonCorp_3F_Text_NotFamiliarWithTrends, MSGBOX_DEFAULT
 	closemessage
 	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
@@ -315,8 +304,40 @@ RustboroCity_DevonCorp_3F_Text_RareRocksDisplay:
 	.string "It's a collection of rare rocks and\n"
 	.string "stones assembled by the PRESIDENT.$"
 
-RustboroCity_DevonCorp_3F_Text_HaveAnUpgrade:
-	.string "And take this, too. It's an UPGRADE,\n"
-	.string "a device our engineers built.\p"
-	.string "Some POKéMON made of data are said\n"
-	.string "to change when they use it.$"
+@ Catch Them All: a Devon scientist finishes the Upgrade (Porygon to Porygon2) once Mr. Stone has given the Exp. Share.
+RustboroCity_DevonCorp_3F_EventScript_UpgradeScientist::
+	lock
+	faceplayer
+	goto_if_set FLAG_RECEIVED_UPGRADE, RustboroCity_DevonCorp_3F_EventScript_UpgradeScientistDone
+	goto_if_unset FLAG_RECEIVED_EXP_SHARE, RustboroCity_DevonCorp_3F_EventScript_UpgradeScientistNotYet
+	msgbox RustboroCity_DevonCorp_3F_Text_UpgradeFinished, MSGBOX_DEFAULT
+	giveitem ITEM_UPGRADE
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_RECEIVED_UPGRADE
+	msgbox RustboroCity_DevonCorp_3F_Text_UpgradeExplain, MSGBOX_DEFAULT
+	release
+	end
+
+RustboroCity_DevonCorp_3F_EventScript_UpgradeScientistNotYet::
+	msgbox RustboroCity_DevonCorp_3F_Text_UpgradeAlmostDone, MSGBOX_DEFAULT
+	release
+	end
+
+RustboroCity_DevonCorp_3F_EventScript_UpgradeScientistDone::
+	msgbox RustboroCity_DevonCorp_3F_Text_UpgradeExplain, MSGBOX_DEFAULT
+	release
+	end
+
+RustboroCity_DevonCorp_3F_Text_UpgradeAlmostDone:
+	.string "I'm almost done with a new device.\p"
+	.string "It could make certain POKéMON\n"
+	.string "evolve. Just a few more tests!$"
+
+RustboroCity_DevonCorp_3F_Text_UpgradeFinished:
+	.string "You helped the PRESIDENT? Then you\n"
+	.string "should have this. It's finished!$"
+
+RustboroCity_DevonCorp_3F_Text_UpgradeExplain:
+	.string "That UPGRADE holds new programs.\p"
+	.string "A POKéMON made of data, like\n"
+	.string "PORYGON, evolves when it uses it.$"

@@ -1237,9 +1237,9 @@
 #define FLAG_ITEM_MT_PYRE_4F_GIMMIGHOUL_COINS                       0x49F // Catch Them All: pile of 100 Gimmighoul Coins
 #define FLAG_ITEM_MT_PYRE_5F_GIMMIGHOUL_COINS                       0x4A0 // Catch Them All: pile of 100 Gimmighoul Coins
 #define FLAG_RECEIVED_BERRY_MASTER_APPLES                           0x4A1 // Catch Them All: Tart, Sweet and Syrupy Apples
-#define FLAG_UNUSED_0x4A2                                           0x4A2 // Unused Flag
-#define FLAG_UNUSED_0x4A3                                           0x4A3 // Unused Flag
-#define FLAG_UNUSED_0x4A4                                           0x4A4 // Unused Flag
+#define FLAG_RECEIVED_SACHET                                        0x4A2 // Catch Them All: flower shop perfume girl
+#define FLAG_RECEIVED_UNREMARKABLE_TEACUP                           0x4A3 // Catch Them All: Mt. Pyre 2F old woman
+#define FLAG_RECEIVED_CRACKED_POT                                   0x4A4 // Catch Them All: Mt. Pyre 3F old woman
 #define FLAG_UNUSED_0x4A5                                           0x4A5 // Unused Flag
 #define FLAG_UNUSED_0x4A6                                           0x4A6 // Unused Flag
 #define FLAG_UNUSED_0x4A7                                           0x4A7 // Unused Flag

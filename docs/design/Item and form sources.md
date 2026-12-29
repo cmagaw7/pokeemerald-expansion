@@ -89,13 +89,19 @@ Fix (decided): sell the stones at the Lilycove Department Store, and put one ear
 | Black Augurite | Ball, Safari Zone North, by the rocks (Badge 6) | Scyther (Mirage Tower, Badge 4) |
 | Auspicious Armor, Malicious Armor | Balls, Magma Hideout 1F, two dead ends (Badge 6) | Charcadet (Magma Hideout 1F) |
 | Strawberry Sweet | Gift from Vicky (grandmother) in the Winstrate house, Route 111, besides Victoria's Macho Brace | Milcery (Route 103, from the start) |
-| Upgrade | Gift from Mr. Stone with the Exp. Share (Devon 3F, after Steven's letter); saves that already have the Exp. Share get it on their next talk | Porygon (Route 110, Badge 2) |
+| Upgrade | Gift from a new Devon scientist on 3F, next to Mr. Stone's office. Before the Exp. Share he is "almost done" with a device that evolves certain Pokemon; once Mr. Stone has given the Exp. Share, he gives it | Porygon (Route 110, Badge 2) |
 | Tart, Sweet and Syrupy Apple | Gift from the Berry Master, Route 123, once, on top of his daily berries (Badge 6) | Applin (Granite Cave, Badge 1) |
 | Linking Cord | Also sold at the Lilycove Department Store 3F (Badge 6), besides the Fiery Path ball | See above |
 | Metal Alloy | New hiker NPC, Victory Road B1F, gives it only after the player is Champion (DLC-like) | Duraludon (Victory Road, Badge 8) |
 | Gimmighoul Coin | Five visible piles of 100 on Mt. Pyre 1F to 5F (Badge 6), and every wild Gimmighoul beaten or caught drops 30 to 60 (1 in 10 drops 100). 999 needed: about 500 from piles plus about 11 battles | Gimmighoul (Mt. Pyre 1F and 3F) |
 
-Still open: Sachet (Pretty Petal Flower Shop?), Cracked Pot and Chipped Pot, the teacups, Kubfu's scrolls (with the legendaries).
+| Sachet | Gift from a new perfume maker in the Pretty Petal Flower Shop, Route 104 (from the start; early on purpose) | Spritzee (Route 117, Badge 2) |
+| Unremarkable Teacup | Gift from a new old woman on Mt. Pyre 2F, who brings tea to a grave (Badge 6) | Poltchageist (Mt. Pyre 2F) |
+| Cracked Pot | Gift from a new old woman on Mt. Pyre 3F: her late Pokemon's teapot (Badge 6) | Sinistea (Mt. Pyre 1F) |
+
+Rule (decided): one item per NPC. Each gift NPC gives a single item; a new NPC is added rather than giving an existing one a second item.
+
+Not placed: Chipped Pot, Masterpiece Teacup (only for the rare Antique and Artisan forms, which are not needed for the Pokedex). Still open: Kubfu's scrolls (with the legendaries).
 
 Rock Smash items (`OW_ROCK_SMASH_ITEMS`): off. Random drops would need a full loot table and are less reliable than fixed sources.
 

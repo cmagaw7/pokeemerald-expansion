@@ -270,7 +270,9 @@ Every NPC, item source, event or line of dialogue the hack adds. Add a row whene
 | Evolution stones at Lilycove | The 3F vitamin clerk of the Lilycove Department Store also sells Fire, Water, Leaf, Thunder, Moon, Sun, Ice, Shiny, Dusk and Dawn Stones (Badge 6) | In progress (feature/item-sources-CM) |
 | Linking Cord description | Bag text now says what it does: "Use on a Pokémon that evolves by trade to evolve it." | In progress (feature/item-sources-CM) |
 | Winstrate Sweet | Vicky in the Winstrate house gives a Strawberry Sweet once | In progress (feature/item-sources-CM) |
-| Mr. Stone's Upgrade | Mr. Stone gives an Upgrade with the Exp. Share (or on the next talk for older saves) | In progress (feature/item-sources-CM) |
+| Devon Upgrade scientist | New scientist on Devon 3F: "almost done" with an evolution device before the Exp. Share, gives the Upgrade after | In progress (feature/item-sources-CM) |
+| Flower shop perfume maker | New NPC in the Pretty Petal Flower Shop gives a Sachet | In progress (feature/item-sources-CM) |
+| Mt. Pyre old women | Two new old women visiting graves: 2F gives an Unremarkable Teacup, 3F a Cracked Pot | In progress (feature/item-sources-CM) |
 | Berry Master's apples | The Berry Master gives Tart, Sweet and Syrupy Apples once | In progress (feature/item-sources-CM) |
 | Victory Road hiker | New hiker on Victory Road B1F gives a Metal Alloy after the player is Champion | In progress (feature/item-sources-CM) |
 | Gimmighoul coins | Five coin piles on Mt. Pyre; wild Gimmighoul drop 30 to 60 coins (1 in 10: 100) when beaten or caught, with a message after the battle | In progress (feature/item-sources-CM) |
