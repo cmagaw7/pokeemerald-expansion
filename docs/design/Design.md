@@ -20,6 +20,7 @@ No official Pokemon game lets one save catch all 1,025 species. This project bui
 - Battle revamp: trainer teams rebuilt with other-gen Pokemon, including the rival's team to fit the new starters
 - Trainer AI tiers by trainer importance (below)
 - More wild variety: time-of-day encounter tables (built into the expansion) or more slots per table. This also fixes the grass shortage: about 80 grassland families (Rattata, Meowth, Patrat...) only fit in 1 or 2 areas because Hoenn has 228 suitable grass slots
+- Early Exp Share from an NPC: in phase 1 the party-wide Exp Share is on from the start. Phase 2 starts it off and has the rival, who gives you 5 Poke Balls in Birch's lab, give you the Exp Share once you have caught 5 Pokemon, to encourage catching and filling the party. Open: what Mr. Stone gives instead of the Exp Share
 - Fossil rework: non-Hoenn fossil Pokemon (Omanyte, Kabuto, Aerodactyl, Cranidos, Shieldon, Tirtouga, Archen, Tyrunt, Amaura, and Galar's Dracozolt, Arctozolt, Dracovish, Arctovish) come from revived fossils instead of the wild. Phase 1 places them as wild Pokemon
 
 **Trainer AI tiers.** The expansion ships about 38 individual AI flags, each one behavior, plus a few preset bundles. Its "Smart" preset already includes knowing your moves, abilities and items, so phase 2 defines its own tiers from the flags:
@@ -165,7 +166,7 @@ Birch's bag on Route 101 offers **Emolga, Eevee and Pikachu** (left, middle, rig
 
 **Shinies:** every species has shiny sprites. **Decided:** base odds raised from 8 in 65,536 (1 in 8,192, vanilla Gen 3) to 64 in 65,536 (**1 in 1,024**) so shinies show up in normal play; `SHINY_ODDS` in `include/constants/pokemon.h` (no config switch exists). May be tuned later. Applies to wild Pokemon, eggs, gifts and starters; trainer Pokemon are never randomly shiny (only if their party entry says `Shiny: Yes`). The Shiny Charm adds 2 extra rolls on top. Changing the odds mid-save does not change the save layout, but flips the shininess of a few existing Pokemon (about 7 in 1,024 when going from 8 to 64), because each Pokemon stores shininess relative to the threshold. The starter preview shows normal colors; a shiny starter only shows when it is sent out. Static legendaries can be shiny hunted by resetting to a save state before the encounter, so hunting never blocks catching.
 
-**Breeding.** The Day Care breeds any two compatible Pokemon, or one with Ditto, into an egg of the family's first form. It supplies every first form not placed in the wild, plus the 19 babies.
+**Breeding.** The Day Care breeds any two compatible Pokemon, or one with Ditto, into an egg of the family's first form. It supplies every first form not placed in the wild, plus the 19 babies. Babies need no incense (P\_INCENSE\_BREEDING is Gen 9). Ditto stays where vanilla has it (Desert Underpass, post-game): of the 86 species that come only from breeding, only Tyrogue needs Ditto (the Hitmon family is male-only), so Tyrogue waits until after the Champion.
 
 - Babies: no incense needed. The expansion's default (P\_INCENSE\_BREEDING, Gen 9 rule) hatches the baby from any family member's egg
 - Ditto must be catchable: genderless species can only breed with it
@@ -208,7 +209,7 @@ The expansion already defaults every mechanic to the latest generation's behavio
 | Physical/special split | B\_PHYSICAL\_SPECIAL\_SPLIT | Latest (split on) | Keep |
 | Damage mechanics | Many B\_\* settings | Latest | Keep |
 | Exp for every Pokemon sent out | B\_SPLIT\_EXP | Latest (each gets full exp) | Keep |
-| Exp Share as a key item (benched Pokemon get a share, battlers get more) | I\_EXP\_SHARE\_ITEM, I\_EXP\_SHARE\_FLAG | GEN\_5 (old held item) | **Done:** GEN\_6, on/off stored in FLAG\_UNUSED\_0x264 |
+| Exp Share as a key item (benched Pokemon get a share, battlers get more) | I\_EXP\_SHARE\_ITEM, I\_EXP\_SHARE\_FLAG | GEN\_5 (old held item) | **Done:** GEN\_6, on/off stored in FLAG\_UNUSED\_0x264. The flag is set at new game (`src/new_game.c`), so the whole party gets exp from the first battle; Mr. Stone's Exp. Share (Rustboro, after Steven's letter) becomes the off/on switch (feature/exp-share-default-on-CM). Saves started before this keep the flag off until the Exp. Share is used |
 | Exp on catch | B\_EXP\_CATCH | Latest (on) | Keep |
 | Day/night and time of day | OW\_TIMES\_OF\_DAY, OW\_ENABLE\_DNS | On | Keep |
 | Held-item evolutions from the bag | I\_USE\_EVO\_HELD\_ITEMS\_FROM\_BAG | Off | **Done:** on (Metal Coat, Electirizer and the like work like stones) |
@@ -240,6 +241,7 @@ Every NPC, item source, event or line of dialogue the hack adds. Add a row whene
 | Regional-form sources | 10 Pokedex entries evolve only from a regional form: Perrserker, Sirfetch'd, Mr. Rime, Cursola, Obstagoon, Runerigus (Galarian), Overqwil, Sneasler, Basculegion (Hisuian / White-Striped), Clodsire (Paldean). Plan: regional tourists trade the regional form for a regular one (Item and form sources tab) | Open |
 | Script-trigger evolutions | Kubfu (scroll towers) and similar need a trigger object placed on a map | Open |
 | Item sources | Evolution items missing in vanilla Hoenn: 39 missing, with a proposed Hoenn spot for each in the Item and form sources tab | Planned (feature/item-sources-CM); locations still to decide |
+| Exp Share on at new game | Party-wide exp from the first battle; Mr. Stone's Exp. Share turns it off and on | Done (feature/exp-share-default-on-CM) |
 | Upside-down trick for Malamar | Not needed: the expansion already evolves Inkay at level 30, no flip. Optional joke item that flips the screen | Optional |
 
 ## Alternatives considered
@@ -333,6 +335,8 @@ Blocker: `make check` can't run inside Claude's sandbox. The test runner (`tools
 - Paradox Pokemon and Ultra Beasts: special encounters, not wild
 - Evolution stones: Fire, Water, Thunder and Leaf Stones are sold in a shop, so every species that needs one can get one (vanilla has only 3 of each). Which shop and from when: see Item and form sources
 - TMs: reusable (I\_REUSABLE\_TMS), see Battle mechanics config
+- Ditto: stays post-game in the Desert Underpass; only Tyrogue depends on it
+- Exp Share: party-wide exp on from the start; the key item is the switch. Early NPC gift in phase 2
 
 **How much rework each feature needs**
 
@@ -359,7 +363,8 @@ Each milestone is one feature branch.
 4. Starter choices: Emolga, Eevee, Pikachu (feature/starter-choices-CM)
 5. Placement table to JSON generator (feature/encounter-generator-CM): `tools/placement/generate_encounters.py`; the table now holds vanilla species and regenerates the JSON unchanged
 6. Wild placement: every family placed at its level-appropriate stage (feature/wild-placement-CM): `tools/placement/place_families.py`, see Placement model
-7. Breeding: Ditto catchable, breeding and hatching verified (feature/breeding-CM)
+7. Breeding: nothing to build (vanilla Day Care, no incense needed, Ditto stays post-game; see Breeding). Breeding and hatching get checked in normal play, no branch
+7a. Exp Share on from the start (feature/exp-share-default-on-CM)
 8. Egg incubator, optional (feature/egg-incubator-CM)
 9. Item sources: every evolution item obtainable, Linking Cord included, and the four evolution stones sold in a shop; locations still to decide, starting from the Item and form sources tab (feature/item-sources-CM)
 10. Trade NPC, Karrablast and Shelmet only; on hold until both are placed (feature/trade-npc-CM)
