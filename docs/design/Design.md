@@ -269,6 +269,7 @@ Every NPC, item source, event or line of dialogue the hack adds. Add a row whene
 | Item sources | Evolution items missing in vanilla Hoenn: 39 missing, with a proposed Hoenn spot for each in the Item and form sources tab | Planned (feature/item-sources-CM); locations still to decide |
 | Starter forms | Birch's bag gives Starter Emolga (new species: Speed 110, Transistor), Starter Eevee and Starter Pikachu; all shiny with perfect IVs, Emolga Timid | Done (feature/starter-boost-CM) |
 | National Dex from the start | The Pokedex lists all 1,025 species in National order from the beginning; older saves switch on load | In progress (feature/hgss-pokedex-CM) |
+| Bigger Items pocket | Items pocket holds 100 kinds of item instead of 30. Changes the save layout: needs a new save. SaveBlock1 is then 15,848 of 15,872 bytes | In progress (feature/bigger-bag-CM) |
 | Exp Share on at new game | Party-wide exp from the first battle; Mr. Stone's Exp. Share turns it off and on | Done (feature/exp-share-default-on-CM) |
 | Upside-down trick for Malamar | Not needed: the expansion already evolves Inkay at level 30, no flip. Optional joke item that flips the screen | Optional |
 

@@ -139,7 +139,7 @@ enum PartyBattleOrder
 
 enum BagCounts
 {
-    BAG_ITEMS_COUNT = 30,
+    BAG_ITEMS_COUNT = 100, // Catch Them All: was 30 (changes the save layout)
     BAG_KEYITEMS_COUNT = 30,
     BAG_POKEBALLS_COUNT = 16,
     BAG_TMHM_COUNT = 64,
