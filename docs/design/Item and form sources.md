@@ -50,10 +50,27 @@ Evolution stones are used up, and vanilla Hoenn has only 3 each of Fire, Water, 
 
 Moon and Sun Stones are fine: Pickup finds them without limit. Leafeon, Glaceon, Magnezone, Probopass and Vikavolt evolve by location instead.
 
-Fix (decided): sell the four stones in a shop (part of feature/item-sources-CM). The coverage checker counts mart items as unlimited, so it confirms the fix on its own. Still to decide:
+Fix (decided): sell the stones at the Lilycove Department Store, and put one early copy of each stone in an item ball around when its users can first be caught and are ready to evolve.
 
-- Which shop: \_\_\_ (Lilycove Department Store fits; it already sells evolution-related items in this plan)
-- From when: \_\_\_. The shop's location sets the timing: a stone bought before Gym 1 means an early Arcanine or Starmie, which makes the early game easy. Lilycove opens at Badge 6 (Placement table)
+**Rule:** one stone early, all of them later. Each stone gets one copy about 1 to 2 badges after its first user appears in the wild (usually when that Pokemon is level 20 to 30, the level it would evolve at in other games). The rest come from the store at Badge 6. The early ball sits next to an existing item ball or on the main path, so it is reachable when that ball is.
+
+**Lilycove Department Store (Badge 6):** the 3F vitamin clerk also sells Fire, Water, Leaf, Thunder, Moon, Sun, Ice, Shiny, Dusk and Dawn Stones, without limit.
+
+**Early copies:**
+
+| Item | Where | Reachable | Users and where they are caught |
+| --- | --- | --- | --- |
+| Fire Stone | Fiery Path (vanilla ball) | Badge 4 (Strength) | Growlithe (Route 116, Badge 1), Vulpix (Fiery Path), Eevee (Route 110). Pansear, Capsakid are Badge 6, the store's time |
+| Thunder Stone | New Mauville (vanilla ball) | Badge 5 (Surf, Basement Key) | Eelektrik, Tadbulb, Magneton are caught in New Mauville itself; Nosepass (Granite Cave), Eevee |
+| Moon Stone | Meteor Falls 1F (vanilla ball), plus Pickup | Badge 3 | Nidorina, Nidorino, Jigglypuff, Skitty (from the start), Clefairy (Route 117), Munna (Meteor Falls) |
+| Water Stone | **New:** Route 109, north end by the Potion ball | Badge 2 | Poliwhirl, Lombre (Petalburg), Panpour (Route 103), Shellder (Dewford), Eevee (Route 110). Staryu is Badge 5. Vanilla's Abandoned Ship copy is Badge 7 (Dive), too late |
+| Leaf Stone | **New:** Route 117, by the Great Ball | Badge 2 | Weepinbell, Nuzleaf (Route 102), Exeggcute (Route 116), Gloom and Eevee (Route 110). Vanilla's Route 119 copy is Badge 5 |
+| Sun Stone | **New:** Route 111 desert, by TM Sandstorm | Badge 4 (Go-Goggles) | Petilil, Cottonee, Helioptile (from the start), Gloom (Route 110). Vanilla's Mossdeep gift is Badge 7; Pickup is random |
+| Dawn Stone | **New:** Jagged Pass, by the Burn Heal | Badge 3 | Kirlia (Route 102) to Gallade; Kirlia is about level 25 to 30 here. Snorunt to Froslass is Badge 6 |
+| Shiny Stone | **New:** Route 113, by the Max Ether | Badge 3 | Roselia (Granite Cave B2F, Badge 1), Togetic (Route 112, Badge 3). Minccino is Badge 6 |
+| Dusk Stone | **New:** Meteor Falls 1F, by the Moon Stone | Badge 3 | Murkrow (Granite Cave 1F, Badge 1); Badge 3 avoids a level 15 Honchkrow. Misdreavus, Lampent, Doublade are Badge 6 |
+| Ice Stone | Store only | Badge 6 | Cetoddle, Crabrawler are first caught at Badge 6; Glaceon evolves by location |
+| Linking Cord | **New:** Fiery Path, by TM Toxic | Badge 4 (Strength) | Kadabra (Route 116), Haunter, Graveler (Granite Cave), Machoke (Fiery Path); Boldore, Phantump (Badge 6), Gurdurr (Badge 7). Single use; more copies \_\_\_ |
 
 ## Regional tourists
 

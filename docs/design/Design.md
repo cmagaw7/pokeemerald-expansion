@@ -261,14 +261,16 @@ Every NPC, item source, event or line of dialogue the hack adds. Add a row whene
 | --- | --- | --- |
 | Trade NPC | Karrablast and Shelmet only (every other trade evolution uses an item from the bag) | On hold until Karrablast and Shelmet are placed |
 | Starter choices | Birch's bag offers Emolga, Eevee and Pikachu instead of Treecko, Torchic and Mudkip | Done (feature/starter-choices-CM) |
-| Linking Cord source | Classic trade evolutions without trading | Location: \_\_\_ (Item sources feature) |
+| Linking Cord source | Classic trade evolutions without trading; single use. One item ball in Fiery Path (behind the Strength boulders, near TM Toxic) | In progress (feature/item-sources-CM); more copies: \_\_\_ |
 | Egg incubator source | How the player gets the key item: \_\_\_ | Open |
 | Legendary and mythical encounters | Most of the 94 have no Hoenn encounter; each needs a spot, event or story hook | To design per legendary |
 | Regional-form sources | 10 Pokedex entries evolve only from a regional form: Perrserker, Sirfetch'd, Mr. Rime, Cursola, Obstagoon, Runerigus (Galarian), Overqwil, Sneasler, Basculegion (Hisuian / White-Striped), Clodsire (Paldean). Plan: regional tourists trade the regional form for a regular one (Item and form sources tab) | Open |
 | Script-trigger evolutions | Kubfu (scroll towers) and similar need a trigger object placed on a map | Open |
-| Item sources | Evolution items missing in vanilla Hoenn: 39 missing, with a proposed Hoenn spot for each in the Item and form sources tab | Planned (feature/item-sources-CM); locations still to decide |
+| Item sources | Evolution items missing in vanilla Hoenn: 39 missing, with a proposed Hoenn spot for each in the Item and form sources tab | In progress (feature/item-sources-CM) |
+| Evolution stones at Lilycove | The 3F vitamin clerk of the Lilycove Department Store also sells Fire, Water, Leaf, Thunder, Moon, Sun, Ice, Shiny, Dusk and Dawn Stones (Badge 6) | In progress (feature/item-sources-CM) |
+| Early stone balls | Six new item balls give one early stone each (Water, Leaf, Sun, Dawn, Shiny, Dusk); see Item and form sources | In progress (feature/item-sources-CM) |
 | Starter forms | Birch's bag gives Starter Emolga (new species: Speed 110, Transistor), Starter Eevee and Starter Pikachu; all shiny with perfect IVs, Emolga Timid | Done (feature/starter-boost-CM) |
-| National Dex from the start | The Pokedex lists all 1,025 species in National order from the beginning; older saves switch on load | In progress (feature/hgss-pokedex-CM) |
+| National Dex from the start | The Pokedex lists all 1,025 species in National order from the beginning; older saves switch on load | Done (feature/hgss-pokedex-CM) |
 | Exp Share on at new game | Party-wide exp from the first battle; Mr. Stone's Exp. Share turns it off and on | Done (feature/exp-share-default-on-CM) |
 | Upside-down trick for Malamar | Not needed: the expansion already evolves Inkay at level 30, no flip. Optional joke item that flips the screen | Optional |
 
