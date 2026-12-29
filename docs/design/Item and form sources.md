@@ -72,6 +72,25 @@ Fix (decided): sell the stones at the Lilycove Department Store, and put one ear
 | Ice Stone | Store only | Badge 6 | Cetoddle, Crabrawler are first caught at Badge 6; Glaceon evolves by location |
 | Linking Cord | **New:** Fiery Path, nook by the Strength boulders in the middle | Badge 4 (Strength) | Kadabra (Route 116), Haunter, Graveler (Granite Cave), Machoke (Fiery Path); Boldore, Phantump (Badge 6), Gurdurr (Badge 7). Single use; more copies \_\_\_ |
 
+**Late vanilla stones, replaced** (the store sells them by then):
+
+| Was | Now | Why |
+| --- | --- | --- |
+| Water Stone ball, Abandoned Ship hidden floor (Badge 7) | Reaper Cloth | Ghost ship; Dusclops is on Mt. Pyre from Badge 6 |
+| Leaf Stone ball, Route 119 (Badge 5) | Whipped Dream | Swirlix is on Route 120, next door, from Badge 5 |
+| Sun Stone gift, Mossdeep Space Center (Badge 7) | Dubious Disc | Same "found it on the beach" line; Porygon2 to Porygon-Z, tech fits the Space Center |
+
+**Other placed items:**
+
+| Item | Where | Users |
+| --- | --- | --- |
+| Protector | Route 111 desert, south part by a rock (Badge 4, Go-Goggles) | Rhydon (Granite Cave, Badge 1) |
+| Peat Block | Hidden in Safari Zone North, inside the ring of Rock Smash rocks (Badge 6) | Ursaring (Safari Zone North). Still blocked: the expansion only allows Ursaluna in Hisui (decision pending) |
+| Black Augurite | Hidden in Safari Zone North, by the rocks (Badge 6) | Scyther (Mirage Tower, Badge 4) |
+| Auspicious Armor, Malicious Armor | Magma Hideout 1F, two dead ends (Badge 6) | Charcadet (Magma Hideout 1F) |
+
+Preference (decided): later items come from NPCs where a fitting one exists; themed item spots are fine otherwise.
+
 ## Regional tourists
 
 Travelers who arrive by ship at Slateport or Lilycove. Each trades a regular-form Pokemon for the same species in their region's form, and sells their region's items.

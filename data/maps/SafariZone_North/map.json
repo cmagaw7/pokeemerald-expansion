@@ -151,5 +151,22 @@
   ],
   "warp_events": [],
   "coord_events": [],
-  "bg_events": []
+  "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 20,
+      "y": 22,
+      "elevation": 3,
+      "item": "ITEM_PEAT_BLOCK",
+      "flag": "FLAG_HIDDEN_ITEM_SAFARI_ZONE_NORTH_PEAT_BLOCK"
+    },
+    {
+      "type": "hidden_item",
+      "x": 24,
+      "y": 21,
+      "elevation": 3,
+      "item": "ITEM_BLACK_AUGURITE",
+      "flag": "FLAG_HIDDEN_ITEM_SAFARI_ZONE_NORTH_BLACK_AUGURITE"
+    }
+  ]
 }
