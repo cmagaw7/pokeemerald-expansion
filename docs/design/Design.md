@@ -261,23 +261,23 @@ Every NPC, item source, event or line of dialogue the hack adds. Add a row whene
 | --- | --- | --- |
 | Trade NPC | Karrablast and Shelmet only (every other trade evolution uses an item from the bag) | On hold until Karrablast and Shelmet are placed |
 | Starter choices | Birch's bag offers Emolga, Eevee and Pikachu instead of Treecko, Torchic and Mudkip | Done (feature/starter-choices-CM) |
-| Linking Cord source | Classic trade evolutions without trading; single use. One item ball in Fiery Path (behind the Strength boulders, near TM Toxic) | In progress (feature/item-sources-CM); more copies: \_\_\_ |
+| Linking Cord source | Classic trade evolutions without trading; single use. One item ball in Fiery Path (behind the Strength boulders, near TM Toxic) | Done (feature/item-sources-CM) |
 | Egg incubator source | How the player gets the key item: \_\_\_ | Open |
 | Legendary and mythical encounters | Most of the 94 have no Hoenn encounter; each needs a spot, event or story hook | To design per legendary |
 | Regional-form sources | 10 Pokedex entries evolve only from a regional form: Perrserker, Sirfetch'd, Mr. Rime, Cursola, Obstagoon, Runerigus (Galarian), Overqwil, Sneasler, Basculegion (Hisuian / White-Striped), Clodsire (Paldean). Plan: regional tourists trade the regional form for a regular one (Item and form sources tab) | Open |
 | Script-trigger evolutions | Kubfu (scroll towers) and similar need a trigger object placed on a map | Open |
-| Item sources | Evolution items missing in vanilla Hoenn: 39 missing, with a proposed Hoenn spot for each in the Item and form sources tab | In progress (feature/item-sources-CM) |
-| Evolution stones at Lilycove | The 3F vitamin clerk of the Lilycove Department Store also sells Fire, Water, Leaf, Thunder, Moon, Sun, Ice, Shiny, Dusk and Dawn Stones (Badge 6) | In progress (feature/item-sources-CM) |
-| Linking Cord description | Bag text now says what it does: "Use on a Pokémon that evolves by trade to evolve it." | In progress (feature/item-sources-CM) |
-| Winstrate Sweet | Vicky in the Winstrate house gives a Strawberry Sweet once | In progress (feature/item-sources-CM) |
-| Devon Upgrade scientist | New scientist on Devon 3F: "almost done" with an evolution device before the Exp. Share, gives the Upgrade after | In progress (feature/item-sources-CM) |
-| Flower shop perfume maker | New NPC in the Pretty Petal Flower Shop gives a Sachet | In progress (feature/item-sources-CM) |
-| Post-game evolution item clerk | New clerk on Lilycove Department Store 3F; after the Elite Four she sells more of each one-copy evolution item the player has already found | In progress (feature/item-sources-CM) |
-| Mt. Pyre old women | Two new old women visiting graves: 2F gives an Unremarkable Teacup, 3F a Cracked Pot | In progress (feature/item-sources-CM) |
-| Berry Master's apples | The Berry Master gives Tart, Sweet and Syrupy Apples once | In progress (feature/item-sources-CM) |
-| Victory Road hiker | New hiker on Victory Road B1F gives a Metal Alloy after the player is Champion | In progress (feature/item-sources-CM) |
-| Gimmighoul coins | Five coin piles on Mt. Pyre; wild Gimmighoul drop 30 to 60 coins (1 in 10: 100) when beaten or caught, with a message after the battle | In progress (feature/item-sources-CM) |
-| Early stone balls | Six new item balls give one early stone each (Water, Leaf, Sun, Dawn, Shiny, Dusk); see Item and form sources | In progress (feature/item-sources-CM) |
+| Item sources | Evolution items missing in vanilla Hoenn: 39 missing, with a proposed Hoenn spot for each in the Item and form sources tab | Done (feature/item-sources-CM) |
+| Evolution stones at Lilycove | The 3F vitamin clerk of the Lilycove Department Store also sells Fire, Water, Leaf, Thunder, Moon, Sun, Ice, Shiny, Dusk and Dawn Stones (Badge 6) | Done (feature/item-sources-CM) |
+| Linking Cord description | Bag text now says what it does: "Use on a Pokémon that evolves by trade to evolve it." | Done (feature/item-sources-CM) |
+| Winstrate Sweet | Vicky in the Winstrate house gives a Strawberry Sweet once | Done (feature/item-sources-CM) |
+| Devon Upgrade scientist | New scientist on Devon 3F: "almost done" with an evolution device before the Exp. Share, gives the Upgrade after | Done (feature/item-sources-CM) |
+| Flower shop perfume maker | New NPC in the Pretty Petal Flower Shop gives a Sachet | Done (feature/item-sources-CM) |
+| Post-game evolution item clerk | New clerk on Lilycove Department Store 3F; after the Elite Four she sells more of each one-copy evolution item the player has already found | Done (feature/item-sources-CM) |
+| Mt. Pyre old women | Two new old women visiting graves: 2F gives an Unremarkable Teacup, 3F a Cracked Pot | Done (feature/item-sources-CM) |
+| Berry Master's apples | The Berry Master gives Tart, Sweet and Syrupy Apples once | Done (feature/item-sources-CM) |
+| Victory Road hiker | New hiker on Victory Road B1F gives a Metal Alloy after the player is Champion | Done (feature/item-sources-CM) |
+| Gimmighoul coins | Five coin piles on Mt. Pyre; wild Gimmighoul drop 30 to 60 coins (1 in 10: 100) when beaten or caught, with a message after the battle | Done (feature/item-sources-CM) |
+| Early stone balls | Six new item balls give one early stone each (Water, Leaf, Sun, Dawn, Shiny, Dusk); see Item and form sources | Done (feature/item-sources-CM) |
 | Starter forms | Birch's bag gives Starter Emolga (new species: Speed 110, Transistor), Starter Eevee and Starter Pikachu; all shiny with perfect IVs, Emolga Timid | Done (feature/starter-boost-CM) |
 | National Dex from the start | The Pokedex lists all 1,025 species in National order from the beginning; older saves switch on load | Done (feature/hgss-pokedex-CM) |
 | Exp Share on at new game | Party-wide exp from the first battle; Mr. Stone's Exp. Share turns it off and on | Done (feature/exp-share-default-on-CM) |
