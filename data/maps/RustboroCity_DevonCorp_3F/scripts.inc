@@ -164,13 +164,24 @@ RustboroCity_DevonCorp_3F_EventScript_GiveExpShare::
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_RECEIVED_EXP_SHARE
 	msgbox RustboroCity_DevonCorp_3F_Text_ExplainExpShare, MSGBOX_DEFAULT
+	call RustboroCity_DevonCorp_3F_EventScript_GiveUpgrade
 	closemessage
 	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
 	waitmovement 0
 	release
 	end
 
+@ Catch Them All: Mr. Stone also gives an Upgrade (evolves Porygon into Porygon2).
+RustboroCity_DevonCorp_3F_EventScript_GiveUpgrade::
+	goto_if_set FLAG_RECEIVED_UPGRADE, Common_EventScript_NopReturn
+	msgbox RustboroCity_DevonCorp_3F_Text_HaveAnUpgrade, MSGBOX_DEFAULT
+	giveitem ITEM_UPGRADE
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_NopReturn
+	setflag FLAG_RECEIVED_UPGRADE
+	return
+
 RustboroCity_DevonCorp_3F_EventScript_MrStoneAfterFavor::
+	call RustboroCity_DevonCorp_3F_EventScript_GiveUpgrade
 	msgbox RustboroCity_DevonCorp_3F_Text_NotFamiliarWithTrends, MSGBOX_DEFAULT
 	closemessage
 	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
@@ -304,3 +315,8 @@ RustboroCity_DevonCorp_3F_Text_RareRocksDisplay:
 	.string "It's a collection of rare rocks and\n"
 	.string "stones assembled by the PRESIDENT.$"
 
+RustboroCity_DevonCorp_3F_Text_HaveAnUpgrade:
+	.string "And take this, too. It's an UPGRADE,\n"
+	.string "a device our engineers built.\p"
+	.string "Some POKéMON made of data are said\n"
+	.string "to change when they use it.$"

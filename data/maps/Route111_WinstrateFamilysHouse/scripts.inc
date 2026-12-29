@@ -38,8 +38,19 @@ Route111_WinstrateFamilysHouse_EventScript_Vicky::
 	lock
 	faceplayer
 	setvar VAR_0x8008, LOCALID_WINSTRATE_HOUSE_VICKY
+	goto_if_unset FLAG_RECEIVED_SWEET_WINSTRATES, Route111_WinstrateFamilysHouse_EventScript_GiveSweet
 	goto_if_set FLAG_TEMP_4, Route111_WinstrateFamilysHouse_EventScript_AlreadySpokenTo
 	msgbox Route111_WinstrateFamilysHouse_Text_GrandsonStrong, MSGBOX_DEFAULT
+	setflag FLAG_TEMP_4
+	goto Route111_WinstrateFamilysHouse_EventScript_FaceOriginalDirection
+	end
+
+@ Catch Them All: Vicky gives one Strawberry Sweet (evolves Milcery into Alcremie).
+Route111_WinstrateFamilysHouse_EventScript_GiveSweet::
+	msgbox Route111_WinstrateFamilysHouse_Text_HaveASweet, MSGBOX_DEFAULT
+	giveitem ITEM_STRAWBERRY_SWEET
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_RECEIVED_SWEET_WINSTRATES
 	setflag FLAG_TEMP_4
 	goto Route111_WinstrateFamilysHouse_EventScript_FaceOriginalDirection
 	end
@@ -100,3 +111,6 @@ Route111_WinstrateFamilysHouse_Text_GrandsonStrongShort:
 	.string "Knowing my grandson, he could be the\n"
 	.string "CHAMPION already!$"
 
+Route111_WinstrateFamilysHouse_Text_HaveASweet:
+	.string "Battling makes a body hungry!\n"
+	.string "Here, have one of my sweets, dear.$"

@@ -80,16 +80,24 @@ Fix (decided): sell the stones at the Lilycove Department Store, and put one ear
 | Leaf Stone ball, Route 119 (Badge 5) | Whipped Dream | Swirlix is on Route 120, next door, from Badge 5 |
 | Sun Stone gift, Mossdeep Space Center (Badge 7) | Dubious Disc | Same "found it on the beach" line; Porygon2 to Porygon-Z, tech fits the Space Center |
 
-**Other placed items:**
+**Other placed items** (all visible item balls or NPC gifts, never hidden items; decided):
 
 | Item | Where | Users |
 | --- | --- | --- |
-| Protector | Route 111 desert, south part by a rock (Badge 4, Go-Goggles) | Rhydon (Granite Cave, Badge 1) |
-| Peat Block | Hidden in Safari Zone North, inside the ring of Rock Smash rocks (Badge 6) | Ursaring (Safari Zone North). Still blocked: the expansion only allows Ursaluna in Hisui (decision pending) |
-| Black Augurite | Hidden in Safari Zone North, by the rocks (Badge 6) | Scyther (Mirage Tower, Badge 4) |
-| Auspicious Armor, Malicious Armor | Magma Hideout 1F, two dead ends (Badge 6) | Charcadet (Magma Hideout 1F) |
+| Protector | Ball, Route 111 desert, south part by a rock (Badge 4, Go-Goggles) | Rhydon (Granite Cave, Badge 1) |
+| Peat Block | Ball, Safari Zone North, inside the ring of Rock Smash rocks (Badge 6) | Ursaring (Safari Zone North). Ursaluna's Hisui region lock is removed; use the Peat Block at night |
+| Black Augurite | Ball, Safari Zone North, by the rocks (Badge 6) | Scyther (Mirage Tower, Badge 4) |
+| Auspicious Armor, Malicious Armor | Balls, Magma Hideout 1F, two dead ends (Badge 6) | Charcadet (Magma Hideout 1F) |
+| Strawberry Sweet | Gift from Vicky (grandmother) in the Winstrate house, Route 111, besides Victoria's Macho Brace | Milcery (Route 103, from the start) |
+| Upgrade | Gift from Mr. Stone with the Exp. Share (Devon 3F, after Steven's letter); saves that already have the Exp. Share get it on their next talk | Porygon (Route 110, Badge 2) |
+| Tart, Sweet and Syrupy Apple | Gift from the Berry Master, Route 123, once, on top of his daily berries (Badge 6) | Applin (Granite Cave, Badge 1) |
+| Linking Cord | Also sold at the Lilycove Department Store 3F (Badge 6), besides the Fiery Path ball | See above |
+| Metal Alloy | New hiker NPC, Victory Road B1F, gives it only after the player is Champion (DLC-like) | Duraludon (Victory Road, Badge 8) |
+| Gimmighoul Coin | Five visible piles of 100 on Mt. Pyre 1F to 5F (Badge 6), and every wild Gimmighoul beaten or caught drops 30 to 60 (1 in 10 drops 100). 999 needed: about 500 from piles plus about 11 battles | Gimmighoul (Mt. Pyre 1F and 3F) |
 
-Preference (decided): later items come from NPCs where a fitting one exists; themed item spots are fine otherwise.
+Still open: Sachet (Pretty Petal Flower Shop?), Cracked Pot and Chipped Pot, the teacups, Kubfu's scrolls (with the legendaries).
+
+Rock Smash items (`OW_ROCK_SMASH_ITEMS`): off. Random drops would need a full loot table and are less reliable than fixed sources.
 
 ## Regional tourists
 

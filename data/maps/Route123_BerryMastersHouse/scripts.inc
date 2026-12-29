@@ -10,6 +10,7 @@ Route123_BerryMastersHouse_EventScript_BerryMaster::
 	lock
 	faceplayer
 	dotimebasedevents
+	call Route123_BerryMastersHouse_EventScript_GiveApples
 	goto_if_set FLAG_DAILY_BERRY_MASTER_RECEIVED_BERRY, Route123_BerryMastersHouse_EventScript_ReceivedBerryToday
 	msgbox Route123_BerryMastersHouse_Text_YoureDeservingOfBerry, MSGBOX_DEFAULT
 	giverandomberry BERRY_ID_POMEG, BERRY_ID_NOMEL
@@ -119,4 +120,21 @@ Route123_BerryMastersHouse_EventScript_GaveBerry::
 	msgbox Route123_BerryMastersHouse_Text_JoyNeverGoesOutOfMyLife, MSGBOX_DEFAULT
 	release
 	end
+
+@ Catch Them All: once, the Berry Master also gives the three apples that evolve Applin.
+Route123_BerryMastersHouse_EventScript_GiveApples::
+	goto_if_set FLAG_RECEIVED_BERRY_MASTER_APPLES, Common_EventScript_NopReturn
+	msgbox Route123_BerryMastersHouse_Text_TryTheseApples, MSGBOX_DEFAULT
+	giveitem ITEM_TART_APPLE
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_NopReturn
+	giveitem ITEM_SWEET_APPLE
+	giveitem ITEM_SYRUPY_APPLE
+	setflag FLAG_RECEIVED_BERRY_MASTER_APPLES
+	return
+
+Route123_BerryMastersHouse_Text_TryTheseApples:
+	.string "Not only BERRIES grow in my garden!\n"
+	.string "Take these apples, too.\p"
+	.string "An APPLIN that lives in an apple\n"
+	.string "changes with the kind you give it.$"
 

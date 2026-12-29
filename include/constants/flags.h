@@ -665,8 +665,8 @@
 #define FLAG_HIDDEN_ITEM_ROUTE_105_BIG_PEARL                 (FLAG_HIDDEN_ITEMS_START + 0x6F)
 
 #define FLAG_UNUSED_0x264  0x264 // Unused Flag
-#define FLAG_HIDDEN_ITEM_SAFARI_ZONE_NORTH_PEAT_BLOCK               0x265 // Catch Them All: hidden evolution item, dug up like Ursaluna does
-#define FLAG_HIDDEN_ITEM_SAFARI_ZONE_NORTH_BLACK_AUGURITE           0x266 // Catch Them All: hidden evolution item, dug up like Ursaluna does
+#define FLAG_ITEM_SAFARI_ZONE_NORTH_PEAT_BLOCK                      0x265 // Catch Them All: evolution item
+#define FLAG_ITEM_SAFARI_ZONE_NORTH_BLACK_AUGURITE                  0x266 // Catch Them All: evolution item
 #define FLAG_UNUSED_0x267  0x267 // Unused Flag
 #define FLAG_UNUSED_0x268  0x268 // Unused Flag
 #define FLAG_UNUSED_0x269  0x269 // Unused Flag
@@ -1195,7 +1195,7 @@
 #define FLAG_ITEM_ROUTE_111_ELIXIR                                  0x476
 #define FLAG_ITEM_ROUTE_113_HYPER_POTION                            0x477
 #define FLAG_ITEM_ROUTE_115_HEAL_POWDER                             0x478
-#define FLAG_UNUSED_0x479                                           0x479 // Unused Flag
+#define FLAG_RECEIVED_SWEET_WINSTRATES                              0x479 // Catch Them All: Vicky's Strawberry Sweet
 #define FLAG_ITEM_ROUTE_116_POTION                                  0x47A
 #define FLAG_ITEM_ROUTE_119_ELIXIR_2                                0x47B
 #define FLAG_ITEM_ROUTE_120_REVIVE                                  0x47C
@@ -1229,14 +1229,14 @@
 #define FLAG_ITEM_ROUTE_113_SHINY_STONE                             0x497 // Catch Them All: early evolution item
 #define FLAG_ITEM_METEOR_FALLS_1F_1R_DUSK_STONE                     0x498 // Catch Them All: early evolution item
 #define FLAG_ITEM_FIERY_PATH_LINKING_CORD                           0x499 // Catch Them All: early evolution item
-#define FLAG_UNUSED_0x49A                                           0x49A // Unused Flag
-#define FLAG_UNUSED_0x49B                                           0x49B // Unused Flag
-#define FLAG_UNUSED_0x49C                                           0x49C // Unused Flag
-#define FLAG_UNUSED_0x49D                                           0x49D // Unused Flag
-#define FLAG_UNUSED_0x49E                                           0x49E // Unused Flag
-#define FLAG_UNUSED_0x49F                                           0x49F // Unused Flag
-#define FLAG_UNUSED_0x4A0                                           0x4A0 // Unused Flag
-#define FLAG_UNUSED_0x4A1                                           0x4A1 // Unused Flag
+#define FLAG_RECEIVED_UPGRADE                                       0x49A // Catch Them All: Mr. Stone's Upgrade
+#define FLAG_RECEIVED_METAL_ALLOY                                   0x49B // Catch Them All: post-game Victory Road hiker
+#define FLAG_ITEM_MT_PYRE_1F_GIMMIGHOUL_COINS                       0x49C // Catch Them All: pile of 100 Gimmighoul Coins
+#define FLAG_ITEM_MT_PYRE_2F_GIMMIGHOUL_COINS                       0x49D // Catch Them All: pile of 100 Gimmighoul Coins
+#define FLAG_ITEM_MT_PYRE_3F_GIMMIGHOUL_COINS                       0x49E // Catch Them All: pile of 100 Gimmighoul Coins
+#define FLAG_ITEM_MT_PYRE_4F_GIMMIGHOUL_COINS                       0x49F // Catch Them All: pile of 100 Gimmighoul Coins
+#define FLAG_ITEM_MT_PYRE_5F_GIMMIGHOUL_COINS                       0x4A0 // Catch Them All: pile of 100 Gimmighoul Coins
+#define FLAG_RECEIVED_BERRY_MASTER_APPLES                           0x4A1 // Catch Them All: Tart, Sweet and Syrupy Apples
 #define FLAG_UNUSED_0x4A2                                           0x4A2 // Unused Flag
 #define FLAG_UNUSED_0x4A3                                           0x4A3 // Unused Flag
 #define FLAG_UNUSED_0x4A4                                           0x4A4 // Unused Flag
