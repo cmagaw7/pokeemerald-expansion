@@ -268,6 +268,7 @@ Every NPC, item source, event or line of dialogue the hack adds. Add a row whene
 | Script-trigger evolutions | Kubfu (scroll towers) and similar need a trigger object placed on a map | Open |
 | Item sources | Evolution items missing in vanilla Hoenn: 39 missing, with a proposed Hoenn spot for each in the Item and form sources tab | In progress (feature/item-sources-CM) |
 | Evolution stones at Lilycove | The 3F vitamin clerk of the Lilycove Department Store also sells Fire, Water, Leaf, Thunder, Moon, Sun, Ice, Shiny, Dusk and Dawn Stones (Badge 6) | In progress (feature/item-sources-CM) |
+| Linking Cord description | Bag text now says what it does: "Use on a Pokémon that evolves by trade to evolve it." | In progress (feature/item-sources-CM) |
 | Early stone balls | Six new item balls give one early stone each (Water, Leaf, Sun, Dawn, Shiny, Dusk); see Item and form sources | In progress (feature/item-sources-CM) |
 | Starter forms | Birch's bag gives Starter Emolga (new species: Speed 110, Transistor), Starter Eevee and Starter Pikachu; all shiny with perfect IVs, Emolga Timid | Done (feature/starter-boost-CM) |
 | National Dex from the start | The Pokedex lists all 1,025 species in National order from the beginning; older saves switch on load | Done (feature/hgss-pokedex-CM) |
