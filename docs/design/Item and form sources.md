@@ -116,6 +116,8 @@ Travelers who arrive by ship at Slateport or Lilycove. Each trades a regular-for
 | Paldea | Wooper | Clodsire | Syrupy Apple, teacups, Metal Alloy, armors |
 | Alola (optional) | Alolan forms, for fun | None required | \_\_\_ |
 
+**All forms (later feature, with the tourists):** besides the regional forms (Alolan Raichu and so on), add the items for the rare forms the Pokedex does not need: Chipped Pot (Antique Sinistea to Antique Polteageist) and Masterpiece Teacup (Artisan Poltchageist to Masterpiece Sinistcha).
+
 Open: one tourist per region, or one cruise-ship NPC hub? Unlock timing: \_\_\_
 
 Sources: [ORAS trade items](https://pokemondb.net/pokebase/224392/where-are-all-the-trade-evolution-items-located-in-oras) · [ORAS stones](https://pokemondb.net/pokebase/222226) · [ORAS Shiny Stone](https://guidestrats.com/pokemon-oras-shiny-stones/) · [BDSP items](https://pokejungle.net/brilliant-diamond-shining-pearl/evolution-items-guide) · [BDSP Oval Stone](https://rpgsite.net/feature/12004-pokemon-brilliant-diamond-shining-pearl-evolution-stones-locations-who-they-evolve-and-more) · [Legends: Arceus items](https://rankedboost.com/pokemon-legends-arceus/evolution-items/)
