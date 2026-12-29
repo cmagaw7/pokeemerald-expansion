@@ -149,14 +149,18 @@ Birch's bag on Route 101 offers **Emolga, Eevee and Pikachu** (left, middle, rig
 | | HP | Atk | Def | SpA | SpD | Spe | Total | Ability | Nature |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Starter Emolga (new, `SPECIES_EMOLGA_STARTER`) | 55 | 75 | 60 | 75 | 60 | 110 | 435 | Transistor (Electric moves x1.3, stacks with STAB for x1.95); hidden: Motor Drive | Timid |
-| Starter Pikachu (expansion) | 45 | 80 | 50 | 75 | 60 | 120 | 430 | Static | Random |
-| Starter Eevee (expansion) | 65 | 75 | 70 | 65 | 85 | 75 | 435 | Run Away or Adaptability | Random |
+| Starter Pikachu (expansion) | 45 | 80 | 50 | 75 | 60 | 120 | 430 | Transistor (changed from Static; hidden: Lightning Rod) | Random |
+| Starter Eevee (expansion) | 65 | 75 | 70 | 65 | 85 | 75 | 435 | Always Adaptability (STAB x2.0 instead of x1.5); hidden: Anticipation | Random |
 
 - All three are shiny, with 31 IVs in every stat (`GiveBoostedStarter` in `src/battle_setup.c`; the forms also set `perfectIVCount`). The starter-pick screen still shows the normal colors
 - Like Let's Go's starters they cannot evolve, breed or be traded. They count as their species in the Pokedex. Wild Pikachu and Eevee still exist, so Raichu and the Eeveelutions stay obtainable
 - Starter Emolga's total matches the other two (435), a small step up from Emolga's 428: Speed 103 to 110, and Transistor in place of Static. Normal Emolga keeps Static, including its overworld effect (an Emolga with Static leading the party makes Electric-type encounters more likely)
 - Adding the species does not change the save layout: the only save array sized by species count (DexNav search levels) is turned off
-- Moves: same as Emolga for now; a custom move list is still to decide
+- Balance: each starter's own-type moves hit at about x2: Transistor plus STAB is x1.95 (Emolga, Pikachu), Adaptability is x2.0 (Eevee). Wild Pikachu and Eevee are unchanged
+- Partner moves (from Let's Go), spread over levels 18 to 42 (`src/data/pokemon/level_up_learnsets/catch_them_all.h`), added to each species' Gen 9 list:
+  - Starter Pikachu: Pika Papow 22, Zippy Zap 30, Floaty Fall 34, Splishy Splash 38
+  - Starter Eevee: Veevee Volley 18, Buzzy Buzz 21, Bouncy Bubble 24, Sizzly Slide 27, Glitzy Glow 30, Baddy Bad 33, Sappy Seed 36, Freezy Frost 39, Sparkly Swirl 42 (one type each, like Eevee's evolutions)
+- Starter Emolga's moves: same as Emolga for now; a custom list is still to decide (ideas: Air Slash, Hurricane, earlier Thunderbolt, Nasty Plot, Roost, Energy Ball, a Water move, its own friendship move)
 
 **Decided:** the rival keeps vanilla teams. The new trio has no type triangle to counter, and Emolga does not evolve, so a matching rival would be a weak final fight. Revisit with the phase 2 battle revamp.
 
