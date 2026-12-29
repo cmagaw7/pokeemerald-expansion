@@ -214,7 +214,7 @@ The expansion already defaults every mechanic to the latest generation's behavio
 | Held-item evolutions from the bag | I\_USE\_EVO\_HELD\_ITEMS\_FROM\_BAG | Off | **Done:** on (Metal Coat, Electirizer and the like work like stones) |
 | Trainer AI | Per-trainer AI flags | Vanilla trainers | Keep until phase 2 |
 | Shiny odds | SHINY\_ODDS (constant, not a config) | 8 (1 in 8,192) | **Done:** 64 (1 in 1,024) |
-| Reusable TMs (a TM is not used up, as in Gens 5 to 8) | I\_REUSABLE\_TMS (`include/config/item.h`) | FALSE | **Planned:** TRUE (feature/reusable-tms-CM). With hundreds of species, one TM should teach every one of them. Only item data changes, not the save layout. Side effect: the Move Relearner can also reteach TM moves |
+| Reusable TMs (a TM is not used up, as in Gens 5 to 8) | I\_REUSABLE\_TMS (`include/config/item.h`) | FALSE | **Done:** TRUE (feature/reusable-tms-CM). With hundreds of species, one TM should teach every one of them. Only item data changes, not the save layout. Side effects: the Move Relearner can also reteach TM moves; a shop will not sell a TM you already own, and TMs cannot be sold or tossed |
 
 Trainer AI tiers are defined under Phase 2.
 
@@ -368,6 +368,6 @@ Each milestone is one feature branch.
 13. Pokedex app outside the game (feature/pokedex-app-CM), see Pokedex app
 14. Final playthrough
 
-Small config changes, any time: reusable TMs (feature/reusable-tms-CM), see Battle mechanics config
+Small config changes, any time: reusable TMs (feature/reusable-tms-CM, done), see Battle mechanics config
 
 Dev tooling, any time: automatic checks at review time (feature/review-checks-CM), see Testing
