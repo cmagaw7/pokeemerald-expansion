@@ -99,7 +99,7 @@ Slot rates and the full area list live in the Placement table tab.
 - Every family appears in the wild at least once; breeding covers earlier stages
 - Starters are wild: one generation's set reachable before each gym (8 gyms + post-game = 9 sets), at the stage that fits the level. Hoenn's set (Treecko, Torchic, Mudkip) is no longer a gift, so it must be placed too
 - Eevee and Emolga need wild spots: as Birch starters they are only one-of-three per save
-- Late-gen species spread across the whole game, not held back
+- Late-gen species spread across the whole game, not held back, but early areas lean toward Gen 1 to 4 (a score bonus up to Badge 6, strongest at the start). Start to Badge 2 went from 23% to 11% Gen 5 and later; what is left there are families with nowhere else to fit, such as Water types and Gen 6's starter set (feature/pseudo-legendary-placement-CM)
 - Minimum rate for any family's only wild source: **4%** (one 4% land slot, or better)
 
 **Placement model (decided).** Built from an analysis of vanilla Emerald's encounters, so new families feel like vanilla ones. Strength is base stat total (BST).
@@ -113,6 +113,8 @@ Slot rates and the full area list live in the Placement table tab.
 - Starter sets: in generation order, Kanto before Gym 1 through Paldea before the Elite Four. Set k sits in a rare slot reachable after gym k-2 and before gym k. Starters stop at their middle stage, at the area's level: Sprigatito appears as a level 38 Floragato and evolves on its next level-up. Starters may sit outside their biome (Mudkip in grass is fine)
 - Every family gets 3 to 4 areas where there is room: first one spot of 4% or more for each family that needs it, then leftover slots go to families under 3 areas, then up to 4. Extra spots must fit the area's type and stay at 505 or under; any rate is fine, since they are not a family's only source. Slots nothing fits stay vanilla, so seas keep Tentacool and Wingull (there are not enough Water families for every surf and rod slot)
 - Not used as an only source: Mirage Tower (it disappears) and Route 130's grass (Mirage Island, a rare daily roll)
+- Pseudo-legendaries (three stages ending at 600: Dratini, Larvitar, Bagon, Beldum, Gible, Deino, Goomy, Jangmo-o, Dreepy, Frigibax) only in slots of 5% or less, from Badge 6 on, like the main games, where they are late or rare finds. The one exception is Bagon's vanilla anchor in Meteor Falls (Badge 8, 10%)
+- 1% surprises (`FIXED_SLOTS`): Riolu on Route 101, Ditto on Route 103 (early breeding for the lucky), Dreepy in Granite Cave B2F (a dark cave), Gible on Fiery Path (warm caves, like Garchomp's home), Goomy on Route 120 (always raining)
 - Hand-placed: Dhelmise on Mt. Pyre 6F (517, over the ceiling but it fits a graveyard), Skwovet line on Route 120, Riolu in Route 101's last 1% slot (a rare surprise on the first route; Lucario's main spot is elsewhere)
 - Altering Cave: only its first table (Zubat) is active in the game; the other 8 need Mystery Events, so they are left alone
 - Paradox Pokemon and Ultra Beasts are not wild (see Special encounters)
@@ -356,7 +358,7 @@ Blocker: `make check` can't run inside Claude's sandbox. The test runner (`tools
 - Paradox Pokemon and Ultra Beasts: special encounters, not wild
 - Evolution stones: Fire, Water, Thunder and Leaf Stones are sold in a shop, so every species that needs one can get one (vanilla has only 3 of each). Which shop and from when: see Item and form sources
 - TMs: reusable (I\_REUSABLE\_TMS), see Battle mechanics config
-- Ditto: stays post-game in the Desert Underpass; only Tyrogue depends on it
+- Ditto: a 1% surprise on Route 103, and its main spot stays post-game in the Desert Underpass; only Tyrogue depends on it
 - Exp Share: party-wide exp on from the start; the key item is the switch. Early NPC gift in phase 2
 
 **How much rework each feature needs**
@@ -384,7 +386,7 @@ Each milestone is one feature branch.
 4. Starter choices: Emolga, Eevee, Pikachu (feature/starter-choices-CM)
 5. Placement table to JSON generator (feature/encounter-generator-CM): `tools/placement/generate_encounters.py`; the table now holds vanilla species and regenerates the JSON unchanged
 6. Wild placement: every family placed at its level-appropriate stage (feature/wild-placement-CM): `tools/placement/place_families.py`, see Placement model
-7. Breeding: nothing to build (vanilla Day Care, no incense needed, Ditto stays post-game; see Breeding). Breeding and hatching get checked in normal play, no branch
+7. Breeding: nothing to build (vanilla Day Care, no incense needed, Ditto's main spot stays post-game, with a 1% early surprise on Route 103; see Breeding). Breeding and hatching get checked in normal play, no branch
 7a. Exp Share on from the start (feature/exp-share-default-on-CM)
 8. Egg incubator, optional (feature/egg-incubator-CM)
 9. Item sources: every evolution item obtainable, Linking Cord included, and the four evolution stones sold in a shop; locations still to decide, starting from the Item and form sources tab (feature/item-sources-CM)
