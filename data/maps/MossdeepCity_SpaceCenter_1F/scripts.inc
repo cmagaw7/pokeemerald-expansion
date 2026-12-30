@@ -422,3 +422,77 @@ MossdeepCity_SpaceCenter_1F_Text_MagmaIntentToStealNotice:
 	.string "We will take the fuel no matter what.\p"
 	.string "“Let there be more land!\n"
 	.string "                                          TEAM MAGMA”$"
+
+@ Catch Them All: after the Champion, this scientist tracks the Ultra Wormhole and the time rift,
+@ gives Poipole after the first wormhole, and sells Beast Balls.
+MossdeepCity_SpaceCenter_1F_EventScript_RiftScientist::
+	lock
+	faceplayer
+	goto_if_unset FLAG_LEGENDS_PHASE_2, MossdeepCity_SpaceCenter_1F_EventScript_RiftScientistNotYet
+	special CatchThemAll_BufferRiftRoutes
+	msgbox MossdeepCity_SpaceCenter_1F_Text_RiftReport, MSGBOX_DEFAULT
+	goto_if_set FLAG_RECEIVED_POIPOLE, MossdeepCity_SpaceCenter_1F_EventScript_RiftScientistShop
+	goto_if_unset FLAG_ENTERED_ULTRA_WORMHOLE, MossdeepCity_SpaceCenter_1F_EventScript_RiftScientistShop
+	msgbox MossdeepCity_SpaceCenter_1F_Text_ThanksHavePoipole, MSGBOX_DEFAULT
+	givemon SPECIES_POIPOLE, 40
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, MossdeepCity_SpaceCenter_1F_EventScript_RiftScientistNoRoom
+	playfanfare MUS_OBTAIN_ITEM
+	message MossdeepCity_SpaceCenter_1F_Text_ReceivedPoipole
+	waitmessage
+	waitfanfare
+	setflag FLAG_RECEIVED_POIPOLE
+MossdeepCity_SpaceCenter_1F_EventScript_RiftScientistShop::
+	msgbox MossdeepCity_SpaceCenter_1F_Text_BuyBeastBalls, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MossdeepCity_SpaceCenter_1F_EventScript_RiftScientistBye
+	pokemart MossdeepCity_SpaceCenter_1F_Mart_BeastBalls
+MossdeepCity_SpaceCenter_1F_EventScript_RiftScientistBye::
+	msgbox MossdeepCity_SpaceCenter_1F_Text_RiftGoodLuck, MSGBOX_DEFAULT
+	release
+	end
+
+MossdeepCity_SpaceCenter_1F_EventScript_RiftScientistNoRoom::
+	msgbox MossdeepCity_SpaceCenter_1F_Text_RiftNoRoom, MSGBOX_DEFAULT
+	release
+	end
+
+MossdeepCity_SpaceCenter_1F_EventScript_RiftScientistNotYet::
+	msgbox MossdeepCity_SpaceCenter_1F_Text_RiftNotYet, MSGBOX_DEFAULT
+	release
+	end
+
+	.align 2
+MossdeepCity_SpaceCenter_1F_Mart_BeastBalls:
+	.2byte ITEM_BEAST_BALL
+	.2byte ITEM_NONE
+
+MossdeepCity_SpaceCenter_1F_Text_RiftNotYet:
+	.string "Our instruments pick up odd signals\n"
+	.string "from space, and from time itself.\p"
+	.string "I can't tell what they are yet…$"
+
+MossdeepCity_SpaceCenter_1F_Text_RiftReport:
+	.string "Rifts are opening across HOENN!\p"
+	.string "An ULTRA WORMHOLE is open on\n"
+	.string "{STR_VAR_1}.\p"
+	.string "A rift in time is open on\n"
+	.string "{STR_VAR_2}.\p"
+	.string "Once a rift's POKéMON is caught or\n"
+	.string "beaten, a new one opens elsewhere.$"
+
+MossdeepCity_SpaceCenter_1F_Text_ThanksHavePoipole:
+	.string "You went into a wormhole? Amazing!\n"
+	.string "This came through one. Take it!$"
+
+MossdeepCity_SpaceCenter_1F_Text_ReceivedPoipole:
+	.string "{PLAYER} received POIPOLE!$"
+
+MossdeepCity_SpaceCenter_1F_Text_RiftNoRoom:
+	.string "Your party and PC are full.\n"
+	.string "Make room and come back!$"
+
+MossdeepCity_SpaceCenter_1F_Text_BuyBeastBalls:
+	.string "Want BEAST BALLS? They work best\n"
+	.string "on ULTRA BEASTS.$"
+
+MossdeepCity_SpaceCenter_1F_Text_RiftGoodLuck:
+	.string "Good luck out there!$"

@@ -494,7 +494,7 @@ static bool32 CreateEnemyPartyOWE(struct InfoOWE *info, s32 x, s32 y)
 
     if (info->category == OWE_CATEGORY_UNDEFINED)
     {
-        if (TryStartRoamerEncounter() && !OWE_DoesOWERoamerExist())
+        if (TryStartRoamerEncounter(wildArea == WILD_AREA_WATER) && !OWE_DoesOWERoamerExist())
         {
             info->category = gEncounteredRoamerIndex;
             return TRUE;

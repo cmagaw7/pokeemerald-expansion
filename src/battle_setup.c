@@ -38,6 +38,7 @@
 #include "secret_base.h"
 #include "sound.h"
 #include "starter_choose.h"
+#include "catch_them_all.h"
 #include "strings.h"
 #include "string_util.h"
 #include "task.h"
@@ -755,6 +756,13 @@ static void CB2_EndWildBattle(void)
         ScriptContext_Stop();
         SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
     }
+    else if (CatchThemAll_TakeRoamerWaveNews())
+    {
+        DowngradeBadPoison();
+        ScriptContext_SetupScript(CatchThemAll_EventScript_RoamerWaveNews);
+        ScriptContext_Stop();
+        SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
+    }
     else
     {
         SetMainCallback2(CB2_ReturnToField);
@@ -1113,12 +1121,14 @@ static void CB2_EndFirstBattle(void)
 
 static void TryUpdateGymLeaderRematchFromWild(void)
 {
+    CatchThemAll_UpdateOrderedRematch();
     if (GetGameStat(GAME_STAT_WILD_BATTLES) % 60 == 0)
         UpdateGymLeaderRematch();
 }
 
 static void TryUpdateGymLeaderRematchFromTrainer(void)
 {
+    CatchThemAll_UpdateOrderedRematch();
     if (GetGameStat(GAME_STAT_TRAINER_BATTLES) % 20 == 0)
         UpdateGymLeaderRematch();
 }

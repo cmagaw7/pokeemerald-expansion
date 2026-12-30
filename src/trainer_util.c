@@ -6,6 +6,7 @@
 #include "string_util.h"
 #include "trainer_util.h"
 #include "text.h"
+#include "catch_them_all.h"
 
 #include "constants/battle_ai.h"
 #include "constants/pokeball.h"
@@ -135,7 +136,8 @@ void GenerateMonFromTrainerMon(struct Pokemon *mon, const struct TrainerMon *tra
         errorf("Unkwown trainer mon gender value %d", trainerMon->gender);
     personality |= genderValue;
     ModifyPersonalityForNature(&personality, trainerMon->nature);
-    CreateMon(mon, trainerMon->species, trainerMon->lvl, personality, trainer->otID);
+    // Catch Them All: the Elite Four and Champion are stronger once all first gym rematches are won.
+    CreateMon(mon, trainerMon->species, min(MAX_LEVEL, trainerMon->lvl + CatchThemAll_GetTrainerLevelBoost(trainer->trainerClass, trainer->isFrontier)), personality, trainer->otID);
     if (trainerMon->nickname != NULL)
         SetMonData(mon, MON_DATA_NICKNAME, trainerMon->nickname);
     if (trainerMon->ev) //ev in struct TrainerMon are stored in Showdown order not vanilla Emerald order

@@ -11,6 +11,8 @@
 #include "dexnav.h"
 #include "event_data.h"
 #include "starter_choose.h"
+#include "catch_them_all.h"
+#include "gym_leader_rematch.h"
 #include "event_object_movement.h"
 #include "event_scripts.h"
 #include "fake_rtc.h"
@@ -888,6 +890,7 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
         TransitionMapMusic();
 
     ApplyCurrentWarp();
+    CatchThemAll_OnMapLoad(); // Catch Them All: phase 2 roamers, rifts and legendaries
     LoadCurrentMapData();
     LoadObjEventTemplatesFromHeader();
     TrySetMapSaveWarpStatus();
@@ -940,6 +943,7 @@ static void LoadMapFromWarp(bool32 a1)
     bool8 isOutdoors;
     bool8 isIndoors;
 
+    CatchThemAll_OnMapLoad(); // Catch Them All: phase 2 roamers, rifts and legendaries
     LoadCurrentMapData();
     if (!(sObjectEventLoadFlag & SKIP_OBJECT_EVENT_LOAD))
     {
@@ -2148,6 +2152,10 @@ void CB2_ContinueSavedGame(void)
     // Catch Them All: saves from before followers learn which species is their starter.
     if (VarGet(VAR_STARTER_FOLLOWER_SPECIES) == SPECIES_NONE && FlagGet(FLAG_SYS_POKEMON_GET))
         VarSet(VAR_STARTER_FOLLOWER_SPECIES, GetStarterPokemon(VarGet(VAR_STARTER_MON)));
+    CatchThemAll_CheckRoamerWavesOnLoad();
+    CatchThemAll_RefreshRifts();
+    CatchThemAll_RefreshLegends();
+    CatchThemAll_UpdateOrderedRematch();
     if (gMapHeader.mapLayoutId == LAYOUT_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR)
         InitBattlePyramidMap(TRUE);
     else if (trainerHillMapId != 0)

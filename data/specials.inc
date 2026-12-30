@@ -640,3 +640,13 @@ gSpecials::
 	def_special OpenDiscoveredEvolutionItemShop
 	def_special CatchThemAll_ChangeToRegionalForm
 	def_special CatchThemAll_CheckShellSwapPair
+	def_special CatchThemAll_OnHallOfFame
+	def_special CatchThemAll_HasPendingGift
+	def_special CatchThemAll_GiveNextGift
+	def_special CatchThemAll_GetRiftKindHere
+	def_special CatchThemAll_SetupRiftBattle
+	def_special CatchThemAll_MoveRift
+	def_special CatchThemAll_BufferRiftRoutes
+	def_special CatchThemAll_GetTalkedLegend
+	def_special CatchThemAll_SetupLegendBattle
+	def_special CatchThemAll_RefreshLegends

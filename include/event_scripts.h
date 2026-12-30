@@ -809,5 +809,6 @@ extern const u8 EventScript_Indigo_HighestAuthority[];
 
 // Catch Them All
 extern const u8 CatchThemAll_EventScript_GimmighoulDroppedCoins[];
+extern const u8 CatchThemAll_EventScript_RoamerWaveNews[];
 
 #endif // GUARD_EVENT_SCRIPTS_H
