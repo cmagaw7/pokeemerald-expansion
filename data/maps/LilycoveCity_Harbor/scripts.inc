@@ -771,3 +771,48 @@ LilycoveCity_Harbor_Text_PaldeaTouristAlready:
 
 LilycoveCity_Harbor_Text_PaldeaTouristBye:
 	.string "Safe travels, then!$"
+
+@ Catch Them All: after the Champion, a sailor gives the four event tickets that open the ferry to
+@ Southern Island (the other Lati), Faraway Island (Mew), Birth Island (Deoxys) and Navel Rock (Ho-Oh, Lugia).
+LilycoveCity_Harbor_EventScript_TicketSailor::
+	lock
+	faceplayer
+	goto_if_set FLAG_RECEIVED_EVENT_TICKETS, LilycoveCity_Harbor_EventScript_TicketSailorDone
+	goto_if_unset FLAG_SYS_GAME_CLEAR, LilycoveCity_Harbor_EventScript_TicketSailorNotYet
+	msgbox LilycoveCity_Harbor_Text_TicketSailorGive, MSGBOX_DEFAULT
+	giveitem ITEM_EON_TICKET
+	giveitem ITEM_OLD_SEA_MAP
+	giveitem ITEM_AURORA_TICKET
+	giveitem ITEM_MYSTIC_TICKET
+	setflag FLAG_ENABLE_SHIP_SOUTHERN_ISLAND
+	setflag FLAG_ENABLE_SHIP_FARAWAY_ISLAND
+	setflag FLAG_ENABLE_SHIP_BIRTH_ISLAND
+	setflag FLAG_ENABLE_SHIP_NAVEL_ROCK
+	setflag FLAG_RECEIVED_EVENT_TICKETS
+	msgbox LilycoveCity_Harbor_Text_TicketSailorDone, MSGBOX_DEFAULT
+	release
+	end
+
+LilycoveCity_Harbor_EventScript_TicketSailorNotYet::
+	msgbox LilycoveCity_Harbor_Text_TicketSailorNotYet, MSGBOX_DEFAULT
+	release
+	end
+
+LilycoveCity_Harbor_EventScript_TicketSailorDone::
+	msgbox LilycoveCity_Harbor_Text_TicketSailorDone, MSGBOX_DEFAULT
+	release
+	end
+
+LilycoveCity_Harbor_Text_TicketSailorNotYet:
+	.string "I sail to far-off islands where rare\n"
+	.string "POKéMON live.\p"
+	.string "Only the CHAMPION gets a ticket.\n"
+	.string "Come back once you've earned it!$"
+
+LilycoveCity_Harbor_Text_TicketSailorGive:
+	.string "Oh! You're the new CHAMPION!\n"
+	.string "These tickets are yours, then.$"
+
+LilycoveCity_Harbor_Text_TicketSailorDone:
+	.string "Show a ticket at the ferry counter\n"
+	.string "and the S.S. TIDAL will take you!$"
