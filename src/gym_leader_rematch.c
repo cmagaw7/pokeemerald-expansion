@@ -31,8 +31,39 @@ static const u16 GymLeaderRematches_BeforeNewMauville[] = {
     REMATCH_JUAN
 };
 
+// Catch Them All: after the Champion, each leader's first rematch becomes ready in gym order
+// (Roxanne first, each win unlocks the next). Wattson waits until his rematch is available.
+// Returns TRUE while some leader's first rematch is still to come.
+bool32 CatchThemAll_UpdateOrderedRematch(void)
+{
+#if FREE_MATCH_CALL == FALSE
+    bool32 pending = FALSE;
+    u32 i;
+
+    if (!FlagGet(FLAG_SYS_GAME_CLEAR))
+        return FALSE;
+    for (i = 0; i < ARRAY_COUNT(GymLeaderRematches_AfterNewMauville); i++)
+    {
+        u16 leader = GymLeaderRematches_AfterNewMauville[i];
+        if (HasTrainerBeenFought(gRematchTable[leader].trainerIds[1]))
+            continue;
+        pending = TRUE;
+        if (leader == REMATCH_WATTSON && !FlagGet(FLAG_WATTSON_REMATCH_AVAILABLE))
+            continue;
+        if (gSaveBlock1Ptr->trainerRematches[leader] == 0)
+            gSaveBlock1Ptr->trainerRematches[leader] = 1;
+        return TRUE;
+    }
+    return pending;
+#else
+    return FALSE;
+#endif //FREE_MATCH_CALL
+}
+
 void UpdateGymLeaderRematch(void)
 {
+    if (CatchThemAll_UpdateOrderedRematch())
+        return;
     if (FlagGet(FLAG_SYS_GAME_CLEAR) && (Random() % 100) <= 30)
     {
         if (FlagGet(FLAG_WATTSON_REMATCH_AVAILABLE))

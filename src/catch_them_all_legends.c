@@ -1,5 +1,9 @@
 // Catch Them All: legendary roamer waves, Ultra Wormholes and time rifts, and mythical gifts.
 #include "global.h"
+#include "battle_setup.h"
+#include "data.h"
+#include "item.h"
+#include "script_pokemon_util.h"
 #include "event_data.h"
 #include "pokedex.h"
 #include "pokemon.h"
@@ -8,6 +12,8 @@
 #include "string_util.h"
 #include "constants/catch_them_all.h"
 #include "constants/flags.h"
+#include "constants/items.h"
+#include "constants/opponents.h"
 #include "constants/maps.h"
 #include "constants/species.h"
 #include "constants/vars.h"
@@ -164,4 +170,163 @@ void CatchThemAll_CheckRoamerWavesOnLoad(void)
 /// Shows only the open rift objects (stub until rifts are placed).
 void CatchThemAll_RefreshRifts(void)
 {
+}
+
+// ---------------------------------------------------------------------------
+// Mythical gifts from the Pokemon Center 2F deliveryman, and the Shiny Charm
+
+enum GiftTrigger
+{
+    GIFT_DEX_COUNT, // param: Pokedex caught count
+    GIFT_TRAINER,   // param: trainer whose first win earns it (rematch or Champion)
+    GIFT_GEN3_DEX,  // every species #252-386 caught
+};
+
+struct MythicalGift
+{
+    u8 trigger;
+    u16 param;
+    u16 species; // SPECIES_NONE for an item-only gift
+    u16 item;    // given to the bag with the gift
+    bool8 egg;
+};
+
+static const struct MythicalGift sMythicalGifts[] =
+{
+    { GIFT_DEX_COUNT,  100, SPECIES_MELTAN,    ITEM_NONE,     FALSE },
+    { GIFT_DEX_COUNT,  200, SPECIES_MANAPHY,   ITEM_NONE,     TRUE },
+    { GIFT_DEX_COUNT,  300, SPECIES_DIANCIE,   ITEM_NONE,     FALSE },
+    { GIFT_DEX_COUNT,  400, SPECIES_DARKRAI,   ITEM_NONE,     FALSE },
+    { GIFT_DEX_COUNT,  500, SPECIES_HOOPA,     ITEM_NONE,     FALSE },
+    { GIFT_DEX_COUNT,  600, SPECIES_GENESECT,  ITEM_NONE,     FALSE },
+    { GIFT_DEX_COUNT,  700, SPECIES_MAGEARNA,  ITEM_NONE,     FALSE },
+    { GIFT_DEX_COUNT,  800, SPECIES_ZARUDE,    ITEM_NONE,     FALSE },
+    { GIFT_DEX_COUNT,  900, SPECIES_PECHARUNT, ITEM_NONE,     FALSE },
+    { GIFT_DEX_COUNT, 1000, SPECIES_ARCEUS,    ITEM_NONE,     FALSE },
+    { GIFT_TRAINER, TRAINER_ROXANNE_2,       SPECIES_JIRACHI,   ITEM_NONE,     FALSE },
+    { GIFT_TRAINER, TRAINER_BRAWLY_2,        SPECIES_MARSHADOW, ITEM_NONE,     FALSE },
+    { GIFT_TRAINER, TRAINER_WATTSON_2,       SPECIES_ZERAORA,   ITEM_NONE,     FALSE },
+    { GIFT_TRAINER, TRAINER_FLANNERY_2,      SPECIES_VICTINI,   ITEM_NONE,     FALSE },
+    { GIFT_TRAINER, TRAINER_NORMAN_2,        SPECIES_MELOETTA,  ITEM_NONE,     FALSE },
+    { GIFT_TRAINER, TRAINER_WINONA_2,        SPECIES_SHAYMIN,   ITEM_GRACIDEA, FALSE },
+    { GIFT_TRAINER, TRAINER_TATE_AND_LIZA_2, SPECIES_CELEBI,    ITEM_NONE,     FALSE },
+    { GIFT_TRAINER, TRAINER_JUAN_2,          SPECIES_KELDEO,    ITEM_NONE,     FALSE },
+    { GIFT_TRAINER, TRAINER_WALLACE,         SPECIES_VOLCANION, ITEM_NONE,     FALSE },
+    { GIFT_GEN3_DEX, 0,                      SPECIES_NONE,      ITEM_SHINY_CHARM, FALSE },
+};
+
+#define NO_PENDING_GIFT 0xFFFF
+
+static bool32 IsGiftReceived(u32 index)
+{
+    u16 var = index < 16 ? VAR_MYTHICAL_GIFTS_RECEIVED_1 : VAR_MYTHICAL_GIFTS_RECEIVED_2;
+    return (VarGet(var) >> (index % 16)) & 1;
+}
+
+static void SetGiftReceived(u32 index)
+{
+    u16 var = index < 16 ? VAR_MYTHICAL_GIFTS_RECEIVED_1 : VAR_MYTHICAL_GIFTS_RECEIVED_2;
+    VarSet(var, VarGet(var) | (1 << (index % 16)));
+}
+
+static bool32 IsGen3DexComplete(void)
+{
+    u32 dexNum;
+    for (dexNum = NATIONAL_DEX_TREECKO; dexNum <= NATIONAL_DEX_DEOXYS; dexNum++)
+    {
+        if (!GetSetPokedexFlag(dexNum, FLAG_GET_CAUGHT))
+            return FALSE;
+    }
+    return TRUE;
+}
+
+static bool32 IsGiftEarned(const struct MythicalGift *gift)
+{
+    switch (gift->trigger)
+    {
+    case GIFT_DEX_COUNT:
+        return GetNationalPokedexCount(FLAG_GET_CAUGHT) >= gift->param;
+    case GIFT_TRAINER:
+        return HasTrainerBeenFought(gift->param);
+    case GIFT_GEN3_DEX:
+        return IsGen3DexComplete();
+    }
+    return FALSE;
+}
+
+static u32 GetPendingGiftIndex(void)
+{
+    u32 i;
+    for (i = 0; i < ARRAY_COUNT(sMythicalGifts); i++)
+    {
+        if (!IsGiftReceived(i) && IsGiftEarned(&sMythicalGifts[i]))
+            return i;
+    }
+    return NO_PENDING_GIFT;
+}
+
+/// specialvar: TRUE when the deliveryman has something waiting.
+u16 CatchThemAll_HasPendingGift(void)
+{
+    return GetPendingGiftIndex() != NO_PENDING_GIFT;
+}
+
+/// Level of a dex milestone gift: the player's highest-level party Pokemon (at least 5).
+static u32 GetPartyTopLevel(void)
+{
+    u32 i, level = 5;
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
+        if (GetMonData(mon, MON_DATA_SPECIES) != SPECIES_NONE && !GetMonData(mon, MON_DATA_IS_EGG)
+         && GetMonData(mon, MON_DATA_LEVEL) > level)
+            level = GetMonData(mon, MON_DATA_LEVEL);
+    }
+    return level;
+}
+
+/// Level of a trainer gift: that trainer's strongest Pokemon.
+static u32 GetTrainerTopLevel(u16 trainerId)
+{
+    const struct Trainer *trainer = GetTrainerStructFromId(trainerId);
+    u32 i, level = 5;
+    for (i = 0; i < trainer->partySize; i++)
+    {
+        if (trainer->party[i].lvl > level)
+            level = trainer->party[i].lvl;
+    }
+    return level;
+}
+
+/// specialvar: hands over the next waiting gift.
+/// Sets VAR_0x8004 to the species (or SPECIES_NONE for an item) and VAR_0x8005 to the item,
+/// and returns MON_GIVEN_TO_PARTY, MON_GIVEN_TO_PC or MON_CANT_GIVE (nothing given).
+u16 CatchThemAll_GiveNextGift(void)
+{
+    u32 index = GetPendingGiftIndex();
+    const struct MythicalGift *gift;
+    u32 result = MON_GIVEN_TO_PARTY;
+
+    gSpecialVar_0x8004 = SPECIES_NONE;
+    gSpecialVar_0x8005 = ITEM_NONE;
+    if (index == NO_PENDING_GIFT)
+        return MON_CANT_GIVE;
+    gift = &sMythicalGifts[index];
+    if (gift->species != SPECIES_NONE)
+    {
+        if (gift->egg)
+            result = ScriptGiveEgg(gift->species);
+        else
+            result = ScriptGiveMon(gift->species,
+                                   gift->trigger == GIFT_TRAINER ? GetTrainerTopLevel(gift->param) : GetPartyTopLevel(),
+                                   ITEM_NONE);
+        if (result == MON_CANT_GIVE)
+            return MON_CANT_GIVE;
+    }
+    if (gift->item != ITEM_NONE)
+        AddBagItem(gift->item, 1);
+    SetGiftReceived(index);
+    gSpecialVar_0x8004 = gift->egg ? SPECIES_EGG : gift->species;
+    gSpecialVar_0x8005 = gift->item;
+    return result;
 }

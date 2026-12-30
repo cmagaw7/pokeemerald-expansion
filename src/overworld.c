@@ -12,6 +12,7 @@
 #include "event_data.h"
 #include "starter_choose.h"
 #include "catch_them_all.h"
+#include "gym_leader_rematch.h"
 #include "event_object_movement.h"
 #include "event_scripts.h"
 #include "fake_rtc.h"
@@ -2151,6 +2152,7 @@ void CB2_ContinueSavedGame(void)
         VarSet(VAR_STARTER_FOLLOWER_SPECIES, GetStarterPokemon(VarGet(VAR_STARTER_MON)));
     CatchThemAll_CheckRoamerWavesOnLoad();
     CatchThemAll_RefreshRifts();
+    CatchThemAll_UpdateOrderedRematch();
     if (gMapHeader.mapLayoutId == LAYOUT_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR)
         InitBattlePyramidMap(TRUE);
     else if (trainerHillMapId != 0)

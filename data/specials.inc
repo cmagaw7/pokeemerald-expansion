@@ -641,3 +641,5 @@ gSpecials::
 	def_special CatchThemAll_ChangeToRegionalForm
 	def_special CatchThemAll_CheckShellSwapPair
 	def_special CatchThemAll_StartRoamerWaves
+	def_special CatchThemAll_HasPendingGift
+	def_special CatchThemAll_GiveNextGift

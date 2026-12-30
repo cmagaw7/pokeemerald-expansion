@@ -71,3 +71,93 @@ CatchThemAll_Text_RoamerNewsIntro:
 
 CatchThemAll_Text_AndThereIsMore:
 	.string "…And another news flash just came in!$"
+
+@ Catch Them All: the Pokemon Center 2F deliveryman hands over each waiting mythical gift (and the Shiny Charm).
+CatchThemAll_EventScript_DeliverGift::
+	lock
+	faceplayer
+	msgbox CatchThemAll_Text_DeliveryForYou, MSGBOX_DEFAULT
+CatchThemAll_EventScript_DeliverNextGift::
+	specialvar VAR_RESULT, CatchThemAll_GiveNextGift
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, CatchThemAll_EventScript_DeliveryNoRoom
+	goto_if_eq VAR_0x8004, SPECIES_NONE, CatchThemAll_EventScript_DeliveredItem
+	goto_if_eq VAR_0x8004, SPECIES_EGG, CatchThemAll_EventScript_DeliveredEgg
+	bufferspeciesname STR_VAR_1, VAR_0x8004
+	playfanfare MUS_OBTAIN_ITEM
+	message CatchThemAll_Text_ReceivedMythical
+	waitmessage
+	waitfanfare
+	call_if_eq VAR_RESULT, MON_GIVEN_TO_PC, CatchThemAll_EventScript_DeliveredToPC
+	call_if_ne VAR_0x8005, ITEM_NONE, CatchThemAll_EventScript_DeliveredExtraItem
+	goto CatchThemAll_EventScript_DeliveryMore
+
+CatchThemAll_EventScript_DeliveredEgg::
+	playfanfare MUS_OBTAIN_ITEM
+	message CatchThemAll_Text_ReceivedEgg
+	waitmessage
+	waitfanfare
+	call_if_eq VAR_RESULT, MON_GIVEN_TO_PC, CatchThemAll_EventScript_DeliveredToPC
+	goto CatchThemAll_EventScript_DeliveryMore
+
+CatchThemAll_EventScript_DeliveredItem::
+	bufferitemname STR_VAR_1, VAR_0x8005
+	playfanfare MUS_OBTAIN_ITEM
+	message CatchThemAll_Text_ReceivedItem
+	waitmessage
+	waitfanfare
+	msgbox CatchThemAll_Text_ShinyCharmExplain, MSGBOX_DEFAULT
+	goto CatchThemAll_EventScript_DeliveryMore
+
+CatchThemAll_EventScript_DeliveredToPC::
+	msgbox CatchThemAll_Text_SentToPC, MSGBOX_DEFAULT
+	return
+
+CatchThemAll_EventScript_DeliveredExtraItem::
+	bufferitemname STR_VAR_2, VAR_0x8005
+	msgbox CatchThemAll_Text_AlsoItem, MSGBOX_DEFAULT
+	return
+
+CatchThemAll_EventScript_DeliveryMore::
+	specialvar VAR_RESULT, CatchThemAll_HasPendingGift
+	goto_if_eq VAR_RESULT, TRUE, CatchThemAll_EventScript_DeliverNextGift
+	msgbox CatchThemAll_Text_DeliveryDone, MSGBOX_DEFAULT
+	release
+	end
+
+CatchThemAll_EventScript_DeliveryNoRoom::
+	msgbox CatchThemAll_Text_DeliveryNoRoom, MSGBOX_DEFAULT
+	release
+	end
+
+CatchThemAll_Text_DeliveryForYou:
+	.string "Hello! I have a special delivery\n"
+	.string "for you. Here you go!$"
+
+CatchThemAll_Text_ReceivedMythical:
+	.string "{PLAYER} received {STR_VAR_1}!$"
+
+CatchThemAll_Text_ReceivedEgg:
+	.string "{PLAYER} received a POKéMON EGG!$"
+
+CatchThemAll_Text_ReceivedItem:
+	.string "{PLAYER} received the {STR_VAR_1}!$"
+
+CatchThemAll_Text_SentToPC:
+	.string "Your party is full, so it was sent\n"
+	.string "to the PC.$"
+
+CatchThemAll_Text_AlsoItem:
+	.string "It came with a {STR_VAR_2}, too!$"
+
+CatchThemAll_Text_ShinyCharmExplain:
+	.string "It's for catching every POKéMON\n"
+	.string "first found in HOENN's era!\p"
+	.string "They say it makes shiny POKéMON\n"
+	.string "easier to find.$"
+
+CatchThemAll_Text_DeliveryDone:
+	.string "Please come again!$"
+
+CatchThemAll_Text_DeliveryNoRoom:
+	.string "Oh, your party and PC are full.\n"
+	.string "Please make room, then come back!$"
