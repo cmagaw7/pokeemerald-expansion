@@ -7550,11 +7550,9 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .categoryName = _("Scratch Cat"),
         .height = 4,
         .weight = 75,
+        // Catch Them All: an in-joke for a friend.
         .description = COMPOUND_STRING(
-            "Living with a savage, seafaring people has\n"
-            "hardened its body so much that parts of it\n"
-            "turned to iron. Darker coins are harder\n"
-            "and garner more respect among Meowth."),
+            "Looks like Keithen."),
         .pokemonScale = 480,
         .pokemonOffset = 19,
         .trainerScale = 256,

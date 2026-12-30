@@ -313,6 +313,7 @@ Every NPC, item source, event or line of dialogue the hack adds. Add a row whene
 | Dewford Kubfu master | New black belt in Dewford gives two Kubfu in phase 2 and shows the Scroll of Darkness or Waters | Done (feature/legendaries-CM) |
 | Stronger Elite Four rerun | Elite Four and Champion +12 levels once all first gym rematches are won | Done (feature/legendaries-CM) |
 | Space Center rift scientist | New scientist on Mossdeep Space Center 1F says where the rifts are, gives Poipole (level 40) after the first wormhole, sells Beast Balls | Done (feature/legendaries-CM) |
+| Galarian Meowth Pokedex entry | The entry reads "Looks like Keithen." (a joke for a friend; asked for by the owner) | Done |
 | Upside-down trick for Malamar | Not needed: the expansion already evolves Inkay at level 30, no flip. Optional joke item that flips the screen | Optional |
 
 ## Alternatives considered
