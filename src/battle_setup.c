@@ -1076,6 +1076,7 @@ static void CB2_GiveStarter(void)
 
     *GetVarPointer(VAR_STARTER_MON) = gSpecialVar_Result;
     starterMon = GetStarterPokemon(gSpecialVar_Result);
+    VarSet(VAR_STARTER_FOLLOWER_SPECIES, starterMon); // Catch Them All: only the starter follows
     GiveBoostedStarter(starterMon);
     ResetTasks();
     PlayBattleBGM();
