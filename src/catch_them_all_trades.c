@@ -29,6 +29,27 @@ static const struct RegionalFormChange sRegionalFormChanges[] =
     { TOURIST_PALDEA, SPECIES_WOOPER,                SPECIES_WOOPER_PALDEA },
 };
 
+/// Whether species is target or evolves from it, up to two stages (Galarian Zigzagoon to Obstagoon).
+static bool32 IsSameOrLaterStage(enum Species species, enum Species target, u32 depth)
+{
+    const struct Evolution *evolutions;
+    u32 i;
+
+    if (species == target)
+        return TRUE;
+    if (depth == 0)
+        return FALSE;
+    evolutions = GetSpeciesEvolutions(target);
+    if (evolutions == NULL)
+        return FALSE;
+    for (i = 0; evolutions[i].method != EVOLUTIONS_END; i++)
+    {
+        if (IsSameOrLaterStage(species, evolutions[i].targetSpecies, depth - 1))
+            return TRUE;
+    }
+    return FALSE;
+}
+
 /// specialvar: changes the party Pokemon in VAR_0x8004 into the regional form that the tourist
 /// in VAR_0x8005 offers, keeping everything else about it (IVs, nature, moves, nickname, OT).
 u16 CatchThemAll_ChangeToRegionalForm(void)
@@ -53,6 +74,12 @@ u16 CatchThemAll_ChangeToRegionalForm(void)
             CalculateMonStats(mon);
             return REGIONAL_FORM_CHANGED;
         }
+    }
+    for (i = 0; i < ARRAY_COUNT(sRegionalFormChanges); i++)
+    {
+        if (sRegionalFormChanges[i].tourist == gSpecialVar_0x8005
+         && IsSameOrLaterStage(species, sRegionalFormChanges[i].toSpecies, 2))
+            return REGIONAL_FORM_ALREADY;
     }
     return REGIONAL_FORM_NOT_ELIGIBLE;
 }

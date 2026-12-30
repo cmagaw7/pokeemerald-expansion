@@ -596,6 +596,7 @@ LilycoveCity_Harbor_EventScript_GalarTourist::
 	setvar VAR_0x8005, TOURIST_GALAR
 	specialvar VAR_RESULT, CatchThemAll_ChangeToRegionalForm
 	goto_if_eq VAR_RESULT, REGIONAL_FORM_CHANGED, LilycoveCity_Harbor_EventScript_GalarTouristChanged
+	goto_if_eq VAR_RESULT, REGIONAL_FORM_ALREADY, LilycoveCity_Harbor_EventScript_GalarTouristAlready
 	msgbox LilycoveCity_Harbor_Text_GalarTouristCannot, MSGBOX_DEFAULT
 	release
 	end
@@ -606,6 +607,11 @@ LilycoveCity_Harbor_EventScript_GalarTouristChanged::
 	msgbox LilycoveCity_Harbor_Text_GalarTouristChanged, MSGBOX_DEFAULT
 	waitfanfare
 	msgbox LilycoveCity_Harbor_Text_GalarTouristDone, MSGBOX_DEFAULT
+	release
+	end
+
+LilycoveCity_Harbor_EventScript_GalarTouristAlready::
+	msgbox LilycoveCity_Harbor_Text_GalarTouristAlready, MSGBOX_DEFAULT
 	release
 	end
 
@@ -634,6 +640,10 @@ LilycoveCity_Harbor_Text_GalarTouristDone:
 	.string "Splendid! It suits GALAR's\n"
 	.string "cold, rugged weather.$"
 
+LilycoveCity_Harbor_Text_GalarTouristAlready:
+	.string "Oh, that one is already GALARIAN!\n"
+	.string "It looks right at home.$"
+
 LilycoveCity_Harbor_Text_GalarTouristBye:
 	.string "Safe travels, then!$"
 
@@ -649,6 +659,7 @@ LilycoveCity_Harbor_EventScript_HisuiTourist::
 	setvar VAR_0x8005, TOURIST_HISUI
 	specialvar VAR_RESULT, CatchThemAll_ChangeToRegionalForm
 	goto_if_eq VAR_RESULT, REGIONAL_FORM_CHANGED, LilycoveCity_Harbor_EventScript_HisuiTouristChanged
+	goto_if_eq VAR_RESULT, REGIONAL_FORM_ALREADY, LilycoveCity_Harbor_EventScript_HisuiTouristAlready
 	msgbox LilycoveCity_Harbor_Text_HisuiTouristCannot, MSGBOX_DEFAULT
 	release
 	end
@@ -659,6 +670,11 @@ LilycoveCity_Harbor_EventScript_HisuiTouristChanged::
 	msgbox LilycoveCity_Harbor_Text_HisuiTouristChanged, MSGBOX_DEFAULT
 	waitfanfare
 	msgbox LilycoveCity_Harbor_Text_HisuiTouristDone, MSGBOX_DEFAULT
+	release
+	end
+
+LilycoveCity_Harbor_EventScript_HisuiTouristAlready::
+	msgbox LilycoveCity_Harbor_Text_HisuiTouristAlready, MSGBOX_DEFAULT
 	release
 	end
 
@@ -687,6 +703,10 @@ LilycoveCity_Harbor_Text_HisuiTouristDone:
 	.string "Just like the old records say.\n"
 	.string "Treat it well!$"
 
+LilycoveCity_Harbor_Text_HisuiTouristAlready:
+	.string "Ah, that one already follows the\n"
+	.string "old HISUIAN ways.$"
+
 LilycoveCity_Harbor_Text_HisuiTouristBye:
 	.string "Safe travels, then!$"
 
@@ -702,6 +722,7 @@ LilycoveCity_Harbor_EventScript_PaldeaTourist::
 	setvar VAR_0x8005, TOURIST_PALDEA
 	specialvar VAR_RESULT, CatchThemAll_ChangeToRegionalForm
 	goto_if_eq VAR_RESULT, REGIONAL_FORM_CHANGED, LilycoveCity_Harbor_EventScript_PaldeaTouristChanged
+	goto_if_eq VAR_RESULT, REGIONAL_FORM_ALREADY, LilycoveCity_Harbor_EventScript_PaldeaTouristAlready
 	msgbox LilycoveCity_Harbor_Text_PaldeaTouristCannot, MSGBOX_DEFAULT
 	release
 	end
@@ -712,6 +733,11 @@ LilycoveCity_Harbor_EventScript_PaldeaTouristChanged::
 	msgbox LilycoveCity_Harbor_Text_PaldeaTouristChanged, MSGBOX_DEFAULT
 	waitfanfare
 	msgbox LilycoveCity_Harbor_Text_PaldeaTouristDone, MSGBOX_DEFAULT
+	release
+	end
+
+LilycoveCity_Harbor_EventScript_PaldeaTouristAlready::
+	msgbox LilycoveCity_Harbor_Text_PaldeaTouristAlready, MSGBOX_DEFAULT
 	release
 	end
 
@@ -738,6 +764,10 @@ LilycoveCity_Harbor_Text_PaldeaTouristChanged:
 LilycoveCity_Harbor_Text_PaldeaTouristDone:
 	.string "Yes! Now it's a real\n"
 	.string "PALDEAN WOOPER!$"
+
+LilycoveCity_Harbor_Text_PaldeaTouristAlready:
+	.string "That one's already PALDEAN!\n"
+	.string "So cool!$"
 
 LilycoveCity_Harbor_Text_PaldeaTouristBye:
 	.string "Safe travels, then!$"

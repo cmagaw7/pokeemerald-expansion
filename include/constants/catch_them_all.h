@@ -10,5 +10,6 @@
 #define REGIONAL_FORM_NOT_ELIGIBLE 0
 #define REGIONAL_FORM_CHANGED      1
 #define REGIONAL_FORM_IS_EGG       2
+#define REGIONAL_FORM_ALREADY      3 // already this region's form, or evolved from it
 
 #endif // GUARD_CONSTANTS_CATCH_THEM_ALL_H
