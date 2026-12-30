@@ -152,7 +152,7 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(WO_CHIEN)",
-      "x": 32,
+      "x": 29,
       "y": 8,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
