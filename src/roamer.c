@@ -4,6 +4,7 @@
 #include "pokemon.h"
 #include "random.h"
 #include "roamer.h"
+#include "catch_them_all.h"
 
 // Despite having a variable to track it, the roamer is
 // hard-coded to only ever be in map group 0
@@ -62,6 +63,8 @@ static const u8 sRoamerLocations[][6] =
 #undef ___
 #define NUM_LOCATION_SETS (ARRAY_COUNT(sRoamerLocations) - 1)
 #define NUM_LOCATIONS_PER_SET (ARRAY_COUNT(sRoamerLocations[0]))
+
+static bool32 CanRoamTo(u32 roamerIndex, u8 mapNum);
 
 void DeactivateAllRoamers(void)
 {
@@ -123,6 +126,8 @@ static void CreateInitialRoamerMon(u8 index, enum Species species, u8 level)
     ROAMER(index)->active = TRUE;
     sRoamerLocation[index][MAP_GRP] = ROAMER_MAP_GROUP;
     sRoamerLocation[index][MAP_NUM] = sRoamerLocations[Random() % NUM_LOCATION_SETS][0];
+    if (!CanRoamTo(index, sRoamerLocation[index][MAP_NUM]))
+        RoamerMoveToOtherLocationSet(index);
 }
 
 static u8 GetFirstInactiveRoamerIndex(void)
@@ -178,61 +183,78 @@ void UpdateLocationHistoryForRoamer(void)
     }
 }
 
+// Catch Them All: land-only roamers (Raikou, Entei) never pick a sea route.
+static bool32 CanRoamTo(u32 roamerIndex, u8 mapNum)
+{
+    if (mapNum == MAP_NUM(MAP_UNDEFINED))
+        return FALSE;
+    if (CatchThemAll_IsLandOnlyRoamer(ROAMER(roamerIndex)->species) && CatchThemAll_IsSeaRoute(mapNum))
+        return FALSE;
+    return TRUE;
+}
+
 void RoamerMoveToOtherLocationSet(u32 roamerIndex)
 {
-    u8 mapNum = 0;
+    u8 choices[NUM_LOCATION_SETS];
+    u32 count = 0;
+    u32 i;
 
     if (!ROAMER(roamerIndex)->active)
         return;
 
     sRoamerLocation[roamerIndex][MAP_GRP] = ROAMER_MAP_GROUP;
 
-    // Choose a location set that starts with a map
-    // different from the roamer's current map
-    do
+    // Choose a location set that starts with a map different from the roamer's current map
+    for (i = 0; i < NUM_LOCATION_SETS; i++)
     {
-        mapNum = sRoamerLocations[Random() % NUM_LOCATION_SETS][0];
-        if (sRoamerLocation[roamerIndex][MAP_NUM] != mapNum)
-        {
-            sRoamerLocation[roamerIndex][MAP_NUM] = mapNum;
-            return;
-        }
-    } while (sRoamerLocation[roamerIndex][MAP_NUM] == mapNum);
-    sRoamerLocation[roamerIndex][MAP_NUM] = mapNum;
+        u8 mapNum = sRoamerLocations[i][0];
+        if (mapNum != sRoamerLocation[roamerIndex][MAP_NUM] && CanRoamTo(roamerIndex, mapNum))
+            choices[count++] = mapNum;
+    }
+    if (count != 0)
+        sRoamerLocation[roamerIndex][MAP_NUM] = choices[Random() % count];
 }
 
 void RoamerMove(u32 roamerIndex)
 {
-    u8 locSet = 0;
+    u8 choices[NUM_LOCATIONS_PER_SET];
+    u32 count = 0;
+    u32 locSet;
+    u32 i;
 
     if ((Random() % 16) == 0)
     {
         RoamerMoveToOtherLocationSet(roamerIndex);
+        return;
     }
-    else
-    {
-        if (!ROAMER(roamerIndex)->active)
-            return;
+    if (!ROAMER(roamerIndex)->active)
+        return;
 
-        while (locSet < NUM_LOCATION_SETS)
+    for (locSet = 0; locSet < NUM_LOCATION_SETS; locSet++)
+    {
+        // Find the location set that starts with the roamer's current map
+        if (sRoamerLocation[roamerIndex][MAP_NUM] != sRoamerLocations[locSet][0])
+            continue;
+        // Choose a new map (excluding the first) within this set,
+        // and not the map the roamer was on 2 moves ago if another choice exists
+        for (i = 1; i < NUM_LOCATIONS_PER_SET; i++)
         {
-            // Find the location set that starts with the roamer's current map
-            if (sRoamerLocation[roamerIndex][MAP_NUM] == sRoamerLocations[locSet][0])
-            {
-                u8 mapNum;
-                // Choose a new map (excluding the first) within this set
-                // Also exclude a map if the roamer was there 2 moves ago
-                do
-                {
-                    mapNum = sRoamerLocations[locSet][(Random() % (NUM_LOCATIONS_PER_SET - 1)) + 1];
-                } while ((sLocationHistory[roamerIndex][2][MAP_GRP] == ROAMER_MAP_GROUP
-                        && sLocationHistory[roamerIndex][2][MAP_NUM] == mapNum)
-                        || mapNum == MAP_NUM(MAP_UNDEFINED));
-                sRoamerLocation[roamerIndex][MAP_NUM] = mapNum;
-                return;
-            }
-            locSet++;
+            u8 mapNum = sRoamerLocations[locSet][i];
+            if (CanRoamTo(roamerIndex, mapNum)
+             && !(sLocationHistory[roamerIndex][2][MAP_GRP] == ROAMER_MAP_GROUP && sLocationHistory[roamerIndex][2][MAP_NUM] == mapNum))
+                choices[count++] = mapNum;
         }
+        if (count == 0)
+        {
+            for (i = 1; i < NUM_LOCATIONS_PER_SET; i++)
+            {
+                if (CanRoamTo(roamerIndex, sRoamerLocations[locSet][i]))
+                    choices[count++] = sRoamerLocations[locSet][i];
+            }
+        }
+        if (count != 0)
+            sRoamerLocation[roamerIndex][MAP_NUM] = choices[Random() % count];
+        return;
     }
 }
 
@@ -260,12 +282,14 @@ void CreateRoamerMonInstance(u32 roamerIndex)
     SetMonData(mon, MON_DATA_IS_SHINY, &ROAMER(roamerIndex)->shiny);
 }
 
-bool8 TryStartRoamerEncounter(void)
+bool8 TryStartRoamerEncounter(bool32 onWater)
 {
     u32 i;
 
     for (i = 0; i < ROAMER_COUNT; i++)
     {
+        if (onWater && CatchThemAll_IsLandOnlyRoamer(ROAMER(i)->species))
+            continue; // Catch Them All: Raikou and Entei don't meet you while surfing
         if (IsRoamerAt(i, gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum) == TRUE && (Random() % 4) == 0)
         {
             CreateRoamerMonInstance(i);

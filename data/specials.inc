@@ -640,3 +640,4 @@ gSpecials::
 	def_special OpenDiscoveredEvolutionItemShop
 	def_special CatchThemAll_ChangeToRegionalForm
 	def_special CatchThemAll_CheckShellSwapPair
+	def_special CatchThemAll_StartRoamerWaves

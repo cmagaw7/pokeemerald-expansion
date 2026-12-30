@@ -38,6 +38,7 @@
 #include "secret_base.h"
 #include "sound.h"
 #include "starter_choose.h"
+#include "catch_them_all.h"
 #include "strings.h"
 #include "string_util.h"
 #include "task.h"
@@ -752,6 +753,13 @@ static void CB2_EndWildBattle(void)
         DowngradeBadPoison();
         gSpecialVar_0x8004 = gimmighoulCoins;
         ScriptContext_SetupScript(CatchThemAll_EventScript_GimmighoulDroppedCoins);
+        ScriptContext_Stop();
+        SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
+    }
+    else if (CatchThemAll_TakeRoamerWaveNews())
+    {
+        DowngradeBadPoison();
+        ScriptContext_SetupScript(CatchThemAll_EventScript_RoamerWaveNews);
         ScriptContext_Stop();
         SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
     }

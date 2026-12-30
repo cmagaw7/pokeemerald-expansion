@@ -1240,16 +1240,16 @@
 #define FLAG_RECEIVED_SACHET                                        0x4A2 // Catch Them All: flower shop perfume girl
 #define FLAG_RECEIVED_UNREMARKABLE_TEACUP                           0x4A3 // Catch Them All: Mt. Pyre 2F old woman
 #define FLAG_RECEIVED_CRACKED_POT                                   0x4A4 // Catch Them All: Mt. Pyre 3F old woman
-#define FLAG_UNUSED_0x4A5                                           0x4A5 // Unused Flag
-#define FLAG_UNUSED_0x4A6                                           0x4A6 // Unused Flag
-#define FLAG_UNUSED_0x4A7                                           0x4A7 // Unused Flag
-#define FLAG_UNUSED_0x4A8                                           0x4A8 // Unused Flag
-#define FLAG_UNUSED_0x4A9                                           0x4A9 // Unused Flag
-#define FLAG_UNUSED_0x4AA                                           0x4AA // Unused Flag
-#define FLAG_UNUSED_0x4AB                                           0x4AB // Unused Flag
-#define FLAG_UNUSED_0x4AC                                           0x4AC // Unused Flag
-#define FLAG_UNUSED_0x4AD                                           0x4AD // Unused Flag
-#define FLAG_UNUSED_0x4AE                                           0x4AE // Unused Flag
+#define FLAG_HIDE_RIFT_1                                            0x4A5 // Catch Them All: hides rift object 1
+#define FLAG_HIDE_RIFT_2                                            0x4A6 // Catch Them All: hides rift object 2
+#define FLAG_HIDE_RIFT_3                                            0x4A7 // Catch Them All: hides rift object 3
+#define FLAG_HIDE_RIFT_4                                            0x4A8 // Catch Them All: hides rift object 4
+#define FLAG_HIDE_RIFT_5                                            0x4A9 // Catch Them All: hides rift object 5
+#define FLAG_HIDE_RIFT_6                                            0x4AA // Catch Them All: hides rift object 6
+#define FLAG_HIDE_RIFT_7                                            0x4AB // Catch Them All: hides rift object 7
+#define FLAG_HIDE_RIFT_8                                            0x4AC // Catch Them All: hides rift object 8
+#define FLAG_RECEIVED_POIPOLE                                       0x4AD // Catch Them All
+#define FLAG_RECEIVED_EVENT_TICKETS                                 0x4AE // Catch Them All
 #define FLAG_UNUSED_0x4AF                                           0x4AF // Unused Flag
 #define FLAG_UNUSED_0x4B0                                           0x4B0 // Unused Flag
 #define FLAG_UNUSED_0x4B1                                           0x4B1 // Unused Flag

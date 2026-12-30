@@ -49,6 +49,7 @@
 #include "random.h"
 #include "recorded_battle.h"
 #include "roamer.h"
+#include "catch_them_all.h"
 #include "scanline_effect.h"
 #include "script.h"
 #include "sound.h"
@@ -5443,7 +5444,7 @@ static void ReturnFromBattleToOverworld(void)
         if ((gBattleOutcome == B_OUTCOME_WON) || gBattleOutcome == B_OUTCOME_CAUGHT ||
             gBattleOutcome == B_OUTCOME_DREW)
 #endif
-            SetRoamerInactive(gEncounteredRoamerIndex);
+            CatchThemAll_OnRoamerBattleEnd(gEncounteredRoamerIndex, gBattleOutcome == B_OUTCOME_CAUGHT);
     }
 
     m4aSongNumStop(SE_LOW_HEALTH);

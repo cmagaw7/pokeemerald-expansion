@@ -54,3 +54,20 @@ CatchThemAll_Text_MetalAlloyHikerGive:
 CatchThemAll_Text_MetalAlloyHikerDone:
 	.string "A DURALUDON that eats METAL ALLOY\n"
 	.string "grows into something huge, I hear.$"
+
+@ Catch Them All: a news flash after a roamer wave starts (the report text is in gStringVar4).
+CatchThemAll_EventScript_RoamerWaveNews::
+	lockall
+	msgbox CatchThemAll_Text_RoamerNewsIntro, MSGBOX_DEFAULT
+	message gStringVar4
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+CatchThemAll_Text_RoamerNewsIntro:
+	.string "The POKéNAV picked up a news flash!$"
+
+CatchThemAll_Text_AndThereIsMore:
+	.string "…And another news flash just came in!$"
