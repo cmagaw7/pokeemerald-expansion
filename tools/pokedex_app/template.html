@@ -122,8 +122,8 @@ for (const area of DATA.areas) for (const table of area.tables) {
     spotsBySpecies.get(species).push({ area: area.name, unlock: area.unlock, method: table.method, ...entry });
   }
 }
-const coverageByName = new Map(Object.entries(DATA.coverage.sources || {}).map(([key, value]) => [key.replace(/^#\d+ /, ""), value]));
-const blockedByName = new Map(Object.entries(DATA.coverage.blocked || {}).map(([key, value]) => [key.replace(/^#\d+ /, ""), value]));
+const coverageByName = new Map(Object.entries(DATA.coverage.sources || {}).map(([key, value]) => [key.replace(/^#\d+ /, "").replace(/ \[[a-z ]+\]$/, ""), value]));
+const blockedByName = new Map(Object.entries(DATA.coverage.blocked || {}).map(([key, value]) => [key.replace(/^#\d+ /, "").replace(/ \[[a-z ]+\]$/, ""), value]));
 
 // Links use plain #names (letters, digits, hyphens): #p-emolga-starter, #a-granite-cave-b2f.
 const slug = text => text.toLowerCase().replace(/^species_/, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -241,6 +241,7 @@ function whereHtml(species) {
       .flatMap(member => (spotsBySpecies.get(member) || []).map(spot => ({ ...spot, species: member })));
     if (familySpots.length) html += `<p class="small">Its family in the wild (evolve it, or breed it from them):</p>` + spotsTable(familySpots, true);
   }
+  if (species.howToGet) html += `<p><b>How to get it:</b> ${escapeHtml(species.howToGet)}</p>`;
   const source = coverageByName.get(species.name);
   const blocked = blockedByName.get(species.name);
   if (species.id === baseByDex.get(species.dex).id) {

@@ -583,6 +583,97 @@ def read_areas(species_constants: set[str]) -> list[dict]:
     return areas
 
 
+LEGENDS_SOURCE_PATH: Path = REPO_ROOT / "src/catch_them_all_legends.c"
+PHASE_2_TEXT: str = "Phase 2 (beat the Champion again after all eight first gym rematches)"
+LEGEND_CONDITION_TEXTS: dict[str, str] = {
+    "LEGEND_ALWAYS": "",
+    "LEGEND_AFTER_REGIS": " Shows up once Regirock, Regice and Registeel are caught.",
+    "LEGEND_AFTER_REGIGIGAS": " Shows up once Regigigas is caught.",
+    "LEGEND_AFTER_FORCES": " Shows up once Tornadus, Thundurus and Enamorus are caught.",
+    "LEGEND_AFTER_LOYAL_THREE": " Shows up once Okidogi, Munkidori and Fezandipiti are caught.",
+}
+GIFT_TRAINER_NAMES: dict[str, str] = {
+    "TRAINER_ROXANNE_2": "Roxanne", "TRAINER_BRAWLY_2": "Brawly", "TRAINER_WATTSON_2": "Wattson",
+    "TRAINER_FLANNERY_2": "Flannery", "TRAINER_NORMAN_2": "Norman", "TRAINER_WINONA_2": "Winona",
+    "TRAINER_TATE_AND_LIZA_2": "Tate & Liza", "TRAINER_JUAN_2": "Juan",
+}
+EXTRA_GIFT_TEXTS: dict[str, str] = {
+    "SPECIES_POIPOLE": f"{PHASE_2_TEXT}: the scientist in the Mossdeep Space Center gives one at level 40 after your first Ultra Wormhole.",
+    "SPECIES_KUBFU": f"{PHASE_2_TEXT}: the black belt in Dewford Town gives two at level 10, and evolves them with either scroll.",
+}
+
+
+def map_display_name(map_folder_name: str) -> str:
+    """Turn a map folder name such as SealedChamber_InnerRoom into "Sealed Chamber Inner Room"."""
+    spaced: str = re.sub(r"(?<=[a-z])(?=[A-Z0-9])", " ", map_folder_name.replace("_", " "))
+    return spaced.replace("Mt ", "Mt. ")
+
+
+def c_table_body(source_text: str, table_name: str) -> str:
+    """The text between the braces of a C table such as sRoamerWaves."""
+    match: re.Match[str] | None = re.search(rf"\b{table_name}\b[^=;]*=\s*\{{(.*?)\}};", source_text, re.DOTALL)
+    return match.group(1) if match else ""
+
+
+def read_special_encounters(species_names: dict[str, str]) -> dict[str, str]:
+    """How to get each legendary, mythical, Ultra Beast and paradox Pokemon this hack adds, keyed by species constant.
+
+    Reads the tables in src/catch_them_all_legends.c and the maps' object events, so the text follows the game.
+    """
+    source_text: str = LEGENDS_SOURCE_PATH.read_text()
+    name_of = lambda constant: species_names.get(constant, constant.replace("SPECIES_", "").title())  # noqa: E731
+    texts: dict[str, str] = {}
+
+    for wave_number, wave_text in enumerate(re.findall(r"\{\s*\{([^}]*)\}", c_table_body(source_text, "sRoamerWaves")), start=1):
+        wave_species: list[str] = [constant for constant in re.findall(r"SPECIES_\w+", wave_text) if constant != "SPECIES_NONE"]
+        for constant in wave_species:
+            others: list[str] = [name_of(other) for other in wave_species if other != constant]
+            land_only: str = " Land routes only." if constant in ("SPECIES_RAIKOU", "SPECIES_ENTEI") else ""
+            texts[constant] = (f"{PHASE_2_TEXT}: roams Hoenn in roamer wave {wave_number} with {', '.join(others)}, level 50. "
+                               f"The next wave starts once the whole wave is caught; a knocked-out roamer heals and keeps roaming.{land_only}")
+
+    for gift_kind, gift_value, constant in re.findall(r"\{\s*(GIFT_\w+),\s*(\w+),\s*(SPECIES_\w+)", c_table_body(source_text, "sMythicalGifts")):
+        if constant == "SPECIES_NONE":
+            continue
+        if gift_kind == "GIFT_DEX_COUNT":
+            reason: str = f"once you have caught {gift_value} species"
+        elif gift_value == "TRAINER_WALLACE":
+            reason = "after you beat Wallace's rematch"
+        elif gift_kind == "GIFT_TRAINER":
+            reason = f"after you beat {GIFT_TRAINER_NAMES.get(gift_value, gift_value)}'s first gym rematch"
+        else:
+            reason = "once phase 2 opens"
+        egg: str = " as an Egg" if constant == "SPECIES_MANAPHY" else ""
+        texts[constant] = f"Gift{egg} from the deliveryman upstairs in any Pokemon Center, {reason}."
+
+    rift_routes: list[str] = [map_display_name(route.replace("MAP_", "").title().replace("_", ""))
+                              for route in re.findall(r"\{\s*(MAP_ROUTE\d+),", source_text)]
+    route_list: str = ", ".join(route.replace("Route ", "") for route in rift_routes)
+    rift_where: str = f"one at a time on Routes {route_list}; it moves after each battle, and the Space Center scientist says where"
+    for constant in re.findall(r"SPECIES_\w+", c_table_body(source_text, "sUltraBeasts")):
+        texts[constant] = f"{PHASE_2_TEXT}: Ultra Wormhole, {rift_where}. Level 60."
+    for constant in re.findall(r"SPECIES_\w+", c_table_body(source_text, "sParadoxPokemon")):
+        texts[constant] = f"{PHASE_2_TEXT}: time rift, {rift_where}. Level 60."
+    texts["SPECIES_NECROZMA"] = f"{PHASE_2_TEXT}: Ultra Wormhole once every Ultra Beast is caught, level 70."
+    texts["SPECIES_COSMOG"] = f"{PHASE_2_TEXT}: the Ultra Wormhole after Necrozma gives two Cosmog at level 5."
+    for constant in ("SPECIES_KORAIDON", "SPECIES_MIRAIDON"):
+        texts[constant] = f"{PHASE_2_TEXT}: time rift once every paradox Pokemon is caught, level 70."
+    texts["SPECIES_TERAPAGOS"] = f"{PHASE_2_TEXT}: time rift once Koraidon and Miraidon are caught, level 70."
+
+    conditions: dict[str, str] = dict(re.findall(r"\{\s*(SPECIES_\w+),\s*FLAG_\w+,\s*(LEGEND_\w+)\s*\}", c_table_body(source_text, "sStaticLegends")))
+    for map_json_path in sorted((REPO_ROOT / "data/maps").glob("*/map.json")):
+        for object_event in json.loads(map_json_path.read_text()).get("object_events", []):
+            if object_event.get("script") != "CatchThemAll_EventScript_StaticLegend":
+                continue
+            graphics_match: re.Match[str] | None = re.search(r"OBJ_EVENT_GFX_SPECIES\((\w+)\)", object_event.get("graphics_id", ""))
+            if graphics_match:
+                constant = "SPECIES_" + graphics_match.group(1)
+                texts[constant] = (f"{PHASE_2_TEXT}: stands in {map_display_name(map_json_path.parent.name)}, level 70. "
+                                   f"Stays until caught.{LEGEND_CONDITION_TEXTS.get(conditions.get(constant, ''), '')}")
+    texts.update(EXTRA_GIFT_TEXTS)
+    return texts
+
+
 def read_coverage(work_folder: Path) -> dict:
     """Run the coverage checker and keep what the app's Debug tab shows.
 
@@ -619,6 +710,12 @@ def main() -> int:
     dex_numbers: dict[str, int] = coverage_checker.parse_national_dex_numbers(REPO_ROOT)
     species: dict[str, dict] = read_species(pokemon_text, game_text, abilities, dex_numbers)
     areas: list[dict] = read_areas(set(species))
+    special_encounters: dict[str, str] = read_special_encounters({constant: entry["name"] for constant, entry in species.items()})
+    for constant, how_to_get in special_encounters.items():
+        # Some constants are aliases of a first form (SPECIES_GIRATINA is SPECIES_GIRATINA_ALTERED), so fall back to that form.
+        target: str | None = constant if constant in species else next((form for form in species if form.startswith(constant + "_")), None)
+        if target:
+            species[target]["howToGet"] = how_to_get
     with tempfile.TemporaryDirectory() as work_folder:
         coverage: dict = read_coverage(Path(work_folder))
 

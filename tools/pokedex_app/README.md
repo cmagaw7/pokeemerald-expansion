@@ -20,7 +20,7 @@ Wild areas come from `src/data/wild_encounters.json`, named and ordered by `docs
 
 ## Using it
 
-- **Pokémon**: search by name or number, filter by type; tick Forms to list regional forms, Megas and the starter forms too. Each page shows what hits it hard, which defense is weaker (so physical or special), abilities, the evolution family with methods, where it and its family are in the wild, and its moves
+- **Pokémon**: search by name or number, filter by type; tick Forms to list regional forms, Megas and the starter forms too. Each page shows what hits it hard, which defense is weaker (so physical or special), abilities, the evolution family with methods, where it and its family are in the wild, and its moves. Legendaries, mythicals, Ultra Beasts and paradox Pokémon also get a "How to get it" line (which phase, where they stand or roam, who gives them), read from `src/catch_them_all_legends.c` and the maps
 - **Areas**: every wild area in game order; search an area or a Pokémon name. Each area page lists every slot with its rate and levels
 - **Types**: pick one or two types to see their weaknesses and resistances
 - **Debug**: coverage count, blocked and missing species, families only found at 1%, families not in the wild, limited evolution items
