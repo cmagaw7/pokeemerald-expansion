@@ -603,8 +603,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(OKIDOGI)",
-      "x": 8,
-      "y": 73,
+      "x": 6,
+      "y": 78,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -616,8 +616,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(MUNKIDORI)",
-      "x": 12,
-      "y": 73,
+      "x": 8,
+      "y": 78,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -630,7 +630,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(FEZANDIPITI)",
       "x": 10,
-      "y": 75,
+      "y": 78,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -642,8 +642,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(OGERPON)",
-      "x": 10,
-      "y": 73,
+      "x": 6,
+      "y": 79,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
