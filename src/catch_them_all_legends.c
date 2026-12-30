@@ -17,6 +17,8 @@
 #include "constants/maps.h"
 #include "constants/species.h"
 #include "constants/vars.h"
+#include "region_map.h"
+#include "overworld.h"
 
 // ---------------------------------------------------------------------------
 // Roamer waves
@@ -165,11 +167,6 @@ void CatchThemAll_CheckRoamerWavesOnLoad(void)
     if (VarGet(VAR_ROAMER_WAVE) == 0 && FlagGet(FLAG_LATIOS_OR_LATIAS_ROAMING))
         VarSet(VAR_ROAMER_WAVE, 1);
     AdvanceRoamerWaves();
-}
-
-/// Shows only the open rift objects (stub until rifts are placed).
-void CatchThemAll_RefreshRifts(void)
-{
 }
 
 // ---------------------------------------------------------------------------
@@ -329,4 +326,156 @@ u16 CatchThemAll_GiveNextGift(void)
     gSpecialVar_0x8004 = gift->egg ? SPECIES_EGG : gift->species;
     gSpecialVar_0x8005 = gift->item;
     return result;
+}
+
+// ---------------------------------------------------------------------------
+// Ultra Wormholes and time rifts: one of each is open at a time, each on one of these routes.
+// The rift object on each route is hidden by its own flag.
+
+struct RiftSlot
+{
+    u16 map;     // MAP_ROUTExxx
+    u16 hideFlag;
+};
+
+static const struct RiftSlot sRiftSlots[] =
+{
+    { MAP_ROUTE103, FLAG_HIDE_RIFT_1 },
+    { MAP_ROUTE110, FLAG_HIDE_RIFT_2 },
+    { MAP_ROUTE113, FLAG_HIDE_RIFT_3 },
+    { MAP_ROUTE114, FLAG_HIDE_RIFT_4 },
+    { MAP_ROUTE116, FLAG_HIDE_RIFT_5 },
+    { MAP_ROUTE119, FLAG_HIDE_RIFT_6 },
+    { MAP_ROUTE120, FLAG_HIDE_RIFT_7 },
+    { MAP_ROUTE123, FLAG_HIDE_RIFT_8 },
+};
+
+static const u16 sUltraBeasts[] =
+{
+    SPECIES_NIHILEGO, SPECIES_BUZZWOLE, SPECIES_PHEROMOSA, SPECIES_XURKITREE, SPECIES_CELESTEELA,
+    SPECIES_KARTANA, SPECIES_GUZZLORD, SPECIES_STAKATAKA, SPECIES_BLACEPHALON,
+};
+
+static const u16 sParadoxPokemon[] =
+{
+    // Ancient
+    SPECIES_GREAT_TUSK, SPECIES_SCREAM_TAIL, SPECIES_BRUTE_BONNET, SPECIES_FLUTTER_MANE, SPECIES_SLITHER_WING,
+    SPECIES_SANDY_SHOCKS, SPECIES_ROARING_MOON, SPECIES_WALKING_WAKE, SPECIES_GOUGING_FIRE, SPECIES_RAGING_BOLT,
+    // Future
+    SPECIES_IRON_TREADS, SPECIES_IRON_BUNDLE, SPECIES_IRON_HANDS, SPECIES_IRON_JUGULIS, SPECIES_IRON_MOTH,
+    SPECIES_IRON_THORNS, SPECIES_IRON_VALIANT, SPECIES_IRON_LEAVES, SPECIES_IRON_BOULDER, SPECIES_IRON_CROWN,
+};
+
+/// Picks a slot (1-based) for a new rift, away from the other open rift and from where this one was.
+static u16 PickRiftSlot(u16 otherSlot, u16 previousSlot)
+{
+    u16 choices[ARRAY_COUNT(sRiftSlots)];
+    u32 count = 0;
+    u32 i;
+
+    for (i = 1; i <= ARRAY_COUNT(sRiftSlots); i++)
+    {
+        if (i != otherSlot && i != previousSlot)
+            choices[count++] = i;
+    }
+    return choices[Random() % count];
+}
+
+/// On load and after a rift battle: opens the rifts once the player is Champion,
+/// and shows only the rift objects that are open.
+void CatchThemAll_RefreshRifts(void)
+{
+    u32 i;
+
+    if (FlagGet(FLAG_SYS_GAME_CLEAR))
+    {
+        if (VarGet(VAR_ULTRA_WORMHOLE_ROUTE) == 0)
+            VarSet(VAR_ULTRA_WORMHOLE_ROUTE, PickRiftSlot(VarGet(VAR_TIME_RIFT_ROUTE), 0));
+        if (VarGet(VAR_TIME_RIFT_ROUTE) == 0)
+            VarSet(VAR_TIME_RIFT_ROUTE, PickRiftSlot(VarGet(VAR_ULTRA_WORMHOLE_ROUTE), 0));
+    }
+    for (i = 0; i < ARRAY_COUNT(sRiftSlots); i++)
+    {
+        if (VarGet(VAR_ULTRA_WORMHOLE_ROUTE) == i + 1 || VarGet(VAR_TIME_RIFT_ROUTE) == i + 1)
+            FlagClear(sRiftSlots[i].hideFlag);
+        else
+            FlagSet(sRiftSlots[i].hideFlag);
+    }
+}
+
+/// specialvar: which rift is open on the current map (RIFT_NONE, RIFT_ULTRA_WORMHOLE or RIFT_TIME).
+u16 CatchThemAll_GetRiftKindHere(void)
+{
+    u16 here = gSaveBlock1Ptr->location.mapNum | (gSaveBlock1Ptr->location.mapGroup << 8);
+    u32 wormhole = VarGet(VAR_ULTRA_WORMHOLE_ROUTE);
+    u32 timeRift = VarGet(VAR_TIME_RIFT_ROUTE);
+
+    if (wormhole != 0 && sRiftSlots[wormhole - 1].map == here)
+        return RIFT_ULTRA_WORMHOLE;
+    if (timeRift != 0 && sRiftSlots[timeRift - 1].map == here)
+        return RIFT_TIME;
+    return RIFT_NONE;
+}
+
+/// An uncaught species from the pool if there is one, otherwise any species from it.
+static u16 PickRiftSpecies(const u16 *pool, u32 count)
+{
+    u16 uncaught[ARRAY_COUNT(sParadoxPokemon)];
+    u32 uncaughtCount = 0;
+    u32 i;
+
+    for (i = 0; i < count; i++)
+    {
+        if (!IsCaught(pool[i]))
+            uncaught[uncaughtCount++] = pool[i];
+    }
+    if (uncaughtCount != 0)
+        return uncaught[Random() % uncaughtCount];
+    return pool[Random() % count];
+}
+
+/// special: sets up the wild battle for the rift kind in VAR_0x8004; the script then runs dowildbattle.
+void CatchThemAll_SetupRiftBattle(void)
+{
+    u16 species;
+
+    if (gSpecialVar_0x8004 == RIFT_ULTRA_WORMHOLE)
+    {
+        species = PickRiftSpecies(sUltraBeasts, ARRAY_COUNT(sUltraBeasts));
+        FlagSet(FLAG_ENTERED_ULTRA_WORMHOLE);
+    }
+    else
+    {
+        species = PickRiftSpecies(sParadoxPokemon, ARRAY_COUNT(sParadoxPokemon));
+    }
+    CreateScriptedWildMon(species, RIFT_LEVEL, ITEM_NONE);
+}
+
+/// special: after a rift battle that was won or caught, closes the rift in VAR_0x8004 and opens the next one elsewhere.
+void CatchThemAll_MoveRift(void)
+{
+    u16 wormhole = VarGet(VAR_ULTRA_WORMHOLE_ROUTE);
+    u16 timeRift = VarGet(VAR_TIME_RIFT_ROUTE);
+
+    if (gSpecialVar_0x8004 == RIFT_ULTRA_WORMHOLE)
+        VarSet(VAR_ULTRA_WORMHOLE_ROUTE, PickRiftSlot(timeRift, wormhole));
+    else
+        VarSet(VAR_TIME_RIFT_ROUTE, PickRiftSlot(wormhole, timeRift));
+    CatchThemAll_RefreshRifts();
+}
+
+/// special: puts the routes of the open Ultra Wormhole and time rift in STR_VAR_1 and STR_VAR_2.
+void CatchThemAll_BufferRiftRoutes(void)
+{
+    u32 wormhole = VarGet(VAR_ULTRA_WORMHOLE_ROUTE);
+    u32 timeRift = VarGet(VAR_TIME_RIFT_ROUTE);
+    const struct MapHeader *header;
+
+    CatchThemAll_RefreshRifts();
+    wormhole = VarGet(VAR_ULTRA_WORMHOLE_ROUTE);
+    timeRift = VarGet(VAR_TIME_RIFT_ROUTE);
+    header = Overworld_GetMapHeaderByGroupAndId(sRiftSlots[wormhole - 1].map >> 8, sRiftSlots[wormhole - 1].map & 0xFF);
+    GetMapName(gStringVar1, header->regionMapSectionId, 0);
+    header = Overworld_GetMapHeaderByGroupAndId(sRiftSlots[timeRift - 1].map >> 8, sRiftSlots[timeRift - 1].map & 0xFF);
+    GetMapName(gStringVar2, header->regionMapSectionId, 0);
 }

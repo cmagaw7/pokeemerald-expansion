@@ -161,3 +161,52 @@ CatchThemAll_Text_DeliveryDone:
 CatchThemAll_Text_DeliveryNoRoom:
 	.string "Oh, your party and PC are full.\n"
 	.string "Please make room, then come back!$"
+
+@ Catch Them All: an Ultra Wormhole or time rift on a route (see src/catch_them_all_legends.c).
+CatchThemAll_EventScript_Rift::
+	lock
+	specialvar VAR_0x8004, CatchThemAll_GetRiftKindHere
+	goto_if_eq VAR_0x8004, RIFT_NONE, CatchThemAll_EventScript_RiftGone
+	goto_if_eq VAR_0x8004, RIFT_TIME, CatchThemAll_EventScript_TimeRiftAsk
+	msgbox CatchThemAll_Text_UltraWormholeAsk, MSGBOX_YESNO
+	goto CatchThemAll_EventScript_RiftAnswer
+CatchThemAll_EventScript_TimeRiftAsk::
+	msgbox CatchThemAll_Text_TimeRiftAsk, MSGBOX_YESNO
+CatchThemAll_EventScript_RiftAnswer::
+	goto_if_eq VAR_RESULT, NO, CatchThemAll_EventScript_RiftGone
+	closemessage
+	special CatchThemAll_SetupRiftBattle
+	waitse
+	playse SE_M_TELEPORT
+	dowildbattle
+	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, CatchThemAll_EventScript_RiftCloses
+	goto_if_eq VAR_RESULT, B_OUTCOME_WON, CatchThemAll_EventScript_RiftCloses
+	release
+	end
+
+CatchThemAll_EventScript_RiftCloses::
+	special CatchThemAll_MoveRift
+	msgbox CatchThemAll_Text_RiftCloses, MSGBOX_DEFAULT
+	release
+	end
+
+CatchThemAll_EventScript_RiftGone::
+	release
+	end
+
+CatchThemAll_Text_UltraWormholeAsk:
+	.string "A ring of strange light hangs in\n"
+	.string "the air. An ULTRA WORMHOLE!\p"
+	.string "Something is moving inside.\n"
+	.string "Reach into it?$"
+
+CatchThemAll_Text_TimeRiftAsk:
+	.string "The air here ripples like heat.\n"
+	.string "A rift in time!\p"
+	.string "A POKéMON from the far past or\n"
+	.string "future is stirring. Reach in?$"
+
+CatchThemAll_Text_RiftCloses:
+	.string "The rift closed…\p"
+	.string "Another one must have opened\n"
+	.string "somewhere else in HOENN.$"

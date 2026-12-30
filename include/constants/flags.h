@@ -1250,7 +1250,7 @@
 #define FLAG_HIDE_RIFT_8                                            0x4AC // Catch Them All: hides rift object 8
 #define FLAG_RECEIVED_POIPOLE                                       0x4AD // Catch Them All
 #define FLAG_RECEIVED_EVENT_TICKETS                                 0x4AE // Catch Them All
-#define FLAG_UNUSED_0x4AF                                           0x4AF // Unused Flag
+#define FLAG_ENTERED_ULTRA_WORMHOLE                                 0x4AF // Catch Them All: set after the first Ultra Wormhole battle (Poipole gift)
 #define FLAG_UNUSED_0x4B0                                           0x4B0 // Unused Flag
 #define FLAG_UNUSED_0x4B1                                           0x4B1 // Unused Flag
 #define FLAG_UNUSED_0x4B2                                           0x4B2 // Unused Flag

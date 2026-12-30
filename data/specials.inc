@@ -643,3 +643,7 @@ gSpecials::
 	def_special CatchThemAll_StartRoamerWaves
 	def_special CatchThemAll_HasPendingGift
 	def_special CatchThemAll_GiveNextGift
+	def_special CatchThemAll_GetRiftKindHere
+	def_special CatchThemAll_SetupRiftBattle
+	def_special CatchThemAll_MoveRift
+	def_special CatchThemAll_BufferRiftRoutes
