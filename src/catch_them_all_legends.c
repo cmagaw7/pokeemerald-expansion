@@ -118,8 +118,6 @@ static bool32 AdvanceRoamerWaves(void)
     return started;
 }
 
-/// special: starts the first wave (called after the Champion, with the Latias or Latios report).
-
 /// Called when a roamer battle ends. A knocked-out roamer heals and keeps roaming; a caught one may finish its wave.
 void CatchThemAll_OnRoamerBattleEnd(u32 roamerIndex, bool32 caught)
 {
@@ -704,4 +702,12 @@ u16 CatchThemAll_GetTalkedLegend(void)
 void CatchThemAll_SetupLegendBattle(void)
 {
     CreateScriptedWildMon(gSpecialVar_0x8004, LEGEND_LEVEL, ITEM_NONE);
+}
+
+/// Before each map loads: start phase 2's roamer waves and rifts as soon as it opens, and show the legendaries.
+void CatchThemAll_OnMapLoad(void)
+{
+    CatchThemAll_CheckRoamerWavesOnLoad();
+    CatchThemAll_RefreshRifts();
+    CatchThemAll_RefreshLegends();
 }

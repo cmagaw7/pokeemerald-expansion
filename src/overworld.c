@@ -890,7 +890,7 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
         TransitionMapMusic();
 
     ApplyCurrentWarp();
-    CatchThemAll_RefreshLegends(); // Catch Them All: phase 2 legendaries show only while uncaught
+    CatchThemAll_OnMapLoad(); // Catch Them All: phase 2 roamers, rifts and legendaries
     LoadCurrentMapData();
     LoadObjEventTemplatesFromHeader();
     TrySetMapSaveWarpStatus();
@@ -943,7 +943,7 @@ static void LoadMapFromWarp(bool32 a1)
     bool8 isOutdoors;
     bool8 isIndoors;
 
-    CatchThemAll_RefreshLegends(); // Catch Them All: phase 2 legendaries show only while uncaught
+    CatchThemAll_OnMapLoad(); // Catch Them All: phase 2 roamers, rifts and legendaries
     LoadCurrentMapData();
     if (!(sObjectEventLoadFlag & SKIP_OBJECT_EVENT_LOAD))
     {

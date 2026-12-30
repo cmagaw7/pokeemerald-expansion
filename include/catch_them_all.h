@@ -9,6 +9,7 @@ bool32 CatchThemAll_TakeRoamerWaveNews(void);
 void CatchThemAll_CheckRoamerWavesOnLoad(void);
 void CatchThemAll_RefreshRifts(void);
 void CatchThemAll_RefreshLegends(void);
+void CatchThemAll_OnMapLoad(void);
 u32 CatchThemAll_GetTrainerLevelBoost(u32 trainerClass, bool32 isFrontier);
 
 #endif // GUARD_CATCH_THEM_ALL_H
