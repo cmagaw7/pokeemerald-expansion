@@ -83,3 +83,17 @@ DesertRuins_EventScript_RanFromRegirock::
 	goto Common_EventScript_LegendaryFlewAway
 	end
 
+@ Catch Them All: a Galarian Yamask that has taken at least 49 damage evolves into Runerigus here.
+DesertRuins_EventScript_CursedTablet::
+	lockall
+	msgbox DesertRuins_Text_CursedTablet, MSGBOX_DEFAULT
+	closemessage
+	tryspecialevo EVO_TRIGGER_TABLET_CURSE, TRUE, TRUE
+	releaseall
+	end
+
+DesertRuins_Text_CursedTablet:
+	.string "An old stone tablet is set into\n"
+	.string "the wall. It feels cold to touch.\p"
+	.string "It's said a hurt GALARIAN YAMASK\n"
+	.string "is drawn to its curse…$"

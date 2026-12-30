@@ -109,17 +109,19 @@ Rock Smash items (`OW_ROCK_SMASH_ITEMS`): off. Random drops would need a full lo
 
 ## Regional tourists
 
-Travelers who arrive by ship at Slateport or Lilycove. Each trades a regular-form Pokemon for the same species in their region's form, and sells their region's items.
+Decided: three tourists stand by the ferry at Lilycove Harbor (Badge 6). Each changes your own Pokemon into their region's form in place: same IVs, nature, moves, nickname and OT, as often as you like. The items once planned for them come from the NPCs and balls above.
 
-| Tourist | Trades you (regular form in, regional out) | Pokedex entry it unlocks | Also sells |
+| Tourist | Changes (regular form in, regional out) | Pokedex entry it unlocks | Regular form found at |
 | --- | --- | --- | --- |
-| Galar | Meowth, Farfetch'd, Mr. Mime, Corsola, Linoone, Yamask | Perrserker, Sirfetch'd, Mr. Rime, Cursola, Obstagoon, Runerigus | Sweets, apples, pots |
-| Hisui | Qwilfish, Sneasel, Basculin (White-Striped) | Overqwil, Sneasler, Basculegion | Linking Cord, Peat Block, Black Augurite |
-| Paldea | Wooper | Clodsire | Syrupy Apple, teacups, Metal Alloy, armors |
-| Alola (optional) | Alolan forms, for fun | None required | \_\_\_ |
+| Galar (gentleman) | Meowth, Farfetch'd, Mr. Mime, Corsola, Zigzagoon, Linoone, Yamask | Perrserker, Sirfetch'd, Mr. Rime, Cursola, Obstagoon, Runerigus | Route 104, Route 121, Mt. Pyre 2F, Route 132, Routes 118-119, Mt. Pyre 5F |
+| Hisui (expert) | Qwilfish, Sneasel, Basculin (Red- or Blue-Striped to White-Striped) | Overqwil, Sneasler, Basculegion | Route 122, Victory Road B2F |
+| Paldea (student) | Wooper | Clodsire | Route 118 |
+
+Evolution notes:
+- Runerigus: a Galarian Yamask that has taken at least 49 damage evolves when you read the new cursed tablet in the Desert Ruins (entrance room, left of the braille wall).
+- Overqwil: Hisuian Qwilfish learns Barb Barrage at level 28; a Qwilfish changed above that level gets it from the Move Relearner.
+- Sneasler: Razor Claw (held by wild Hakamo-o), by day. Sirfetch'd: three critical hits in one battle (Leek from wild Farfetch'd helps).
 
 **All forms (later feature, with the tourists):** besides the regional forms (Alolan Raichu and so on), add the items for the rare forms the Pokedex does not need: Chipped Pot (Antique Sinistea to Antique Polteageist) and Masterpiece Teacup (Artisan Poltchageist to Masterpiece Sinistcha).
-
-Open: one tourist per region, or one cruise-ship NPC hub? Unlock timing: \_\_\_
 
 Sources: [ORAS trade items](https://pokemondb.net/pokebase/224392/where-are-all-the-trade-evolution-items-located-in-oras) · [ORAS stones](https://pokemondb.net/pokebase/222226) · [ORAS Shiny Stone](https://guidestrats.com/pokemon-oras-shiny-stones/) · [BDSP items](https://pokejungle.net/brilliant-diamond-shining-pearl/evolution-items-guide) · [BDSP Oval Stone](https://rpgsite.net/feature/12004-pokemon-brilliant-diamond-shining-pearl-evolution-stones-locations-who-they-evolve-and-more) · [Legends: Arceus items](https://rankedboost.com/pokemon-legends-arceus/evolution-items/)
