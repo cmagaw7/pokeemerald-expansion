@@ -175,17 +175,22 @@ CatchThemAll_EventScript_TimeRiftAsk::
 CatchThemAll_EventScript_RiftAnswer::
 	goto_if_eq VAR_RESULT, NO, CatchThemAll_EventScript_RiftGone
 	closemessage
+	@ setwildbattle marks the next battle as a single battle; the special then swaps in the rift Pokemon.
+	setwildbattle SPECIES_NIHILEGO, RIFT_LEVEL
 	special CatchThemAll_SetupRiftBattle
 	waitse
 	playse SE_M_TELEPORT
 	dowildbattle
+	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, CatchThemAll_EventScript_RiftCloses
 	goto_if_eq VAR_RESULT, B_OUTCOME_WON, CatchThemAll_EventScript_RiftCloses
 	release
 	end
 
 CatchThemAll_EventScript_RiftCloses::
+	specialvar VAR_0x8004, CatchThemAll_GetRiftKindHere
 	special CatchThemAll_MoveRift
+	removeobject VAR_LAST_TALKED
 	msgbox CatchThemAll_Text_RiftCloses, MSGBOX_DEFAULT
 	release
 	end
