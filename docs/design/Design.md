@@ -221,7 +221,7 @@ All 457 evolved species, grouped by their easiest evolution method (PokeAPI data
 
 **Decided:** every item evolution is used from the bag, like a stone. Held-item trade evolutions (Metal Coat on Onix, Dragon Scale on Seadra) use I\_USE\_EVO\_HELD\_ITEMS\_FROM\_BAG; the expansion's species data already lists an item-use evolution next to each trade one. Classic trade evolutions (Kadabra, Machoke, Graveler, Haunter, Boldore, Gurdurr, Phantump, Pumpkaboo) use the Linking Cord, which the expansion already supports; it only needs a source in Hoenn. Level-based replacements were considered and rejected: they would mean editing expansion species data, while the Linking Cord needs no code.
 
-**Trade NPC (scoped down, on hold):** only Karrablast and Shelmet still need it, because they evolve only when traded for each other and no item covers them. The NPC swaps them and hands back your exact Pokemon evolved: same IVs, moves and nickname. Implementation idea: the script picks a party member and runs its trade evolution in place, with no real swap. On hold until Karrablast and Shelmet are placed in the game.
+**Trade NPC (decided, built):** only Karrablast and Shelmet need it, because they evolve only when traded for each other and no item covers them. A bug catcher in the Route 111 rest house (next to where both spawn, Badge 3) evolves every Karrablast and Shelmet in your party once you have at least one of each: your exact Pokemon, with the normal evolution scene, no real swap. Built as a new script trigger, `EVO_TRIGGER_SHELL_SWAP`, added to both species next to the trade evolution.
 
 **Backup:** self-trading over mGBA link.
 
@@ -259,12 +259,12 @@ Every NPC, item source, event or line of dialogue the hack adds. Add a row whene
 
 | Content | Why | Status |
 | --- | --- | --- |
-| Trade NPC | Karrablast and Shelmet only (every other trade evolution uses an item from the bag) | On hold until Karrablast and Shelmet are placed |
+| Trade NPC | Karrablast and Shelmet only (every other trade evolution uses an item from the bag) | Done (feature/trades-and-tourists-CM): Route 111 rest house bug catcher |
 | Starter choices | Birch's bag offers Emolga, Eevee and Pikachu instead of Treecko, Torchic and Mudkip | Done (feature/starter-choices-CM) |
 | Linking Cord source | Classic trade evolutions without trading; single use. One item ball in Fiery Path (behind the Strength boulders, near TM Toxic) | Done (feature/item-sources-CM) |
 | Egg incubator source | How the player gets the key item: \_\_\_ | Open |
 | Legendary and mythical encounters | Most of the 94 have no Hoenn encounter; each needs a spot, event or story hook | To design per legendary |
-| Regional-form sources | 10 Pokedex entries evolve only from a regional form: Perrserker, Sirfetch'd, Mr. Rime, Cursola, Obstagoon, Runerigus (Galarian), Overqwil, Sneasler, Basculegion (Hisuian / White-Striped), Clodsire (Paldean). Plan: regional tourists trade the regional form for a regular one (Item and form sources tab) | Open |
+| Regional-form sources | 10 Pokedex entries evolve only from a regional form: Perrserker, Sirfetch'd, Mr. Rime, Cursola, Obstagoon, Runerigus (Galarian), Overqwil, Sneasler, Basculegion (Hisuian / White-Striped), Clodsire (Paldean). Decided: three tourists at Lilycove Harbor change your own Pokemon into the regional form in place (Item and form sources tab) | Done (feature/trades-and-tourists-CM) |
 | Script-trigger evolutions | Kubfu (scroll towers) and similar need a trigger object placed on a map | Open |
 | Item sources | Evolution items missing in vanilla Hoenn: 39 missing, with a proposed Hoenn spot for each in the Item and form sources tab | Done (feature/item-sources-CM) |
 | Evolution stones at Lilycove | The 3F vitamin clerk of the Lilycove Department Store also sells Fire, Water, Leaf, Thunder, Moon, Sun, Ice, Shiny, Dusk and Dawn Stones (Badge 6) | Done (feature/item-sources-CM) |
@@ -280,6 +280,9 @@ Every NPC, item source, event or line of dialogue the hack adds. Add a row whene
 | Early stone balls | Six new item balls give one early stone each (Water, Leaf, Sun, Dawn, Shiny, Dusk); see Item and form sources | Done (feature/item-sources-CM) |
 | Starter forms | Birch's bag gives Starter Emolga (new species: Speed 110, Transistor), Starter Eevee and Starter Pikachu; all shiny with perfect IVs, Emolga Timid | Done (feature/starter-boost-CM) |
 | National Dex from the start | The Pokedex lists all 1,025 species in National order from the beginning; older saves switch on load | Done (feature/hgss-pokedex-CM) |
+| Route 111 bug trader | New bug catcher in the Route 111 rest house evolves Karrablast and Shelmet when you bring one of each | In progress (feature/trades-and-tourists-CM) |
+| Regional tourists | Three new tourists at Lilycove Harbor (Galar gentleman, Hisui expert, Paldea student) change your own Pokemon into its regional form, as often as you like | In progress (feature/trades-and-tourists-CM) |
+| Desert Ruins cursed tablet | New tablet on the Desert Ruins entrance wall evolves a Galarian Yamask that has taken 49+ damage into Runerigus | In progress (feature/trades-and-tourists-CM) |
 | Starter follower | Only the starter follows the player in the overworld (HGSS-style followers, `OW_FOLLOWERS_ENABLED`), whenever it is in the party and not fainted, even if it is not the lead. Shiny like the starter. Species kept in VAR_STARTER_FOLLOWER_SPECIES (was VAR_UNUSED_0x404E); older saves fill it on load | Done (feature/starter-follower-CM) |
 | Exp Share on at new game | Party-wide exp from the first battle; Mr. Stone's Exp. Share turns it off and on | Done (feature/exp-share-default-on-CM) |
 | Upside-down trick for Malamar | Not needed: the expansion already evolves Inkay at level 30, no flip. Optional joke item that flips the screen | Optional |
@@ -407,7 +410,7 @@ Each milestone is one feature branch.
 7a. Exp Share on from the start (feature/exp-share-default-on-CM)
 8. Egg incubator, optional (feature/egg-incubator-CM)
 9. Item sources: every evolution item obtainable, Linking Cord included, and the four evolution stones sold in a shop; locations still to decide, starting from the Item and form sources tab (feature/item-sources-CM)
-10. Trade NPC, Karrablast and Shelmet only; on hold until both are placed (feature/trade-npc-CM)
+10. Trade NPC (Karrablast and Shelmet) and regional tourists, in one branch (feature/trades-and-tourists-CM)
 11. Legendaries and mythicals, plus the 31 paradox Pokemon and Ultra Beasts, and possibly the new spawn method (feature/legendaries-CM); checker now reports 1,025 / 1,025
 12. Revisit wild spawns: add more second and third stages on later routes as stronger encounters (feature/wild-evolved-stages-CM)
 13. Pokedex app outside the game (feature/pokedex-app-CM), see Pokedex app; moved ahead of 8 to 12 because it helps testing

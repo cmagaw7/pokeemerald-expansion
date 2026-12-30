@@ -505,6 +505,28 @@ def collect_script_sources(repo_root: Path, hoenn_maps: dict[str, Path], include
     return sources
 
 
+REGIONAL_TOURIST_PATTERN: re.Pattern[str] = re.compile(r"\{\s*(TOURIST_\w+),\s*(SPECIES_\w+),\s*(SPECIES_\w+)\s*\}")
+
+
+def add_regional_tourist_changes(repo_root: Path, species_by_constant: dict[str, SpeciesInfo], aliases: dict[str, str]) -> int:
+    """Add the Lilycove Harbor tourists' form changes as extra evolutions; return how many were added.
+
+    Example: the Galar tourist turns the player's own Meowth into Galarian Meowth, so
+    SPECIES_MEOWTH gains a "REGIONAL_TOURIST" evolution to SPECIES_MEOWTH_GALAR.
+    """
+    trades_path: Path = repo_root / "src" / "catch_them_all_trades.c"
+    if not trades_path.exists():
+        return 0
+    added: int = 0
+    for tourist, from_species, to_species in REGIONAL_TOURIST_PATTERN.findall(trades_path.read_text()):
+        source: SpeciesInfo | None = species_by_constant.get(canonical_species(from_species, aliases))
+        if source is None:
+            continue
+        source.evolutions.append(Evolution(method="REGIONAL_TOURIST", parameter=tourist, target_species=canonical_species(to_species, aliases)))
+        added += 1
+    return added
+
+
 def load_hoenn_locations(hoenn_maps: dict[str, Path]) -> set[str]:
     """MAP_* ids and MAPSEC_* sections of Hoenn maps, for location evolutions.
 
@@ -791,6 +813,7 @@ def main() -> int:
             continue  # one save gets one starter
         seed_sources.setdefault(canonical_species(species_constant, aliases), record)
 
+    add_regional_tourist_changes(repo_root, species_by_constant, aliases)
     result: FixedPointResult = run_fixed_point(
         species_by_constant, seed_sources, supply, key_items, used_triggers, load_hoenn_locations(hoenn_maps),
         arguments.allow_trade_evolutions,

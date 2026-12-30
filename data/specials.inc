@@ -638,3 +638,5 @@ gSpecials::
 	def_special CheckAddCoins
 	def_special CountDiscoveredEvolutionItems
 	def_special OpenDiscoveredEvolutionItemShop
+	def_special CatchThemAll_ChangeToRegionalForm
+	def_special CatchThemAll_CheckShellSwapPair
