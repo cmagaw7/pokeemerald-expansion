@@ -1251,46 +1251,46 @@
 #define FLAG_RECEIVED_POIPOLE                                       0x4AD // Catch Them All
 #define FLAG_RECEIVED_EVENT_TICKETS                                 0x4AE // Catch Them All
 #define FLAG_ENTERED_ULTRA_WORMHOLE                                 0x4AF // Catch Them All: set after the first Ultra Wormhole battle (Poipole gift)
-#define FLAG_UNUSED_0x4B0                                           0x4B0 // Unused Flag
-#define FLAG_UNUSED_0x4B1                                           0x4B1 // Unused Flag
-#define FLAG_UNUSED_0x4B2                                           0x4B2 // Unused Flag
-#define FLAG_UNUSED_0x4B3                                           0x4B3 // Unused Flag
-#define FLAG_UNUSED_0x4B4                                           0x4B4 // Unused Flag
-#define FLAG_UNUSED_0x4B5                                           0x4B5 // Unused Flag
-#define FLAG_UNUSED_0x4B6                                           0x4B6 // Unused Flag
-#define FLAG_UNUSED_0x4B7                                           0x4B7 // Unused Flag
-#define FLAG_UNUSED_0x4B8                                           0x4B8 // Unused Flag
-#define FLAG_UNUSED_0x4B9                                           0x4B9 // Unused Flag
-#define FLAG_UNUSED_0x4BA                                           0x4BA // Unused Flag
-#define FLAG_UNUSED_0x4BB                                           0x4BB // Unused Flag
-#define FLAG_UNUSED_0x4BC                                           0x4BC // Unused Flag
-#define FLAG_UNUSED_0x4BD                                           0x4BD // Unused Flag
-#define FLAG_UNUSED_0x4BE                                           0x4BE // Unused Flag
-#define FLAG_UNUSED_0x4BF                                           0x4BF // Unused Flag
-#define FLAG_UNUSED_0x4C0                                           0x4C0 // Unused Flag
-#define FLAG_UNUSED_0x4C1                                           0x4C1 // Unused Flag
-#define FLAG_UNUSED_0x4C2                                           0x4C2 // Unused Flag
-#define FLAG_UNUSED_0x4C3                                           0x4C3 // Unused Flag
-#define FLAG_UNUSED_0x4C4                                           0x4C4 // Unused Flag
-#define FLAG_UNUSED_0x4C5                                           0x4C5 // Unused Flag
-#define FLAG_UNUSED_0x4C6                                           0x4C6 // Unused Flag
-#define FLAG_UNUSED_0x4C7                                           0x4C7 // Unused Flag
-#define FLAG_UNUSED_0x4C8                                           0x4C8 // Unused Flag
-#define FLAG_UNUSED_0x4C9                                           0x4C9 // Unused Flag
-#define FLAG_UNUSED_0x4CA                                           0x4CA // Unused Flag
-#define FLAG_UNUSED_0x4CB                                           0x4CB // Unused Flag
-#define FLAG_UNUSED_0x4CC                                           0x4CC // Unused Flag
-#define FLAG_UNUSED_0x4CD                                           0x4CD // Unused Flag
-#define FLAG_UNUSED_0x4CE                                           0x4CE // Unused Flag
-#define FLAG_UNUSED_0x4CF                                           0x4CF // Unused Flag
-#define FLAG_UNUSED_0x4D0                                           0x4D0 // Unused Flag
-#define FLAG_UNUSED_0x4D1                                           0x4D1 // Unused Flag
-#define FLAG_UNUSED_0x4D2                                           0x4D2 // Unused Flag
-#define FLAG_UNUSED_0x4D3                                           0x4D3 // Unused Flag
-#define FLAG_UNUSED_0x4D4                                           0x4D4 // Unused Flag
-#define FLAG_UNUSED_0x4D5                                           0x4D5 // Unused Flag
-#define FLAG_UNUSED_0x4D6                                           0x4D6 // Unused Flag
-#define FLAG_UNUSED_0x4D7                                           0x4D7 // Unused Flag
+#define FLAG_LEGENDS_PHASE_2                                        0x4B0 // Catch Them All: set at the Hall of Fame once all 8 first gym rematches are won
+#define FLAG_RECEIVED_COSMOG_1                                      0x4B1 // Catch Them All: first Cosmog from the Ultra Wormhole
+#define FLAG_RECEIVED_COSMOG_2                                      0x4B2 // Catch Them All: second Cosmog from the Ultra Wormhole
+#define FLAG_RECEIVED_KUBFU                                         0x4B3 // Catch Them All: two Kubfu from the Dewford black belt
+#define FLAG_HIDE_LEGEND_MEWTWO                                     0x4B4 // Catch Them All: hides the phase 2 Mewtwo encounter
+#define FLAG_HIDE_LEGEND_DIALGA                                     0x4B5 // Catch Them All: hides the phase 2 Dialga encounter
+#define FLAG_HIDE_LEGEND_PALKIA                                     0x4B6 // Catch Them All: hides the phase 2 Palkia encounter
+#define FLAG_HIDE_LEGEND_GIRATINA                                   0x4B7 // Catch Them All: hides the phase 2 Giratina encounter
+#define FLAG_HIDE_LEGEND_HEATRAN                                    0x4B8 // Catch Them All: hides the phase 2 Heatran encounter
+#define FLAG_HIDE_LEGEND_REGIGIGAS                                  0x4B9 // Catch Them All: hides the phase 2 Regigigas encounter
+#define FLAG_HIDE_LEGEND_REGIELEKI                                  0x4BA // Catch Them All: hides the phase 2 Regieleki encounter
+#define FLAG_HIDE_LEGEND_REGIDRAGO                                  0x4BB // Catch Them All: hides the phase 2 Regidrago encounter
+#define FLAG_HIDE_LEGEND_KYUREM                                     0x4BC // Catch Them All: hides the phase 2 Kyurem encounter
+#define FLAG_HIDE_LEGEND_RESHIRAM                                   0x4BD // Catch Them All: hides the phase 2 Reshiram encounter
+#define FLAG_HIDE_LEGEND_ZEKROM                                     0x4BE // Catch Them All: hides the phase 2 Zekrom encounter
+#define FLAG_HIDE_LEGEND_COBALION                                   0x4BF // Catch Them All: hides the phase 2 Cobalion encounter
+#define FLAG_HIDE_LEGEND_TERRAKION                                  0x4C0 // Catch Them All: hides the phase 2 Terrakion encounter
+#define FLAG_HIDE_LEGEND_VIRIZION                                   0x4C1 // Catch Them All: hides the phase 2 Virizion encounter
+#define FLAG_HIDE_LEGEND_XERNEAS                                    0x4C2 // Catch Them All: hides the phase 2 Xerneas encounter
+#define FLAG_HIDE_LEGEND_YVELTAL                                    0x4C3 // Catch Them All: hides the phase 2 Yveltal encounter
+#define FLAG_HIDE_LEGEND_ZYGARDE                                    0x4C4 // Catch Them All: hides the phase 2 Zygarde encounter
+#define FLAG_HIDE_LEGEND_TAPU_KOKO                                  0x4C5 // Catch Them All: hides the phase 2 Tapu Koko encounter
+#define FLAG_HIDE_LEGEND_TAPU_LELE                                  0x4C6 // Catch Them All: hides the phase 2 Tapu Lele encounter
+#define FLAG_HIDE_LEGEND_TAPU_BULU                                  0x4C7 // Catch Them All: hides the phase 2 Tapu Bulu encounter
+#define FLAG_HIDE_LEGEND_TAPU_FINI                                  0x4C8 // Catch Them All: hides the phase 2 Tapu Fini encounter
+#define FLAG_HIDE_LEGEND_TING_LU                                    0x4C9 // Catch Them All: hides the phase 2 Ting Lu encounter
+#define FLAG_HIDE_LEGEND_WO_CHIEN                                   0x4CA // Catch Them All: hides the phase 2 Wo Chien encounter
+#define FLAG_HIDE_LEGEND_CHI_YU                                     0x4CB // Catch Them All: hides the phase 2 Chi Yu encounter
+#define FLAG_HIDE_LEGEND_CHIEN_PAO                                  0x4CC // Catch Them All: hides the phase 2 Chien Pao encounter
+#define FLAG_HIDE_LEGEND_ZACIAN                                     0x4CD // Catch Them All: hides the phase 2 Zacian encounter
+#define FLAG_HIDE_LEGEND_ZAMAZENTA                                  0x4CE // Catch Them All: hides the phase 2 Zamazenta encounter
+#define FLAG_HIDE_LEGEND_ETERNATUS                                  0x4CF // Catch Them All: hides the phase 2 Eternatus encounter
+#define FLAG_HIDE_LEGEND_CALYREX                                    0x4D0 // Catch Them All: hides the phase 2 Calyrex encounter
+#define FLAG_HIDE_LEGEND_GLASTRIER                                  0x4D1 // Catch Them All: hides the phase 2 Glastrier encounter
+#define FLAG_HIDE_LEGEND_SPECTRIER                                  0x4D2 // Catch Them All: hides the phase 2 Spectrier encounter
+#define FLAG_HIDE_LEGEND_OKIDOGI                                    0x4D3 // Catch Them All: hides the phase 2 Okidogi encounter
+#define FLAG_HIDE_LEGEND_MUNKIDORI                                  0x4D4 // Catch Them All: hides the phase 2 Munkidori encounter
+#define FLAG_HIDE_LEGEND_FEZANDIPITI                                0x4D5 // Catch Them All: hides the phase 2 Fezandipiti encounter
+#define FLAG_HIDE_LEGEND_OGERPON                                    0x4D6 // Catch Them All: hides the phase 2 Ogerpon encounter
+#define FLAG_HIDE_LEGEND_LANDORUS                                   0x4D7 // Catch Them All: hides the phase 2 Landorus encounter
 #define FLAG_UNUSED_0x4D8                                           0x4D8 // Unused Flag
 #define FLAG_UNUSED_0x4D9                                           0x4D9 // Unused Flag
 #define FLAG_UNUSED_0x4DA                                           0x4DA // Unused Flag

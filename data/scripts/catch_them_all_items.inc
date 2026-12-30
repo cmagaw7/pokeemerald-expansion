@@ -69,9 +69,6 @@ CatchThemAll_EventScript_RoamerWaveNews::
 CatchThemAll_Text_RoamerNewsIntro:
 	.string "The POKéNAV picked up a news flash!$"
 
-CatchThemAll_Text_AndThereIsMore:
-	.string "…And another news flash just came in!$"
-
 @ Catch Them All: the Pokemon Center 2F deliveryman hands over each waiting mythical gift (and the Shiny Charm).
 CatchThemAll_EventScript_DeliverGift::
 	lock
@@ -177,7 +174,8 @@ CatchThemAll_EventScript_RiftAnswer::
 	closemessage
 	@ setwildbattle marks the next battle as a single battle; the special then swaps in the rift Pokemon.
 	setwildbattle SPECIES_NIHILEGO, RIFT_LEVEL
-	special CatchThemAll_SetupRiftBattle
+	specialvar VAR_RESULT, CatchThemAll_SetupRiftBattle
+	goto_if_eq VAR_RESULT, FALSE, CatchThemAll_EventScript_WormholeGift
 	waitse
 	playse SE_M_TELEPORT
 	dowildbattle
@@ -215,3 +213,47 @@ CatchThemAll_Text_RiftCloses:
 	.string "The rift closed…\p"
 	.string "Another one must have opened\n"
 	.string "somewhere else in HOENN.$"
+
+CatchThemAll_EventScript_WormholeGift::
+	goto_if_eq VAR_0x8005, MON_CANT_GIVE, CatchThemAll_EventScript_WormholeGiftNoRoom
+	playfanfare MUS_OBTAIN_ITEM
+	message CatchThemAll_Text_CosmogCameOut
+	waitmessage
+	waitfanfare
+	call_if_eq VAR_0x8005, MON_GIVEN_TO_PC, CatchThemAll_EventScript_DeliveredToPC
+	goto CatchThemAll_EventScript_RiftCloses
+
+CatchThemAll_EventScript_WormholeGiftNoRoom::
+	msgbox CatchThemAll_Text_CosmogNoRoom, MSGBOX_DEFAULT
+	release
+	end
+
+CatchThemAll_Text_CosmogCameOut:
+	.string "Two tiny POKéMON floated out of\n"
+	.string "the wormhole. {PLAYER} got COSMOG!$"
+
+CatchThemAll_Text_CosmogNoRoom:
+	.string "Something small is waiting inside,\n"
+	.string "but your party and PC are full.$"
+
+@ Catch Them All: a phase 2 legendary standing on the map (see sStaticLegends in src/catch_them_all_legends.c).
+CatchThemAll_EventScript_StaticLegend::
+	lock
+	specialvar VAR_0x8004, CatchThemAll_GetTalkedLegend
+	goto_if_eq VAR_0x8004, SPECIES_NONE, CatchThemAll_EventScript_LegendDone
+	playmoncry VAR_0x8004, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	@ setwildbattle marks the next battle as a single battle; the special then swaps in the legendary.
+	setwildbattle SPECIES_MEWTWO, LEGEND_LEVEL
+	special CatchThemAll_SetupLegendBattle
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	dowildbattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, CatchThemAll_EventScript_LegendDone
+	removeobject VAR_LAST_TALKED
+	special CatchThemAll_RefreshLegends
+CatchThemAll_EventScript_LegendDone::
+	release
+	end

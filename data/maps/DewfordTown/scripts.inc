@@ -789,3 +789,78 @@ DewfordTown_Text_YeahDefinitionOfInRightNow:
 	.string "Yeah, absolutely right!\p"
 	.string "“{STR_VAR_1}” is the\n"
 	.string "definition of “in” right now.$"
+
+@ Catch Them All: in phase 2 this black belt gives two Kubfu and keeps the Scroll of Darkness and the
+@ Scroll of Waters, which evolve Kubfu into Single Strike or Rapid Strike Urshifu.
+DewfordTown_EventScript_KubfuMaster::
+	lock
+	faceplayer
+	goto_if_unset FLAG_LEGENDS_PHASE_2, DewfordTown_EventScript_KubfuMasterNotYet
+	goto_if_set FLAG_RECEIVED_KUBFU, DewfordTown_EventScript_KubfuMasterScrolls
+	msgbox DewfordTown_Text_KubfuMasterGive, MSGBOX_DEFAULT
+	givemon SPECIES_KUBFU, 10
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, DewfordTown_EventScript_KubfuMasterNoRoom
+	givemon SPECIES_KUBFU, 10
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, DewfordTown_EventScript_KubfuMasterNoRoom
+	playfanfare MUS_OBTAIN_ITEM
+	message DewfordTown_Text_ReceivedKubfu
+	waitmessage
+	waitfanfare
+	setflag FLAG_RECEIVED_KUBFU
+DewfordTown_EventScript_KubfuMasterScrolls::
+	msgbox DewfordTown_Text_ReadScrollOfDarkness, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, DewfordTown_EventScript_ScrollOfDarkness
+	msgbox DewfordTown_Text_ReadScrollOfWaters, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, DewfordTown_EventScript_ScrollOfWaters
+	msgbox DewfordTown_Text_KubfuMasterBye, MSGBOX_DEFAULT
+	release
+	end
+
+DewfordTown_EventScript_ScrollOfDarkness::
+	closemessage
+	tryspecialevo EVO_TRIGGER_DARK_SCROLL, TRUE, TRUE
+	release
+	end
+
+DewfordTown_EventScript_ScrollOfWaters::
+	closemessage
+	tryspecialevo EVO_TRIGGER_WATER_SCROLL, TRUE, TRUE
+	release
+	end
+
+DewfordTown_EventScript_KubfuMasterNoRoom::
+	msgbox DewfordTown_Text_KubfuMasterNoRoom, MSGBOX_DEFAULT
+	release
+	end
+
+DewfordTown_EventScript_KubfuMasterNotYet::
+	msgbox DewfordTown_Text_KubfuMasterNotYet, MSGBOX_DEFAULT
+	release
+	end
+
+DewfordTown_Text_KubfuMasterNotYet:
+	.string "I train POKéMON in the old ways of\n"
+	.string "the dojo. Prove you're strong, and\p"
+	.string "beat the LEAGUE again after every\n"
+	.string "GYM LEADER's rematch. Then come back!$"
+
+DewfordTown_Text_KubfuMasterGive:
+	.string "You did it! Raise these two well.\n"
+	.string "Each will follow its own path.$"
+
+DewfordTown_Text_ReceivedKubfu:
+	.string "{PLAYER} received two KUBFU!$"
+
+DewfordTown_Text_ReadScrollOfDarkness:
+	.string "Show your KUBFU the Scroll of\n"
+	.string "Darkness?$"
+
+DewfordTown_Text_ReadScrollOfWaters:
+	.string "Show your KUBFU the Scroll of\n"
+	.string "Waters?$"
+
+DewfordTown_Text_KubfuMasterBye:
+	.string "Come back when your KUBFU is ready.$"
+
+DewfordTown_Text_KubfuMasterNoRoom:
+	.string "Make room for two POKéMON first!$"

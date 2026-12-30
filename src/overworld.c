@@ -890,6 +890,7 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
         TransitionMapMusic();
 
     ApplyCurrentWarp();
+    CatchThemAll_RefreshLegends(); // Catch Them All: phase 2 legendaries show only while uncaught
     LoadCurrentMapData();
     LoadObjEventTemplatesFromHeader();
     TrySetMapSaveWarpStatus();
@@ -942,6 +943,7 @@ static void LoadMapFromWarp(bool32 a1)
     bool8 isOutdoors;
     bool8 isIndoors;
 
+    CatchThemAll_RefreshLegends(); // Catch Them All: phase 2 legendaries show only while uncaught
     LoadCurrentMapData();
     if (!(sObjectEventLoadFlag & SKIP_OBJECT_EVENT_LOAD))
     {
@@ -2152,6 +2154,7 @@ void CB2_ContinueSavedGame(void)
         VarSet(VAR_STARTER_FOLLOWER_SPECIES, GetStarterPokemon(VarGet(VAR_STARTER_MON)));
     CatchThemAll_CheckRoamerWavesOnLoad();
     CatchThemAll_RefreshRifts();
+    CatchThemAll_RefreshLegends();
     CatchThemAll_UpdateOrderedRematch();
     if (gMapHeader.mapLayoutId == LAYOUT_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR)
         InitBattlePyramidMap(TRUE);

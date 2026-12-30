@@ -21,6 +21,8 @@
 #define RIFT_NONE          0
 #define RIFT_ULTRA_WORMHOLE 1
 #define RIFT_TIME          2
+#define ELITE_FOUR_PHASE_2_LEVEL_BOOST 12 // Elite Four and Champion levels on the phase 2 run and later
+#define LEGEND_LEVEL 70 // phase 2 static legendaries and rift finales
 #define RIFT_LEVEL         60
 
 #endif // GUARD_CONSTANTS_CATCH_THEM_ALL_H

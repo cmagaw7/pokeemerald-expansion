@@ -55,10 +55,15 @@ EVENT_MAP_SHIP_FLAGS: dict[str, str] = {
 
 # Catch Them All legendary tables in src/catch_them_all_legends.c and what each gives.
 LEGEND_TABLES: dict[str, tuple[str, str]] = {
-    "sRoamerWaves": ("roamer", "roamer wave after the Champion"),
+    "sRoamerWaves": ("roamer", "roamer wave in phase 2"),
     "sMythicalGifts": ("gift", "Pokemon Center deliveryman"),
     "sUltraBeasts": ("static", "Ultra Wormhole"),
     "sParadoxPokemon": ("static", "time rift"),
+    "sWormholeFinale": ("static", "Ultra Wormhole, after every Ultra Beast"),
+    "sWormholeGifts": ("gift", "Ultra Wormhole, after Necrozma"),
+    "sTimeRiftFinale": ("static", "time rift, after every paradox Pokemon"),
+    "sTimeRiftLast": ("static", "time rift, after Koraidon and Miraidon"),
+    "sStaticLegends": ("static", "phase 2 legendary encounter"),
 }
 
 # Shared scripts that are not Emerald item sources: the debug menu and FireRed-only scripts (*_frlg.inc).
@@ -514,7 +519,7 @@ def collect_legend_table_sources(repo_root: Path) -> dict[str, SourceRecord]:
         return sources
     legends_text: str = legends_path.read_text()
     for table_name, (kind, detail) in LEGEND_TABLES.items():
-        table_match: re.Match[str] | None = re.search(rf"\b{table_name}\b[^=;]*=\s*\{{(.*?)\n\}};", legends_text, re.DOTALL)
+        table_match: re.Match[str] | None = re.search(rf"\b{table_name}\b[^=;]*=\s*\{{(.*?)\}};", legends_text, re.DOTALL)
         if table_match is None:
             continue
         for species_constant in re.findall(r"SPECIES_\w+", table_match.group(1)):

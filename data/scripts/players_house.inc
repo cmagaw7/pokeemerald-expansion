@@ -473,13 +473,6 @@ PlayersHouse_1F_EventScript_GetSSTicketAndSeeLatiTV::
 	copyvar VAR_ROAMER_POKEMON, VAR_RESULT
 	msgbox PlayersHouse_1F_Text_StillUnknownPokemon, MSGBOX_DEFAULT
 	closemessage
-	@ Catch Them All: the first legendary roamer wave starts with the same news report.
-	special CatchThemAll_StartRoamerWaves
-	msgbox CatchThemAll_Text_AndThereIsMore, MSGBOX_DEFAULT
-	message gStringVar4
-	waitmessage
-	waitbuttonpress
-	closemessage
 	setvar VAR_LITTLEROOT_HOUSES_STATE_MAY, 4
 	setvar VAR_LITTLEROOT_HOUSES_STATE_BRENDAN, 4
 	releaseall
