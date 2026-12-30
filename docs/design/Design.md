@@ -411,6 +411,7 @@ Each milestone is one feature branch.
 11. Legendaries and mythicals, plus the 31 paradox Pokemon and Ultra Beasts, and possibly the new spawn method (feature/legendaries-CM); checker now reports 1,025 / 1,025
 12. Revisit wild spawns: add more second and third stages on later routes as stronger encounters (feature/wild-evolved-stages-CM)
 13. Pokedex app outside the game (feature/pokedex-app-CM), see Pokedex app; moved ahead of 8 to 12 because it helps testing
+13a. Difficulty and experience balance, to be decided (feature/difficulty-CM). Found in playtesting (2026-12-30): starter at level 33 before Gym 4, while trainers there are 18 to 26. Causes: vanilla trainer levels, Exp. Share on from the start (Pokemon that battle get full Exp., the rest of the party 50%, as in Gen 6 and later), catch Exp., the friendship 1.2x bonus, and Medium Slow growth. Options: raise trainer and wild levels (harder), a soft level cap (`include/config/caps.h`), or a lower Exp. Share rate for the rest of the party. Leaning toward harder rather than a cap
 14. Final playthrough
 
 Small config changes, any time: reusable TMs (feature/reusable-tms-CM, done), see Battle mechanics config
