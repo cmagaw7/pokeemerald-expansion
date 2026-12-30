@@ -44,6 +44,23 @@ EVENT_TICKET_MAP_PREFIXES: tuple[str, ...] = (
     "SouthernIsland",
 )
 
+# Ship flags that open each event island, as a Hoenn map script sets them (Catch Them All: the Lilycove
+# Harbor sailor gives the tickets). Mystery Gift scripts under data/scripts don't count.
+EVENT_MAP_SHIP_FLAGS: dict[str, str] = {
+    "BirthIsland": "FLAG_ENABLE_SHIP_BIRTH_ISLAND",
+    "FarawayIsland": "FLAG_ENABLE_SHIP_FARAWAY_ISLAND",
+    "NavelRock": "FLAG_ENABLE_SHIP_NAVEL_ROCK",
+    "SouthernIsland": "FLAG_ENABLE_SHIP_SOUTHERN_ISLAND",
+}
+
+# Catch Them All legendary tables in src/catch_them_all_legends.c and what each gives.
+LEGEND_TABLES: dict[str, tuple[str, str]] = {
+    "sRoamerWaves": ("roamer", "roamer wave after the Champion"),
+    "sMythicalGifts": ("gift", "Pokemon Center deliveryman"),
+    "sUltraBeasts": ("static", "Ultra Wormhole"),
+    "sParadoxPokemon": ("static", "time rift"),
+}
+
 # Shared scripts that are not Emerald item sources: the debug menu and FireRed-only scripts (*_frlg.inc).
 EXCLUDED_SHARED_SCRIPT_NAMES: tuple[str, ...] = ("debug.inc",)
 
@@ -475,12 +492,44 @@ def wild_rate_lookup(repo_root: Path, hoenn_maps: dict[str, Path]) -> dict[str, 
     return best
 
 
+def find_ticket_opened_event_maps(hoenn_maps: dict[str, Path]) -> set[str]:
+    """Event island prefixes whose ship flag a non-event Hoenn map script sets (so a ticket is given in game)."""
+    opened_prefixes: set[str] = set()
+    for map_folder in hoenn_maps.values():
+        if map_folder.name.startswith(EVENT_TICKET_MAP_PREFIXES):
+            continue
+        for script_path in list(map_folder.glob("*.inc")) + list(map_folder.glob("*.pory")):
+            script_text: str = script_path.read_text()
+            for prefix, ship_flag in EVENT_MAP_SHIP_FLAGS.items():
+                if re.search(rf"^\s*setflag\s+{ship_flag}\b", script_text, re.MULTILINE):
+                    opened_prefixes.add(prefix)
+    return opened_prefixes
+
+
+def collect_legend_table_sources(repo_root: Path) -> dict[str, SourceRecord]:
+    """Species from the Catch Them All roamer waves, mythical gifts and rift tables."""
+    sources: dict[str, SourceRecord] = {}
+    legends_path: Path = repo_root / "src/catch_them_all_legends.c"
+    if not legends_path.exists():
+        return sources
+    legends_text: str = legends_path.read_text()
+    for table_name, (kind, detail) in LEGEND_TABLES.items():
+        table_match: re.Match[str] | None = re.search(rf"\b{table_name}\b[^=;]*=\s*\{{(.*?)\n\}};", legends_text, re.DOTALL)
+        if table_match is None:
+            continue
+        for species_constant in re.findall(r"SPECIES_\w+", table_match.group(1)):
+            if species_constant not in ("SPECIES_NONE", "SPECIES_EGG"):
+                sources.setdefault(species_constant, SourceRecord(kind=kind, detail=detail))
+    return sources
+
+
 def collect_script_sources(repo_root: Path, hoenn_maps: dict[str, Path], include_event_maps: bool) -> dict[str, SourceRecord]:
     """Find gift, egg and static encounter species in Hoenn map scripts."""
     sources: dict[str, SourceRecord] = {}
+    opened_event_maps: set[str] = find_ticket_opened_event_maps(hoenn_maps)
     for map_id, map_folder in hoenn_maps.items():
         is_event_map: bool = map_folder.name.startswith(EVENT_TICKET_MAP_PREFIXES)
-        if is_event_map and not include_event_maps:
+        if is_event_map and not include_event_maps and not map_folder.name.startswith(tuple(opened_event_maps)):
             continue
         for script_path in list(map_folder.glob("*.inc")) + list(map_folder.glob("*.pory")):
             for command, species_constant in SCRIPT_SPECIES_PATTERN.findall(script_path.read_text()):
@@ -488,8 +537,12 @@ def collect_script_sources(repo_root: Path, hoenn_maps: dict[str, Path], include
                 sources.setdefault(species_constant, SourceRecord(kind=kind, detail=f"{command} in {map_folder.name}"))
     for species_constant, trade_id in collect_hoenn_trades(repo_root, hoenn_maps).items():
         sources.setdefault(species_constant, SourceRecord(kind="in-game trade", detail=trade_id))
-    for species_constant in re.findall(r"TryAddRoamer\((SPECIES_\w+)", (repo_root / "src/roamer.c").read_text()):
-        sources.setdefault(species_constant, SourceRecord(kind="roamer", detail="src/roamer.c"))
+    # The Lati roamer is one of two by the player's choice; the other is on Southern Island, so count only one here.
+    lati_roamers: list[str] = re.findall(r"TryAddRoamer\((SPECIES_\w+)", (repo_root / "src/roamer.c").read_text())
+    if lati_roamers:
+        sources.setdefault(lati_roamers[0], SourceRecord(kind="roamer", detail="src/roamer.c (Latias or Latios)"))
+    for species_constant, record in collect_legend_table_sources(repo_root).items():
+        sources.setdefault(species_constant, record)
     # Starter choice: the Emerald side of each "IS_FRLG ? kanto : hoenn" define.
     starter_text: str = (repo_root / "src/starter_choose.c").read_text()
     for species_constant in re.findall(r"IS_FRLG \? SPECIES_\w+\s*:\s*(SPECIES_\w+)", starter_text):
