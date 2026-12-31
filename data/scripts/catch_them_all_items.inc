@@ -257,3 +257,203 @@ CatchThemAll_EventScript_StaticLegend::
 CatchThemAll_EventScript_LegendDone::
 	release
 	end
+
+@ ---------------------------------------------------------------------------------------------
+@ Egg Incubator (feature/egg-incubator-CM): a key item that keeps up to 3 Eggs outside the party.
+@ The Day-Care Man gives it with your first Egg, and puts new Eggs in it while your party is full.
+
+CatchThemAll_EventScript_GiveEggIncubator::
+	msgbox CatchThemAll_Text_DaycareManIncubator, MSGBOX_DEFAULT
+	giveitem ITEM_EGG_INCUBATOR
+	setflag FLAG_RECEIVED_EGG_INCUBATOR
+	msgbox CatchThemAll_Text_DaycareManIncubatorHowTo, MSGBOX_DEFAULT
+	release
+	end
+
+CatchThemAll_EventScript_DaycareEggToIncubator::
+	specialvar VAR_RESULT, CatchThemAll_IncubatorEggCount
+	goto_if_eq VAR_RESULT, EGG_INCUBATOR_SLOTS, Route117_EventScript_DaycareNoRoomForEgg
+	msgbox CatchThemAll_Text_DaycareManUseIncubator, MSGBOX_DEFAULT
+	message Route117_Text_ReceivedEgg
+	playfanfare MUS_LEVEL_UP
+	waitfanfare
+	waitbuttonpress
+	special CatchThemAll_GiveDaycareEggToIncubator
+	msgbox CatchThemAll_Text_EggWentIntoIncubator, MSGBOX_DEFAULT
+	release
+	end
+
+CatchThemAll_EventScript_IncubatorHatchSentToPC::
+	msgbox CatchThemAll_Text_IncubatorHatchSentToPC, MSGBOX_DEFAULT
+	return
+
+CatchThemAll_EventScript_EggIncubator::
+	lockall
+	special CatchThemAll_BufferIncubatorSlots
+	msgbox CatchThemAll_Text_IncubatorStatus, MSGBOX_DEFAULT
+	message CatchThemAll_Text_IncubatorWhatToDo
+	waitmessage
+	dynmultipush CatchThemAll_Text_PutEggIn, 0
+	dynmultipush CatchThemAll_Text_TakeEggOut, 1
+	dynmultipush gText_Cancel2, 2
+	dynmultistack 0, 0, FALSE, 3, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	closemessage
+	goto_if_eq VAR_RESULT, 0, CatchThemAll_EventScript_IncubatorPutIn
+	goto_if_eq VAR_RESULT, 1, CatchThemAll_EventScript_IncubatorTakeOut
+	releaseall
+	end
+
+CatchThemAll_EventScript_IncubatorPutIn::
+	specialvar VAR_RESULT, CatchThemAll_IncubatorEggCount
+	goto_if_eq VAR_RESULT, EGG_INCUBATOR_SLOTS, CatchThemAll_EventScript_IncubatorFull
+	specialvar VAR_RESULT, CatchThemAll_PartyEggCount
+	goto_if_eq VAR_RESULT, 0, CatchThemAll_EventScript_IncubatorNoPartyEgg
+	msgbox CatchThemAll_Text_ChooseEggToPutIn, MSGBOX_DEFAULT
+	special ChoosePartyMon
+	goto_if_ge VAR_0x8004, PARTY_SIZE, CatchThemAll_EventScript_IncubatorDone
+	specialvar VAR_RESULT, CatchThemAll_IsChosenMonEgg
+	goto_if_eq VAR_RESULT, FALSE, CatchThemAll_EventScript_IncubatorNotAnEgg
+	special CatchThemAll_PutEggInIncubator
+	playse SE_PC_LOGIN
+	msgbox CatchThemAll_Text_PutEggInDone, MSGBOX_DEFAULT
+	releaseall
+	end
+
+CatchThemAll_EventScript_IncubatorTakeOut::
+	specialvar VAR_RESULT, CatchThemAll_IncubatorEggCount
+	goto_if_eq VAR_RESULT, 0, CatchThemAll_EventScript_IncubatorEmpty
+	specialvar VAR_RESULT, CalculatePlayerPartyCount
+	goto_if_eq VAR_RESULT, PARTY_SIZE, CatchThemAll_EventScript_IncubatorPartyFull
+	special CatchThemAll_BufferIncubatorSlots
+	message CatchThemAll_Text_WhichEgg
+	waitmessage
+	dynmultipush CatchThemAll_Text_Slot1, 0
+	dynmultipush CatchThemAll_Text_Slot2, 1
+	dynmultipush CatchThemAll_Text_Slot3, 2
+	dynmultipush gText_Cancel2, 3
+	dynmultistack 0, 0, FALSE, 4, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	closemessage
+	goto_if_ge VAR_RESULT, EGG_INCUBATOR_SLOTS, CatchThemAll_EventScript_IncubatorDone
+	copyvar VAR_0x8005, VAR_RESULT
+	specialvar VAR_RESULT, CatchThemAll_TakeEggFromIncubator
+	goto_if_eq VAR_RESULT, FALSE, CatchThemAll_EventScript_IncubatorSlotEmpty
+	playse SE_PC_LOGIN
+	msgbox CatchThemAll_Text_TakeEggOutDone, MSGBOX_DEFAULT
+	releaseall
+	end
+
+CatchThemAll_EventScript_IncubatorFull::
+	msgbox CatchThemAll_Text_IncubatorFull, MSGBOX_DEFAULT
+	releaseall
+	end
+
+CatchThemAll_EventScript_IncubatorNoPartyEgg::
+	msgbox CatchThemAll_Text_NoPartyEgg, MSGBOX_DEFAULT
+	releaseall
+	end
+
+CatchThemAll_EventScript_IncubatorNotAnEgg::
+	msgbox CatchThemAll_Text_NotAnEgg, MSGBOX_DEFAULT
+	releaseall
+	end
+
+CatchThemAll_EventScript_IncubatorEmpty::
+	msgbox CatchThemAll_Text_IncubatorEmpty, MSGBOX_DEFAULT
+	releaseall
+	end
+
+CatchThemAll_EventScript_IncubatorPartyFull::
+	msgbox CatchThemAll_Text_IncubatorPartyFull, MSGBOX_DEFAULT
+	releaseall
+	end
+
+CatchThemAll_EventScript_IncubatorSlotEmpty::
+	msgbox CatchThemAll_Text_SlotEmpty, MSGBOX_DEFAULT
+	releaseall
+	end
+
+CatchThemAll_EventScript_IncubatorDone::
+	releaseall
+	end
+
+CatchThemAll_Text_DaycareManIncubator:
+	.string "Oh, and take this along, too.\p"
+	.string "It's an EGG INCUBATOR. It keeps up\n"
+	.string "to three EGGS warm for you.$"
+
+CatchThemAll_Text_DaycareManIncubatorHowTo:
+	.string "Use it from your BAG to put EGGS in\n"
+	.string "or take them out.\p"
+	.string "They hatch as you walk, same as\n"
+	.string "EGGS in your party.\p"
+	.string "And if your party's full, I'll put\n"
+	.string "new EGGS straight in there.$"
+
+CatchThemAll_Text_DaycareManUseIncubator:
+	.string "Your party's full, but there's room\n"
+	.string "in your EGG INCUBATOR.$"
+
+CatchThemAll_Text_EggWentIntoIncubator:
+	.string "The EGG went into the\n"
+	.string "EGG INCUBATOR.$"
+
+CatchThemAll_Text_IncubatorHatchSentToPC:
+	.string "Your party was full, so\n"
+	.string "{STR_VAR_1} was sent to the PC.$"
+
+CatchThemAll_Text_IncubatorStatus:
+	.string "EGG INCUBATOR\n"
+	.string "1: {STR_VAR_1}\p"
+	.string "2: {STR_VAR_2}\n"
+	.string "3: {STR_VAR_3}$"
+
+CatchThemAll_Text_IncubatorWhatToDo:
+	.string "What would you like to do?$"
+
+CatchThemAll_Text_PutEggIn:
+	.string "Put an EGG in$"
+
+CatchThemAll_Text_TakeEggOut:
+	.string "Take an EGG out$"
+
+CatchThemAll_Text_ChooseEggToPutIn:
+	.string "Choose an EGG to put in.$"
+
+CatchThemAll_Text_PutEggInDone:
+	.string "The EGG went into the\n"
+	.string "EGG INCUBATOR.$"
+
+CatchThemAll_Text_WhichEgg:
+	.string "Which EGG?$"
+
+CatchThemAll_Text_Slot1:
+	.string "1: {STR_VAR_1}$"
+
+CatchThemAll_Text_Slot2:
+	.string "2: {STR_VAR_2}$"
+
+CatchThemAll_Text_Slot3:
+	.string "3: {STR_VAR_3}$"
+
+CatchThemAll_Text_TakeEggOutDone:
+	.string "The EGG joined your party.$"
+
+CatchThemAll_Text_IncubatorFull:
+	.string "The EGG INCUBATOR is full.$"
+
+CatchThemAll_Text_NoPartyEgg:
+	.string "There's no EGG in your party.$"
+
+CatchThemAll_Text_NotAnEgg:
+	.string "Only EGGS fit in the\n"
+	.string "EGG INCUBATOR.$"
+
+CatchThemAll_Text_IncubatorEmpty:
+	.string "The EGG INCUBATOR is empty.$"
+
+CatchThemAll_Text_IncubatorPartyFull:
+	.string "Your party is full. Make room\n"
+	.string "first.$"
+
+CatchThemAll_Text_SlotEmpty:
+	.string "That slot is empty.$"

@@ -14192,6 +14192,22 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_PokemonBoxLink,
     },
 
+    [ITEM_EGG_INCUBATOR] =
+    {
+        .name = ITEM_NAME("Egg Incubator"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "Keeps up to 3 Eggs\n"
+            "warm outside your\n"
+            "party until they hatch."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_FIELD,
+        .fieldUseFunc = ItemUseOutOfBattle_EggIncubator,
+        .iconPic = gItemIcon_LuckyEgg,
+        .iconPalette = gItemIconPalette_LuckyEgg,
+    },
+
     [ITEM_COIN_CASE] =
     {
         .name = ITEM_NAME("Coin Case"),

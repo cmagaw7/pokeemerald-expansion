@@ -217,7 +217,7 @@ Birch's bag on Route 101 offers **Emolga, Eevee and Pikachu** (left, middle, rig
 
 **Hatching.** An egg in the party loses one cycle every 128 steps (Gen 8+ setting, already the default); it hatches at zero. Steps to hatch = egg cycles x 128. Example: a Litten egg has 15 cycles, so 1,920 steps. A party Pokemon with Flame Body or Magma Armor removes 2 cycles per 128 steps, halving that.
 
-**Egg incubator (proposed, optional).** A key item that holds several eggs outside the party so hatching does not cost party slots. Not built into the expansion. Design sketch: store up to N eggs in new save data; the existing hatch step counter also ticks those eggs; a hatched Pokemon goes to the party if there is room, otherwise the PC. N = \_\_\_
+**Egg incubator (decided 2026-12-31, feature/egg-incubator-CM).** A key item (Egg Incubator) that holds 3 Eggs outside the party, so hatching does not cost party slots. The Day-Care Man on Route 117 gives it right after your first Egg from him. Use it from the bag (or Select) to put a party Egg in or take one out; each slot shows the summary screen's hatch hint. When your party is full, the Day-Care Man puts a new Egg straight into a free slot. Incubator Eggs hatch at the same pace as party Eggs (one cycle per 128 steps; a Flame Body or Magma Armor Pokemon in the party doubles it for both). A ready Egg plays the normal hatch scene and joins the party; if the party is full it goes to the PC after the scene (with a message), and if the PC is full too it waits, ready, in the incubator. Save data: 3 BoxPokemon (240 bytes) in SaveBlock3, which goes from 4 to 244 bytes; existing saves need a new game. Code: `src/catch_them_all_incubator.c`, scripts in `data/scripts/catch_them_all_items.inc`, tests in `test/catch_them_all_incubator.c`.
 
 ### Evolutions and trading
 
@@ -279,7 +279,7 @@ Every NPC, item source, event or line of dialogue the hack adds. Add a row whene
 | Trade NPC | Karrablast and Shelmet only (every other trade evolution uses an item from the bag) | Done (feature/trades-and-tourists-CM): Route 111 rest house bug catcher |
 | Starter choices | Birch's bag offers Emolga, Eevee and Pikachu instead of Treecko, Torchic and Mudkip | Done (feature/starter-choices-CM) |
 | Linking Cord source | Classic trade evolutions without trading; single use. One item ball in Fiery Path (behind the Strength boulders, near TM Toxic) | Done (feature/item-sources-CM) |
-| Egg incubator source | How the player gets the key item: \_\_\_ | Open |
+| Egg Incubator | New key item (3 Egg slots, menu from the bag). The Day-Care Man gives it with your first Egg ("Oh, and take this along, too..."), and puts new Eggs in it when your party is full. A hatched Pokemon that does not fit goes to the PC with a message | Done (feature/egg-incubator-CM) |
 | Legendary and mythical encounters | Most of the 94 have no Hoenn encounter; each needs a spot, event or story hook | Done (feature/legendaries-CM): see Legendaries plan |
 | Regional-form sources | 10 Pokedex entries evolve only from a regional form: Perrserker, Sirfetch'd, Mr. Rime, Cursola, Obstagoon, Runerigus (Galarian), Overqwil, Sneasler, Basculegion (Hisuian / White-Striped), Clodsire (Paldean). Decided: three tourists at Lilycove Harbor change your own Pokemon into the regional form in place (Item and form sources tab) | Done (feature/trades-and-tourists-CM) |
 | Script-trigger evolutions | Kubfu (scroll towers) and similar need a trigger object placed on a map | Open |
@@ -424,7 +424,7 @@ Blocker: `make check` can't run inside Claude's sandbox. The test runner (`tools
 | Location evolutions | Data only |
 | Trainer AI tiers | Data only (flags per trainer) |
 | Trade NPC (Karrablast and Shelmet only) | New script (small) |
-| Egg incubator | New feature (moderate): new save data, hatch hook, menu |
+| Egg incubator | New feature (moderate): new save data, hatch hook, menu (built) |
 
 ## Milestones
 
@@ -438,7 +438,7 @@ Each milestone is one feature branch.
 6. Wild placement: every family placed at its level-appropriate stage (feature/wild-placement-CM): `tools/placement/place_families.py`, see Placement model
 7. Breeding: nothing to build (vanilla Day Care, no incense needed, Ditto's main spot stays post-game, with a 1% early surprise on Route 103; see Breeding). Breeding and hatching get checked in normal play, no branch
 7a. Exp Share on from the start (feature/exp-share-default-on-CM)
-8. Egg incubator, optional (feature/egg-incubator-CM)
+8. Egg incubator: 3 slots, from the Day-Care Man (feature/egg-incubator-CM)
 9. Item sources: every evolution item obtainable, Linking Cord included, and the four evolution stones sold in a shop; locations still to decide, starting from the Item and form sources tab (feature/item-sources-CM)
 10. Trade NPC (Karrablast and Shelmet) and regional tourists, in one branch (feature/trades-and-tourists-CM)
 11. Legendaries and mythicals, plus the 31 paradox Pokemon and Ultra Beasts, and possibly the new spawn method (feature/legendaries-CM); checker now reports 1,025 / 1,025

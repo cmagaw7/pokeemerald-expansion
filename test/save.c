@@ -6,7 +6,7 @@
 // Please note that this simple check is not 100% foolproof, but should be able to catch most unintended shifts.
 #define T_SAVEBLOCK1_SIZE 15084 // Catch Them All: FREE_MYSTERY_GIFT, ROAMER_COUNT 5 and a 100-slot Items pocket
 #define T_SAVEBLOCK2_SIZE 3884
-#define T_SAVEBLOCK3_SIZE 4
+#define T_SAVEBLOCK3_SIZE 244 // Catch Them All: 3 Egg Incubator slots (feature/egg-incubator-CM)
 #define T_POKEMONSTORAGE_SIZE 34144
 
 TEST("SaveBlock1 is backwards compatible")

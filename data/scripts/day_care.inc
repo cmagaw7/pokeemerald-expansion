@@ -23,6 +23,8 @@ Route117_EventScript_DaycareEggWaiting::
 Route117_EventScript_DaycareAcceptEgg::
 	specialvar VAR_RESULT, CalculatePlayerPartyCount
 	goto_if_ne VAR_RESULT, PARTY_SIZE, Route117_EventScript_DaycareReceiveEgg
+	goto_if_set FLAG_RECEIVED_EGG_INCUBATOR, CatchThemAll_EventScript_DaycareEggToIncubator
+Route117_EventScript_DaycareNoRoomForEgg::
 	msgbox Route117_Text_YouHaveNoRoomForIt, MSGBOX_DEFAULT
 	release
 	end
@@ -34,6 +36,7 @@ Route117_EventScript_DaycareReceiveEgg::
 	waitbuttonpress
 	msgbox Route117_Text_TakeGoodCareOfIt, MSGBOX_DEFAULT
 	special GiveEggFromDaycare
+	goto_if_unset FLAG_RECEIVED_EGG_INCUBATOR, CatchThemAll_EventScript_GiveEggIncubator
 	release
 	end
 
@@ -262,6 +265,8 @@ EventScript_EggHatch::
 	lockall
 	msgbox Text_EggHatchHuh, MSGBOX_DEFAULT
 	special EggHatch
+	specialvar VAR_RESULT, CatchThemAll_TakeIncubatorPCMessage
+	call_if_eq VAR_RESULT, TRUE, CatchThemAll_EventScript_IncubatorHatchSentToPC
 	releaseall
 	end
 

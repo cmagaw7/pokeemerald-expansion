@@ -12,4 +12,8 @@ void CatchThemAll_RefreshLegends(void);
 void CatchThemAll_OnMapLoad(void);
 u32 CatchThemAll_GetTrainerLevelBoost(u32 trainerClass, bool32 isFrontier);
 
+// Hooks into src/catch_them_all_incubator.c (Egg Incubator).
+bool32 CatchThemAll_TickIncubatorEggs(u32 cyclesToSubtract);
+void CatchThemAll_AfterEggHatch(void);
+
 #endif // GUARD_CATCH_THEM_ALL_H
