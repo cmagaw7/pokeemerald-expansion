@@ -1,6 +1,6 @@
 # Placement table
 
-One row per wild area, in the order the player reaches it: 113 areas from vanilla Emerald's encounter data. In each cell, list species in slot order, most common first, separated by commas. "none" means the area has no table of that kind; an empty cell leaves that table as it is. Fishing lists the three rods separated by " / " (old 2 / good 3 / super 5). Names are English species names; a form can be written as its constant (SPECIES\_...). Levels stay as they are in `wild_encounters.json`.
+One row per wild area, in the order the player reaches it: 113 areas from vanilla Emerald's encounter data. In each cell, list species in slot order, most common first, separated by commas. "none" means the area has no table of that kind; an empty cell leaves that table as it is. Fishing lists the three rods separated by " / " (old 2 / good 3 / super 5). Names are English species names; a form can be written as its constant (SPECIES\_...). Levels are vanilla Emerald's times 1.14, rounded (the difficulty scale, `LEVEL_SCALE` in the generator; vanilla levels are frozen in `tools/placement/data/vanilla_levels.json`).
 
 Generate the JSON after editing: `python3 tools/placement/generate_encounters.py` (`--check` reports whether the JSON is out of date; `--fill-table` copies the JSON's species back into this table).
 
@@ -11,7 +11,7 @@ Generate the JSON after editing: `python3 tools/placement/generate_encounters.py
 - Fishing: Old Rod 70, 30 · Good Rod 60, 20, 20 · Super Rod 40, 40, 15, 4, 1
 - Rock Smash (5): 60, 30, 5, 4, 1
 
-**Unlocks at** is the first point the player can reach the area's land encounters. Surf tables need Surf (Badge 5); underwater needs Dive (Badge 7). Rods: Old Rod in Dewford (Badge 1), Good Rod on Route 118 (Badge 5), Super Rod in Mossdeep (Badge 6). Vanilla levels are the original encounter levels, a guide for how strong each area's Pokemon should be.
+**Unlocks at** is the first point the player can reach the area's land encounters. Surf tables need Surf (Badge 5); underwater needs Dive (Badge 7). Rods: Old Rod in Dewford (Badge 1), Good Rod on Route 118 (Badge 5), Super Rod in Mossdeep (Badge 6). Vanilla levels are the original encounter levels, before the 1.14 scale (Route 101's 2-3 stays 2-3; Victory Road's 40 becomes 46).
 
 | Area | Unlocks at | Vanilla levels | Land (12, by rate) | Surf (5) | Fishing (old 2 / good 3 / super 5) | Rock Smash (5) |
 | --- | --- | --- | --- | --- | --- | --- |

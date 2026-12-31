@@ -242,6 +242,15 @@ All 457 evolved species, grouped by their easiest evolution method (PokeAPI data
 
 **Backup:** self-trading over mGBA link.
 
+### Difficulty (decided 2026-12-31, feature/difficulty-CM)
+
+Why: the party-wide Exp. Share gives every Pokemon that battled full Exp. and every other party Pokemon 50% (`B_SPLIT_EXP` Gen 6+, so it is not split), plus catch Exp., so the party out-levels vanilla trainers (a level 33 starter before Wattson's 24).
+
+- **One level scale, k = 1.14.** Every level becomes round(1.14 x vanilla): all trainers in `src/data/trainers.party`, all wild slots (the generator applies `LEVEL_SCALE` to the frozen vanilla levels), and scripted encounters (Kyogre, Groudon, Rayquaza, Lugia, Ho-Oh 80; Regis 46; Latios and Latias 57 on Southern Island, 46 roaming; Mew, Deoxys 34; Sudowoodo 46; Kecleon, Electrode 34; Voltorb 29). Gift Pokemon keep their levels. Top levels: Roxanne 17, Brawly 22, Wattson 27, Flannery 33, Norman 35, Winona 38, Tate & Liza 48, Juan 52, Elite Four 52-66, phase 2 rerun 64-78.
+- **Phase 2 encounters above the rerun:** static legendaries and rift finales 80 (`LEGEND_LEVEL`), Ultra Beast and paradox rifts 70 (`RIFT_LEVEL`), roamer waves 60 (`ROAMER_WAVE_LEVEL`).
+- **Soft level cap** (`include/config/caps.h`: `EXP_CAP_SOFT`, `LEVEL_CAP_FLAG_LIST`). The cap is exactly the top level of the next big fight: each gym leader, then the Champion (66), then the phase 2 rerun (78) until phase 2 opens, then none. At the cap a Pokemon gets 1/4 Exp., then 1/8, 1/16, 1/32, and 1/64 at 4 or more levels over. Caps live in `sLevelCapFlagMap` (`src/caps.c`); `python3 tools/difficulty/check_level_caps.py` checks them against the teams.
+- **Teams:** only big fights change (gym leaders, Elite Four, Champion, rival, Aqua and Magma admins and bosses); route trainers keep their teams with the new levels. Gen 1-3 species only. Light edits, not new teams: replace duplicates, swap a weak Pokemon for a stronger one of the same type, add Pokemon to reach 5-6 on leaders. The rival's team is built around one final team and grows over the game: Pokemon stay and evolve, and one is swapped only where a real player would swap it. Teams reviewed and built 2026-12-31 (gym leaders 4-6 Pokemon, Elite Four and Champion 6, rival adds Taillow and Shroomish and grows to 6 by Lilycove, Aqua and Magma leaders +1-2). Big fights (all gym leader battles and rematches, Elite Four, Champion, Steven, rival, Wally, Aqua and Magma leaders and admins) use the `Smart Trainer` AI: it switches out of bad matchups (mostly a 50% chance, never for matchups in doubles), picks its next Pokemon by matchup and knows the player's moves. Route trainers keep their AI. Switch chances: `include/config/ai.h`.
+
 ### Battle mechanics config
 
 The expansion already defaults every mechanic to the latest generation's behavior. There is no single damage-formula switch: crit rate, crit damage, burn damage and so on are each their own setting, over 200 in `battle.h`, all set to GEN\_LATEST. Plan: keep the defaults and record only what changes.
@@ -279,6 +288,7 @@ Every NPC, item source, event or line of dialogue the hack adds. Add a row whene
 | Trade NPC | Karrablast and Shelmet only (every other trade evolution uses an item from the bag) | Done (feature/trades-and-tourists-CM): Route 111 rest house bug catcher |
 | Starter choices | Birch's bag offers Emolga, Eevee and Pikachu instead of Treecko, Torchic and Mudkip | Done (feature/starter-choices-CM) |
 | Linking Cord source | Classic trade evolutions without trading; single use. One item ball in Fiery Path (behind the Strength boulders, near TM Toxic) | Done (feature/item-sources-CM) |
+| Stronger trainers and soft cap | All levels x1.14, soft cap at each big fight's top level; big-fight teams strengthened (see Difficulty) | In progress (feature/difficulty-CM) |
 | Egg Incubator | New key item (3 Egg slots, menu from the bag). The Day-Care Man gives it with your first Egg ("Oh, and take this along, too..."), and puts new Eggs in it when your party is full. A hatched Pokemon that does not fit goes to the PC with a message | Done (feature/egg-incubator-CM) |
 | Legendary and mythical encounters | Most of the 94 have no Hoenn encounter; each needs a spot, event or story hook | Done (feature/legendaries-CM): see Legendaries plan |
 | Regional-form sources | 10 Pokedex entries evolve only from a regional form: Perrserker, Sirfetch'd, Mr. Rime, Cursola, Obstagoon, Runerigus (Galarian), Overqwil, Sneasler, Basculegion (Hisuian / White-Striped), Clodsire (Paldean). Decided: three tourists at Lilycove Harbor change your own Pokemon into the regional form in place (Item and form sources tab) | Done (feature/trades-and-tourists-CM) |
@@ -444,7 +454,7 @@ Each milestone is one feature branch.
 11. Legendaries and mythicals, plus the 31 paradox Pokemon and Ultra Beasts, and possibly the new spawn method (feature/legendaries-CM); checker now reports 1,025 / 1,025
 12. Revisit wild spawns: add more second and third stages on later routes as stronger encounters (feature/wild-evolved-stages-CM)
 13. Pokedex app outside the game (feature/pokedex-app-CM), see Pokedex app; moved ahead of 8 to 12 because it helps testing
-13a. Difficulty and experience balance, to be decided (feature/difficulty-CM). Found in playtesting (2026-12-30): starter at level 33 before Gym 4, while trainers there are 18 to 26. Causes: vanilla trainer levels, Exp. Share on from the start (Pokemon that battle get full Exp., the rest of the party 50%, as in Gen 6 and later), catch Exp., the friendship 1.2x bonus, and Medium Slow growth. Options: raise trainer and wild levels (harder), a soft level cap (`include/config/caps.h`), or a lower Exp. Share rate for the rest of the party. Leaning toward harder rather than a cap
+13a. Difficulty (feature/difficulty-CM), decided 2026-12-31: see Difficulty. Found in playtesting: starter at level 33 before Gym 4, while trainers there were 18 to 26
 14. Final playthrough
 
 Small config changes, any time: reusable TMs (feature/reusable-tms-CM, done), see Battle mechanics config

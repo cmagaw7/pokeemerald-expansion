@@ -10,7 +10,8 @@ Each cell lists species in slot order, most common first, separated by commas:
 
 "none" means the area has no table of that kind; an empty cell leaves that table as it is in the JSON.
 A name is the English species name ("Mr. Mime", "Nidoran♀") or a SPECIES_ constant for a form.
-Levels and encounter rates stay as they are in the JSON: only species change.
+Encounter rates stay as they are in the JSON. Levels are vanilla Emerald's (frozen in
+tools/placement/data/vanilla_levels.json) times LEVEL_SCALE, rounded: the difficulty branch's scale.
 
 Usage:
     python3 tools/placement/generate_encounters.py              write the JSON from the table
@@ -42,6 +43,9 @@ COLUMN_TABLES: dict[str, tuple[str, list[int]]] = {
     "rock smash": ("rock_smash_mons", [5]),
 }
 GROUP_SEPARATOR: str = " / "
+VANILLA_LEVELS_PATH: Path = REPO_ROOT / "tools/placement/data/vanilla_levels.json"
+# Every wild level is vanilla x LEVEL_SCALE (rounded), the same factor as trainers (docs/design/Design.md, Difficulty).
+LEVEL_SCALE: float = 1.14
 
 
 @dataclass
@@ -157,6 +161,24 @@ def format_cell(constants: list[str], group_sizes: list[int], name_by_constant: 
     return GROUP_SEPARATOR.join(groups)
 
 
+def scaled_level(vanilla_level: int) -> int:
+    """A vanilla level times LEVEL_SCALE, rounded half up, kept between 1 and 100."""
+    return max(1, min(100, int(vanilla_level * LEVEL_SCALE + 0.5)))
+
+
+def apply_level_scale(encounters: list[dict], vanilla_levels: dict[str, dict[str, list[list[int]]]]) -> int:
+    """Set every slot's levels from the frozen vanilla levels; returns how many slots changed."""
+    changed_slots: int = 0
+    for encounter in encounters:
+        for table_key, slot_levels in vanilla_levels.get(encounter["base_label"], {}).items():
+            for mon, (minimum_level, maximum_level) in zip(encounter.get(table_key, {}).get("mons", []), slot_levels):
+                new_levels: tuple[int, int] = (scaled_level(minimum_level), scaled_level(maximum_level))
+                if (mon["min_level"], mon["max_level"]) != new_levels:
+                    mon["min_level"], mon["max_level"] = new_levels
+                    changed_slots += 1
+    return changed_slots
+
+
 def main() -> int:
     """Generate the JSON from the table, check it, or fill the table from the JSON."""
     parser: argparse.ArgumentParser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -198,7 +220,8 @@ def main() -> int:
         print(f"filled {len(rows)} areas in {TABLE_PATH.relative_to(REPO_ROOT)}")
         return 0
 
-    changed_slots: int = 0
+    vanilla_levels: dict[str, dict[str, list[list[int]]]] = json.loads(VANILLA_LEVELS_PATH.read_text(encoding="utf-8"))
+    changed_slots: int = apply_level_scale(main_group["encounters"], vanilla_levels)
     for row in rows:
         encounter = encounter_by_map[row.map_id]
         for column, (table_key, group_sizes) in COLUMN_TABLES.items():
