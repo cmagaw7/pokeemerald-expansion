@@ -3,21 +3,25 @@
 #include "event_data.h"
 #include "caps.h"
 #include "pokemon.h"
+#include "constants/catch_them_all.h"
 
 
 u32 GetCurrentLevelCap(void)
 {
     static const u32 sLevelCapFlagMap[][2] =
     {
-        {FLAG_BADGE01_GET, 15},
-        {FLAG_BADGE02_GET, 19},
-        {FLAG_BADGE03_GET, 24},
-        {FLAG_BADGE04_GET, 29},
-        {FLAG_BADGE05_GET, 31},
-        {FLAG_BADGE06_GET, 33},
-        {FLAG_BADGE07_GET, 42},
-        {FLAG_BADGE08_GET, 46},
-        {FLAG_IS_CHAMPION, 58},
+        // Catch Them All: each cap is the top level of the next gym leader's team (vanilla x 1.14),
+        // then the Champion's, then the Champion's on the stronger phase 2 rerun. Checked by test/catch_them_all_difficulty.c.
+        {FLAG_BADGE01_GET, 17},
+        {FLAG_BADGE02_GET, 22},
+        {FLAG_BADGE03_GET, 27},
+        {FLAG_BADGE04_GET, 33},
+        {FLAG_BADGE05_GET, 35},
+        {FLAG_BADGE06_GET, 38},
+        {FLAG_BADGE07_GET, 48},
+        {FLAG_BADGE08_GET, 52},
+        {FLAG_IS_CHAMPION, 66},
+        {FLAG_LEGENDS_PHASE_2, 66 + ELITE_FOUR_PHASE_2_LEVEL_BOOST},
     };
 
     u32 i;
