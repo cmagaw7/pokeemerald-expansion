@@ -129,3 +129,20 @@ TEST("(Egg Incubator) The Day-Care Man puts an Egg in the incubator when the par
     EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][PARTY_SIZE - 1], MON_DATA_SPECIES), SPECIES_WOBBUFFET);
     EXPECT_EQ(CatchThemAll_IncubatorEggCount(), 1);
 }
+
+TEST("(Egg Incubator) No Egg from the Day-Care Man means nothing goes in the incubator")
+{
+    ZeroPlayerPartyMons();
+    EmptyIncubator();
+    RUN_OVERWORLD_SCRIPT( givemon SPECIES_DITTO, 50; );
+    StorePokemonInDaycare(&gParties[B_TRAINER_PLAYER][0], &gSaveBlock1Ptr->daycare.mons[0]);
+    ZeroBoxMonData(&gSaveBlock1Ptr->daycare.mons[1].mon);
+    RUN_OVERWORLD_SCRIPT(
+        givemon SPECIES_WOBBUFFET, 50; givemon SPECIES_WOBBUFFET, 50; givemon SPECIES_WOBBUFFET, 50;
+        givemon SPECIES_WOBBUFFET, 50; givemon SPECIES_WOBBUFFET, 50; givemon SPECIES_PIKACHU, 50;
+    );
+    FlagSet(FLAG_PENDING_DAYCARE_EGG);
+    CatchThemAll_GiveDaycareEggToIncubator();
+    EXPECT_EQ(CatchThemAll_IncubatorEggCount(), 0);
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][PARTY_SIZE - 1], MON_DATA_SPECIES), SPECIES_PIKACHU);
+}

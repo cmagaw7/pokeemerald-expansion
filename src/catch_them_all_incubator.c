@@ -146,6 +146,9 @@ void CatchThemAll_GiveDaycareEggToIncubator(void)
     // GiveEggFromDaycare puts the Egg in the last party slot, so keep that Pokemon aside meanwhile.
     struct Pokemon lastPartyMon = gParties[B_TRAINER_PLAYER][PARTY_SIZE - 1];
     GiveEggFromDaycare();
+    // No Egg was made (the parents can't breed): the pending flag is still set and the slot was not touched.
+    if (FlagGet(FLAG_PENDING_DAYCARE_EGG))
+        return;
     CopyMon(IncubatorSlot(slot), &gParties[B_TRAINER_PLAYER][PARTY_SIZE - 1].box, sizeof(struct BoxPokemon));
     gParties[B_TRAINER_PLAYER][PARTY_SIZE - 1] = lastPartyMon;
     CalculatePlayerPartyCount();
