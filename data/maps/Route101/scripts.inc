@@ -296,3 +296,15 @@ Route101_Text_RouteSign:
 	.string "ROUTE 101\n"
 	.string "{UP_ARROW} OLDALE TOWN$"
 
+@ Catch Them All: hints at the rare Riolu in this route's grass (feature/riolu-hint-CM).
+Route101_EventScript_RioluHint::
+	msgbox Route101_Text_RioluHint, MSGBOX_NPC
+	end
+
+Route101_Text_RioluHint:
+	.string "I saw something in the grass here!\n"
+	.string "A little blue pup with a black mask,\p"
+	.string "and it was standing on two legs!\n"
+	.string "It was so cute… but it ran off.\p"
+	.string "I've been looking for ages.\n"
+	.string "It must be really rare.$"
