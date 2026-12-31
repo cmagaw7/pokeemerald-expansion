@@ -1,4 +1,5 @@
 #include "global.h"
+#include "catch_them_all.h"
 #include "pokemon.h"
 #include "battle.h"
 #include "daycare.h"
@@ -1170,7 +1171,7 @@ static bool32 TryToHatchEgg(struct DayCare *daycare)
             return TRUE;
         }
     }
-    return FALSE;
+    return CatchThemAll_TickIncubatorEggs(toSub); // Catch Them All: Eggs in the Egg Incubator
 }
 
 bool8 ShouldEggHatch(void)

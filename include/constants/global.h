@@ -125,6 +125,8 @@ enum PartyBattleOrder
 #define SECRET_BASES_COUNT 20
 #define POKE_NEWS_COUNT 16
 #define PC_ITEMS_COUNT 50
+#define EGG_INCUBATOR_SLOTS 3 // Catch Them All: Eggs the Egg Incubator holds outside the party (changes the save layout)
+#define EGG_INCUBATOR_SLOT_WORDS 20 // one struct BoxPokemon (80 bytes) per slot, as words; checked in catch_them_all_incubator.c
 #define OBJECT_EVENT_TEMPLATES_COUNT 64
 #define DECOR_MAX_SECRET_BASE 16
 #define DECOR_MAX_PLAYERS_HOUSE 12

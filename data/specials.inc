@@ -650,3 +650,11 @@ gSpecials::
 	def_special CatchThemAll_GetTalkedLegend
 	def_special CatchThemAll_SetupLegendBattle
 	def_special CatchThemAll_RefreshLegends
+	def_special CatchThemAll_BufferIncubatorSlots
+	def_special CatchThemAll_IncubatorEggCount
+	def_special CatchThemAll_PartyEggCount
+	def_special CatchThemAll_IsChosenMonEgg
+	def_special CatchThemAll_PutEggInIncubator
+	def_special CatchThemAll_TakeEggFromIncubator
+	def_special CatchThemAll_GiveDaycareEggToIncubator
+	def_special CatchThemAll_TakeIncubatorPCMessage

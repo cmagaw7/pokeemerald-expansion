@@ -308,6 +308,7 @@ struct SaveBlock3
     struct PokeblockFeeder pokeblockFeeders[NUM_POKEBLOCK_FEEDERS];
 #endif // !OW_DISABLE_POKEFEEDERS
 #endif // OW_ALLOW_SAFARI_SAVING
+    u32 incubatorEggs[EGG_INCUBATOR_SLOTS][EGG_INCUBATOR_SLOT_WORDS]; // Catch Them All: Eggs in the Egg Incubator, each a struct BoxPokemon
 }; /* max size 1624 bytes */
 
 extern struct SaveBlock3 *gSaveBlock3Ptr;

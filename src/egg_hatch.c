@@ -1,4 +1,5 @@
 #include "global.h"
+#include "catch_them_all.h"
 #include "pokemon.h"
 #include "egg_hatch.h"
 #include "pokedex.h"
@@ -546,6 +547,7 @@ static void CB2_LoadEggHatch(void)
 static void EggHatchSetMonNickname(void)
 {
     SetMonData(&gParties[B_TRAINER_PLAYER][gSpecialVar_0x8004], MON_DATA_NICKNAME, gStringVar3);
+    CatchThemAll_AfterEggHatch();
     FreeMonSpritesGfx();
     Free(sEggHatchData);
     SetMainCallback2(CB2_ReturnToField);
@@ -681,6 +683,7 @@ static void CB2_EggHatch(void)
             UnsetBgTilemapBuffer(0);
             UnsetBgTilemapBuffer(1);
             Free(sEggHatchData);
+            CatchThemAll_AfterEggHatch();
             SetMainCallback2(CB2_ReturnToField);
         }
         break;

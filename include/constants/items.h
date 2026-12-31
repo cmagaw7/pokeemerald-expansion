@@ -1051,6 +1051,7 @@ enum __attribute__((packed)) Item
     ITEM_BAXCALIBRITE = 871,
     ITEM_TATSUGIRINITE = 872,
     ITEM_GLIMMORANITE = 873,
+    ITEM_EGG_INCUBATOR = 874, // Catch Them All: holds Eggs outside the party
 
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,

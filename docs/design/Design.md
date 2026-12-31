@@ -200,12 +200,12 @@ Birch's bag on Route 101 offers **Emolga, Eevee and Pikachu** (left, middle, rig
   - Phase 2 (`FLAG_LEGENDS_PHASE_2`), set at the Hall of Fame on a Champion win once all 8 first gym rematches are won: the roamer waves (news flash after the first wild battle), Ultra Wormholes, time rifts, the Space Center rift scientist, the Type: Null gift, the Dewford Kubfu master and the static legendaries below.
   - From the moment all 8 first gym rematches are won, the Elite Four and Champion are 12 levels higher (Sidney 58-61 up to Wallace 67-70); same Pokemon. Volcanion still comes at the first win's level (58).
   - Pokedex milestone mythicals stay tied to the catch count.
-- **Remaining 49 legendaries (decided 2026-12-30):** extend the existing systems where they fit; the rest are static encounters in empty post-game rooms, one group per place. A rotating shrine was rejected; it stays an idea for the post-1025 device.
+- **Remaining 49 legendaries (decided 2026-12-30):** extend the existing systems where they fit; the rest are static encounters in empty post-game rooms, one group per place. A rotating shrine was rejected.
   - Existing systems: Enamorus joins roamer wave 4 with Tornadus and Thundurus. Landorus appears in the Desert Underpass once all three are caught. The Ultra Wormhole gives Necrozma (level 70) once every Ultra Beast is caught, then two Cosmog (level 5; Solgaleo by day, Lunala by night at 53). The time rift gives Koraidon and Miraidon once every paradox Pokemon is caught, then Terapagos (level 70). The deliveryman gives Type: Null (Silvally by friendship). A Dewford black belt gives two Kubfu and shows the Scroll of Darkness or Scroll of Waters (Single or Rapid Strike Urshifu).
   - Static encounters, level 70, one-time; a knocked-out one stays until caught: Mewtwo in Altering Cave; Dialga and Palkia at the Mt. Chimney summit (a mountaintop like Spear Pillar); Giratina at the Mt. Pyre summit; Heatran in Magma Hideout 4F; Regigigas in the Sealed Chamber once Regirock, Regice and Registeel are caught, then Regieleki and Regidrago there; Kyurem in the Shoal Cave ice room; Reshiram in Scorched Slab; Zekrom in New Mauville; Cobalion in Artisan Cave, Terrakion in Victory Road, Virizion in Safari Zone Northeast; Xerneas in Petalburg Woods, Yveltal in Seafloor Cavern (Kyogre's old room), Zygarde in Cave of Origin B1F; Tapu Koko at the Battle Frontier, Tapu Lele in Mossdeep, Tapu Bulu in Sootopolis, Tapu Fini in Pacifidlog (a village on rafts, not an island; kept for the Water type); Ting-Lu in Granite Cave, Wo-Chien in Rusturf Tunnel, Chi-Yu in Fiery Path, Chien-Pao in the Abandoned Ship hidden rooms; Zacian and Zamazenta on Route 120; Eternatus in Meteor Falls (it came on a meteor); Calyrex, Glastrier and Spectrier on Route 113 (ash like Crown Tundra snow); Okidogi, Munkidori and Fezandipiti on Route 119, then Ogerpon there.
   - Table: `sStaticLegends` in `src/catch_them_all_legends.c`; each has its own hide flag (`FLAG_HIDE_LEGEND_*`), refreshed on every map load.
   - Reached 1025/1025 in the coverage checker.
-- **Post-1025 bonus:** a device that spawns a random legendary for extra catches or shiny hunting, once the Pokedex is complete.
+- **No repeat legendaries (decided 2026-12-31):** each legendary can be caught once per save, as in the main series. A post-1025 device that spawns legendaries again was dropped: shiny hunting was its only use, and soft resets cover that.
 
 **Shinies:** every species has shiny sprites. **Decided:** base odds raised from 8 in 65,536 (1 in 8,192, vanilla Gen 3) to 64 in 65,536 (**1 in 1,024**) so shinies show up in normal play; `SHINY_ODDS` in `include/constants/pokemon.h` (no config switch exists). May be tuned later. Applies to wild Pokemon, eggs, gifts and starters; trainer Pokemon are never randomly shiny (only if their party entry says `Shiny: Yes`). The Shiny Charm adds 2 extra rolls on top. Changing the odds mid-save does not change the save layout, but flips the shininess of a few existing Pokemon (about 7 in 1,024 when going from 8 to 64), because each Pokemon stores shininess relative to the threshold. The starter preview shows normal colors; a shiny starter only shows when it is sent out. Static legendaries can be shiny hunted by resetting to a save state before the encounter, so hunting never blocks catching.
 
@@ -217,7 +217,7 @@ Birch's bag on Route 101 offers **Emolga, Eevee and Pikachu** (left, middle, rig
 
 **Hatching.** An egg in the party loses one cycle every 128 steps (Gen 8+ setting, already the default); it hatches at zero. Steps to hatch = egg cycles x 128. Example: a Litten egg has 15 cycles, so 1,920 steps. A party Pokemon with Flame Body or Magma Armor removes 2 cycles per 128 steps, halving that.
 
-**Egg incubator (proposed, optional).** A key item that holds several eggs outside the party so hatching does not cost party slots. Not built into the expansion. Design sketch: store up to N eggs in new save data; the existing hatch step counter also ticks those eggs; a hatched Pokemon goes to the party if there is room, otherwise the PC. N = \_\_\_
+**Egg incubator (decided 2026-12-31, feature/egg-incubator-CM).** A key item (Egg Incubator) that holds 3 Eggs outside the party, so hatching does not cost party slots. The Day-Care Man on Route 117 gives it right after your first Egg from him. Use it from the bag (or Select) to put a party Egg in or take one out; each slot shows the summary screen's hatch hint. When your party is full, the Day-Care Man puts a new Egg straight into a free slot. Incubator Eggs hatch at the same pace as party Eggs (one cycle per 128 steps; a Flame Body or Magma Armor Pokemon in the party doubles it for both). A ready Egg plays the normal hatch scene and joins the party; if the party is full it goes to the PC after the scene (with a message), and if the PC is full too it waits, ready, in the incubator. Save data: 3 BoxPokemon (240 bytes) in SaveBlock3, which goes from 4 to 244 bytes; existing saves need a new game. Code: `src/catch_them_all_incubator.c`, scripts in `data/scripts/catch_them_all_items.inc`, tests in `test/catch_them_all_incubator.c`.
 
 ### Evolutions and trading
 
@@ -279,7 +279,7 @@ Every NPC, item source, event or line of dialogue the hack adds. Add a row whene
 | Trade NPC | Karrablast and Shelmet only (every other trade evolution uses an item from the bag) | Done (feature/trades-and-tourists-CM): Route 111 rest house bug catcher |
 | Starter choices | Birch's bag offers Emolga, Eevee and Pikachu instead of Treecko, Torchic and Mudkip | Done (feature/starter-choices-CM) |
 | Linking Cord source | Classic trade evolutions without trading; single use. One item ball in Fiery Path (behind the Strength boulders, near TM Toxic) | Done (feature/item-sources-CM) |
-| Egg incubator source | How the player gets the key item: \_\_\_ | Open |
+| Egg Incubator | New key item (3 Egg slots, menu from the bag). The Day-Care Man gives it with your first Egg ("Oh, and take this along, too..."), and puts new Eggs in it when your party is full. A hatched Pokemon that does not fit goes to the PC with a message | Done (feature/egg-incubator-CM) |
 | Legendary and mythical encounters | Most of the 94 have no Hoenn encounter; each needs a spot, event or story hook | Done (feature/legendaries-CM): see Legendaries plan |
 | Regional-form sources | 10 Pokedex entries evolve only from a regional form: Perrserker, Sirfetch'd, Mr. Rime, Cursola, Obstagoon, Runerigus (Galarian), Overqwil, Sneasler, Basculegion (Hisuian / White-Striped), Clodsire (Paldean). Decided: three tourists at Lilycove Harbor change your own Pokemon into the regional form in place (Item and form sources tab) | Done (feature/trades-and-tourists-CM) |
 | Script-trigger evolutions | Kubfu (scroll towers) and similar need a trigger object placed on a map | Open |
@@ -393,10 +393,11 @@ Blocker: `make check` can't run inside Claude's sandbox. The test runner (`tools
 
 **Open questions**
 
-- [ ] Post-game legendaries: respawning statics or something else?
-- [ ] Spawn method for species with no home (random overworld spawn, coin device, other)?
 
 **Decided**
+
+- Post-game legendaries: one-time static encounters, roamer waves, rifts and gifts (see Special encounters); no respawning, no repeat device
+- Species with no home: every species now has a source (1025/1025), so no extra spawn method is needed
 
 - Regional forms: out of scope for now (same Pokedex entry)
 - Late-gen species: spread through the whole game
@@ -423,7 +424,7 @@ Blocker: `make check` can't run inside Claude's sandbox. The test runner (`tools
 | Location evolutions | Data only |
 | Trainer AI tiers | Data only (flags per trainer) |
 | Trade NPC (Karrablast and Shelmet only) | New script (small) |
-| Egg incubator | New feature (moderate): new save data, hatch hook, menu |
+| Egg incubator | New feature (moderate): new save data, hatch hook, menu (built) |
 
 ## Milestones
 
@@ -437,7 +438,7 @@ Each milestone is one feature branch.
 6. Wild placement: every family placed at its level-appropriate stage (feature/wild-placement-CM): `tools/placement/place_families.py`, see Placement model
 7. Breeding: nothing to build (vanilla Day Care, no incense needed, Ditto's main spot stays post-game, with a 1% early surprise on Route 103; see Breeding). Breeding and hatching get checked in normal play, no branch
 7a. Exp Share on from the start (feature/exp-share-default-on-CM)
-8. Egg incubator, optional (feature/egg-incubator-CM)
+8. Egg incubator: 3 slots, from the Day-Care Man (feature/egg-incubator-CM)
 9. Item sources: every evolution item obtainable, Linking Cord included, and the four evolution stones sold in a shop; locations still to decide, starting from the Item and form sources tab (feature/item-sources-CM)
 10. Trade NPC (Karrablast and Shelmet) and regional tourists, in one branch (feature/trades-and-tourists-CM)
 11. Legendaries and mythicals, plus the 31 paradox Pokemon and Ultra Beasts, and possibly the new spawn method (feature/legendaries-CM); checker now reports 1,025 / 1,025

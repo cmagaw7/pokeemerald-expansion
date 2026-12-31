@@ -747,6 +747,19 @@ static void Task_AccessPokemonBoxLink(u8 taskId)
     DestroyTask(taskId);
 }
 
+// Catch Them All: the Egg Incubator opens its menu from the bag or the Select button.
+static void Task_UseEggIncubator(u8 taskId)
+{
+    ScriptContext_SetupScript(CatchThemAll_EventScript_EggIncubator);
+    DestroyTask(taskId);
+}
+
+void ItemUseOutOfBattle_EggIncubator(u8 taskId)
+{
+    sItemUseOnFieldCB = Task_UseEggIncubator;
+    SetUpItemUseOnFieldCallback(taskId);
+}
+
 void ItemUseOutOfBattle_CoinCase(u8 taskId)
 {
     ConvertIntToDecimalStringN(gStringVar1, GetCoins(), STR_CONV_MODE_LEFT_ALIGN, 4);

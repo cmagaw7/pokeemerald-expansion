@@ -1291,7 +1291,7 @@
 #define FLAG_HIDE_LEGEND_FEZANDIPITI                                0x4D5 // Catch Them All: hides the phase 2 Fezandipiti encounter
 #define FLAG_HIDE_LEGEND_OGERPON                                    0x4D6 // Catch Them All: hides the phase 2 Ogerpon encounter
 #define FLAG_HIDE_LEGEND_LANDORUS                                   0x4D7 // Catch Them All: hides the phase 2 Landorus encounter
-#define FLAG_UNUSED_0x4D8                                           0x4D8 // Unused Flag
+#define FLAG_RECEIVED_EGG_INCUBATOR                                 0x4D8 // Catch Them All: the Day-Care Man gave the Egg Incubator
 #define FLAG_UNUSED_0x4D9                                           0x4D9 // Unused Flag
 #define FLAG_UNUSED_0x4DA                                           0x4DA // Unused Flag
 #define FLAG_UNUSED_0x4DB                                           0x4DB // Unused Flag
