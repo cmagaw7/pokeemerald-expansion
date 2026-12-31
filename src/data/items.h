@@ -14197,9 +14197,9 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Egg Incubator"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "Keeps up to 3 Eggs\n"
-            "warm outside your\n"
-            "party until they hatch."),
+            "Keeps up to 3\n"
+            "Eggs warm outside\n"
+            "your party."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_FIELD,
