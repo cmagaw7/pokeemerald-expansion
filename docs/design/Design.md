@@ -200,12 +200,12 @@ Birch's bag on Route 101 offers **Emolga, Eevee and Pikachu** (left, middle, rig
   - Phase 2 (`FLAG_LEGENDS_PHASE_2`), set at the Hall of Fame on a Champion win once all 8 first gym rematches are won: the roamer waves (news flash after the first wild battle), Ultra Wormholes, time rifts, the Space Center rift scientist, the Type: Null gift, the Dewford Kubfu master and the static legendaries below.
   - From the moment all 8 first gym rematches are won, the Elite Four and Champion are 12 levels higher (Sidney 58-61 up to Wallace 67-70); same Pokemon. Volcanion still comes at the first win's level (58).
   - Pokedex milestone mythicals stay tied to the catch count.
-- **Remaining 49 legendaries (decided 2026-12-30):** extend the existing systems where they fit; the rest are static encounters in empty post-game rooms, one group per place. A rotating shrine was rejected; it stays an idea for the post-1025 device.
+- **Remaining 49 legendaries (decided 2026-12-30):** extend the existing systems where they fit; the rest are static encounters in empty post-game rooms, one group per place. A rotating shrine was rejected.
   - Existing systems: Enamorus joins roamer wave 4 with Tornadus and Thundurus. Landorus appears in the Desert Underpass once all three are caught. The Ultra Wormhole gives Necrozma (level 70) once every Ultra Beast is caught, then two Cosmog (level 5; Solgaleo by day, Lunala by night at 53). The time rift gives Koraidon and Miraidon once every paradox Pokemon is caught, then Terapagos (level 70). The deliveryman gives Type: Null (Silvally by friendship). A Dewford black belt gives two Kubfu and shows the Scroll of Darkness or Scroll of Waters (Single or Rapid Strike Urshifu).
   - Static encounters, level 70, one-time; a knocked-out one stays until caught: Mewtwo in Altering Cave; Dialga and Palkia at the Mt. Chimney summit (a mountaintop like Spear Pillar); Giratina at the Mt. Pyre summit; Heatran in Magma Hideout 4F; Regigigas in the Sealed Chamber once Regirock, Regice and Registeel are caught, then Regieleki and Regidrago there; Kyurem in the Shoal Cave ice room; Reshiram in Scorched Slab; Zekrom in New Mauville; Cobalion in Artisan Cave, Terrakion in Victory Road, Virizion in Safari Zone Northeast; Xerneas in Petalburg Woods, Yveltal in Seafloor Cavern (Kyogre's old room), Zygarde in Cave of Origin B1F; Tapu Koko at the Battle Frontier, Tapu Lele in Mossdeep, Tapu Bulu in Sootopolis, Tapu Fini in Pacifidlog (a village on rafts, not an island; kept for the Water type); Ting-Lu in Granite Cave, Wo-Chien in Rusturf Tunnel, Chi-Yu in Fiery Path, Chien-Pao in the Abandoned Ship hidden rooms; Zacian and Zamazenta on Route 120; Eternatus in Meteor Falls (it came on a meteor); Calyrex, Glastrier and Spectrier on Route 113 (ash like Crown Tundra snow); Okidogi, Munkidori and Fezandipiti on Route 119, then Ogerpon there.
   - Table: `sStaticLegends` in `src/catch_them_all_legends.c`; each has its own hide flag (`FLAG_HIDE_LEGEND_*`), refreshed on every map load.
   - Reached 1025/1025 in the coverage checker.
-- **Post-1025 bonus:** a device that spawns a random legendary for extra catches or shiny hunting, once the Pokedex is complete.
+- **No repeat legendaries (decided 2026-12-31):** each legendary can be caught once per save, as in the main series. A post-1025 device that spawns legendaries again was dropped: shiny hunting was its only use, and soft resets cover that.
 
 **Shinies:** every species has shiny sprites. **Decided:** base odds raised from 8 in 65,536 (1 in 8,192, vanilla Gen 3) to 64 in 65,536 (**1 in 1,024**) so shinies show up in normal play; `SHINY_ODDS` in `include/constants/pokemon.h` (no config switch exists). May be tuned later. Applies to wild Pokemon, eggs, gifts and starters; trainer Pokemon are never randomly shiny (only if their party entry says `Shiny: Yes`). The Shiny Charm adds 2 extra rolls on top. Changing the odds mid-save does not change the save layout, but flips the shininess of a few existing Pokemon (about 7 in 1,024 when going from 8 to 64), because each Pokemon stores shininess relative to the threshold. The starter preview shows normal colors; a shiny starter only shows when it is sent out. Static legendaries can be shiny hunted by resetting to a save state before the encounter, so hunting never blocks catching.
 
@@ -393,10 +393,11 @@ Blocker: `make check` can't run inside Claude's sandbox. The test runner (`tools
 
 **Open questions**
 
-- [ ] Post-game legendaries: respawning statics or something else?
-- [ ] Spawn method for species with no home (random overworld spawn, coin device, other)?
 
 **Decided**
+
+- Post-game legendaries: one-time static encounters, roamer waves, rifts and gifts (see Special encounters); no respawning, no repeat device
+- Species with no home: every species now has a source (1025/1025), so no extra spawn method is needed
 
 - Regional forms: out of scope for now (same Pokedex entry)
 - Late-gen species: spread through the whole game
