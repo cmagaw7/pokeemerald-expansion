@@ -288,7 +288,7 @@ Every NPC, item source, event or line of dialogue the hack adds. Add a row whene
 | Trade NPC | Karrablast and Shelmet only (every other trade evolution uses an item from the bag) | Done (feature/trades-and-tourists-CM): Route 111 rest house bug catcher |
 | Starter choices | Birch's bag offers Emolga, Eevee and Pikachu instead of Treecko, Torchic and Mudkip | Done (feature/starter-choices-CM) |
 | Linking Cord source | Classic trade evolutions without trading; single use. One item ball in Fiery Path (behind the Strength boulders, near TM Toxic) | Done (feature/item-sources-CM) |
-| Riolu hint NPC | New Bug Catcher at the top of Route 101 (7,2): describes a little blue pup with a black mask that stands on two legs, without naming Riolu (the route's 1% slot) | Done (feature/riolu-hint-CM) |
+| Riolu hint NPC | New Bug Catcher near the top of Route 101 (3,8; at 7,2 he popped in on screen as you entered from Oldale): describes a little blue pup with a black mask that stands on two legs, without naming Riolu (the route's 1% slot) | Done (feature/riolu-hint-CM) |
 | Stronger trainers and soft cap | All levels x1.14, soft cap at each big fight's top level; big-fight teams strengthened (see Difficulty) | Done (feature/difficulty-CM) |
 | Egg Incubator | New key item (3 Egg slots, menu from the bag). The Day-Care Man gives it with your first Egg ("Oh, and take this along, too..."), and puts new Eggs in it when your party is full. A hatched Pokemon that does not fit goes to the PC with a message | Done (feature/egg-incubator-CM) |
 | Legendary and mythical encounters | Most of the 94 have no Hoenn encounter; each needs a spot, event or story hook | Done (feature/legendaries-CM): see Legendaries plan |
