@@ -63,7 +63,7 @@
 
 // Button control text (upper right)
 #define PSS_LABEL_WINDOW_PROMPT_UTILITY 4 // Handles "Switch", "Info", and "Cancel" prompts. Also handles the "Rename" and "IVs"/"EVs"/"STATS" prompts if P_SUMMARY_SCREEN_RENAME and P_SUMMARY_SCREEN_IV_EV_INFO are true, respectively
-#define PSS_LABEL_WINDOW_PROMPT_INFO 5 // unused
+#define PSS_LABEL_WINDOW_PROMPT_INFO 5 // Catch Them All: "SELECT POKeDEX" hint on the Info page's PROFILE bar
 #define PSS_LABEL_WINDOW_PROMPT_SWITCH 6 // unused
 #define PSS_LABEL_WINDOW_UNUSED1 7
 
@@ -338,6 +338,7 @@ static void ClearStatLabel(u32 length, u32 statsCoordX, u32 statsCoordY);
 u32 GetAdjustedIvData(struct Pokemon *mon, u32 stat);
 static void UpdateMoveRelearnerState();
 static void UpdateRelearnPrompt(void);
+static void UpdatePokedexPrompt(void);
 static struct BoxPokemon *GetCurrentBoxmon(void);
 
 #define IS_MOVE_PAGE(page) (page == PSS_PAGE_BATTLE_MOVES || page == PSS_PAGE_CONTEST_MOVES)
@@ -479,11 +480,11 @@ static const struct WindowTemplate sSummaryTemplate[] =
     },
     [PSS_LABEL_WINDOW_PROMPT_INFO] = {
         .bg = 0,
-        .tilemapLeft = 22,
-        .tilemapTop = 0,
+        .tilemapLeft = 21,
+        .tilemapTop = 2,
         .width = 8,
         .height = 2,
-        .paletteNum = 7,
+        .paletteNum = 15,
         .baseBlock = 105,
     },
     [PSS_LABEL_WINDOW_PROMPT_SWITCH] = {
@@ -2008,6 +2009,7 @@ static void UpdateMoveRelearnerState(void)
         }
     }
     UpdateRelearnPrompt();
+    UpdatePokedexPrompt();
 }
 
 static void ChangeSummaryPokemon(u8 taskId, s8 delta)
@@ -3407,6 +3409,8 @@ static void PutPageWindowTilemaps(u8 page)
     case PSS_PAGE_INFO:
         PutWindowTilemap(PSS_LABEL_WINDOW_POKEMON_INFO_TITLE);
         PutWindowTilemap(PSS_LABEL_WINDOW_PROMPT_UTILITY);
+        if (CanOpenPokedexEntryFromSummary())
+            PutWindowTilemap(PSS_LABEL_WINDOW_PROMPT_INFO);
         if (InBattleFactory() == TRUE || InSlateportBattleTent() == TRUE || BXPY_IsSummaryScreenForEnemy(sMonSummaryScreen->mode))
             PutWindowTilemap(PSS_LABEL_WINDOW_POKEMON_INFO_RENTAL);
         PutWindowTilemap(PSS_LABEL_WINDOW_POKEMON_INFO_TYPE);
@@ -3463,6 +3467,7 @@ static void ClearPageWindowTilemaps(u8 page)
     {
     case PSS_PAGE_INFO:
         ClearWindowTilemap(PSS_LABEL_WINDOW_PROMPT_UTILITY);
+        ClearWindowTilemap(PSS_LABEL_WINDOW_PROMPT_INFO);
         if (InBattleFactory() == TRUE || InSlateportBattleTent() == TRUE || BXPY_IsSummaryScreenForEnemy(sMonSummaryScreen->mode))
             ClearWindowTilemap(PSS_LABEL_WINDOW_POKEMON_INFO_RENTAL);
         ClearWindowTilemap(PSS_LABEL_WINDOW_POKEMON_INFO_TYPE);
@@ -5017,6 +5022,24 @@ static inline void ShowUtilityPrompt(s16 mode)
 
     PrintAOrBButtonIcon(PSS_LABEL_WINDOW_PROMPT_UTILITY, FALSE, iconXPos);
     PrintTextOnWindow(PSS_LABEL_WINDOW_PROMPT_UTILITY, promptText, stringXPos, 1, 0, 0);
+}
+
+// Catch Them All: tells the player that Select opens this species' Pokedex entry
+static void UpdatePokedexPrompt(void)
+{
+    static const u8 sText_PokedexPrompt[] = _("{SELECT_BUTTON} POKéDEX");
+
+    FillWindowPixelBuffer(PSS_LABEL_WINDOW_PROMPT_INFO, PIXEL_FILL(0));
+    if (CanOpenPokedexEntryFromSummary())
+    {
+        s32 x = GetStringRightAlignXOffset(FONT_SMALL, sText_PokedexPrompt, TILE_WIDTH * sSummaryTemplate[PSS_LABEL_WINDOW_PROMPT_INFO].width);
+        PrintTextOnWindowWithFont(PSS_LABEL_WINDOW_PROMPT_INFO, sText_PokedexPrompt, x, 4, 0, 0, FONT_SMALL);
+    }
+    if (sMonSummaryScreen->currPageIndex == PSS_PAGE_INFO && CanOpenPokedexEntryFromSummary())
+        PutWindowTilemap(PSS_LABEL_WINDOW_PROMPT_INFO);
+    else
+        ClearWindowTilemap(PSS_LABEL_WINDOW_PROMPT_INFO);
+    ScheduleBgCopyTilemapToVram(0);
 }
 
 static void UpdateRelearnPrompt(void)
