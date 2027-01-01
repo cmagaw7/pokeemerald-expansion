@@ -10,14 +10,15 @@ u32 GetCurrentLevelCap(void)
 {
     static const u32 sLevelCapFlagMap[][2] =
     {
-        // Catch Them All: each cap is the top level of the next gym leader's team (vanilla x 1.14),
-        // then the Champion's, then the Champion's on the stronger phase 2 rerun. Checked by test/catch_them_all_difficulty.c.
+        // Catch Them All: each cap is the top level among the big fights before the next badge
+        // (gym leader, rival, villain leaders), then the Champion's, then the phase 2 rerun's.
+        // Checked by tools/difficulty/check_level_caps.py.
         {FLAG_BADGE01_GET, 17},
         {FLAG_BADGE02_GET, 22},
         {FLAG_BADGE03_GET, 27},
         {FLAG_BADGE04_GET, 33},
         {FLAG_BADGE05_GET, 35},
-        {FLAG_BADGE06_GET, 38},
+        {FLAG_BADGE06_GET, 40}, // Route 119 rival (40) comes before Winona (38)
         {FLAG_BADGE07_GET, 48},
         {FLAG_BADGE08_GET, 52},
         {FLAG_IS_CHAMPION, 66},
