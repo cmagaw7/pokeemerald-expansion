@@ -233,6 +233,9 @@ static void Task_WaitForExitPokedexEntry(u8 taskId)
     DestroyTask(taskId);
     FREE_AND_SET_NULL(sPokedexView);
     sPokedexListItem = NULL;
+    // The stats page's bars and icons outlive its exit; the caller rebuilds its own sprites
+    ResetSpriteData();
+    FreeAllSpritePalettes();
     m4aMPlayVolumeControl(&gMPlayInfo_BGM, TRACKS_ALL, 0x100);
     SetVBlankCallback(NULL);
     gMain.state = 0;
