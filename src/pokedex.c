@@ -38,6 +38,13 @@ EWRAM_DATA struct PokedexView *sPokedexView = NULL;
 static EWRAM_DATA u16 sLastSelectedPokemon = 0;
 static EWRAM_DATA u8 sPokeBallRotation = 0;
 EWRAM_DATA struct PokedexListItem *sPokedexListItem = NULL;
+// Catch Them All: one entry opened from outside the list (summary screen, catch screen). See OpenPokedexEntry.
+static EWRAM_DATA struct PokedexListItem sEntryItem = {0};
+static EWRAM_DATA MainCallback sEntryReturnCallback = NULL;
+static EWRAM_DATA u16 sEntrySpecies = 0;
+static EWRAM_DATA u16 sCaughtEntrySpecies = 0;
+static EWRAM_DATA bool8 sCaughtEntryIsShiny = FALSE;
+static EWRAM_DATA u32 sCaughtEntryPersonality = 0;
 
 COMMON_DATA void (*gPokedexVBlankCB)(void) = NULL;
 
@@ -122,6 +129,116 @@ static void HighlightScreenSelectBarItem(u8, u16);
 static void HighlightSubmenuScreenSelectBarItem(u8, u16);
 static void Task_DisplayCaughtMonDexPage(u8);
 static void Task_ExitCaughtMonPage(u8);
+static void Task_OpenEntryFromCaughtMonPage(u8);
+static void CB2_ReturnToBattleFromCaughtMonEntry(void);
+static void CB2_OpenPokedexEntry(void);
+static void Task_WaitForExitPokedexEntry(u8);
+// Catch Them All: leave the catch screen for the full entry, like the nickname screen leaves the battle.
+static void Task_OpenEntryFromCaughtMonPage(u8 taskId)
+{
+    if (!gPaletteFade.active)
+    {
+        void *buffer;
+
+        FreeAllWindowBuffers();
+        buffer = GetBgTilemapBuffer(2);
+        if (buffer)
+            Free(buffer);
+        buffer = GetBgTilemapBuffer(3);
+        if (buffer)
+            Free(buffer);
+        FREE_AND_SET_NULL(sPokedexView);
+        DestroyTask(taskId);
+        OpenPokedexEntry(sCaughtEntrySpecies, CB2_ReturnToBattleFromCaughtMonEntry);
+    }
+}
+
+// Back to the battle in the state the catch screen leaves it: the caught Pokemon in the middle, for the nickname prompt.
+static void CB2_ReturnToBattleFromCaughtMonEntry(void)
+{
+    u32 spriteId = Pokedex_CreateCaughtMonSprite(sCaughtEntrySpecies, DISPLAY_WIDTH / 2, MON_PAGE_Y);
+    const u16 *paletteData = GetMonSpritePalFromSpeciesAndPersonality(sCaughtEntrySpecies, sCaughtEntryIsShiny, sCaughtEntryPersonality);
+
+    LoadPalette(paletteData, OBJ_PLTT_ID(gSprites[spriteId].oam.paletteNum), PLTT_SIZE_4BPP);
+    SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_OBJ_1D_MAP | DISPCNT_OBJ_ON);
+    SetMainCallback2(BattleMainCB2);
+}
+
+// Catch Them All: opens the entry of one species (info, area, stats, evolutions, the same screens as picking it
+// from the list) and calls returnCallback when the player leaves it. Used by the summary and catch screens.
+void OpenPokedexEntry(enum Species species, void (*returnCallback)(void))
+{
+    sEntrySpecies = species;
+    sEntryReturnCallback = returnCallback;
+    gMain.state = 0;
+    SetMainCallback2(CB2_OpenPokedexEntry);
+}
+
+static void CB2_OpenPokedexEntry(void)
+{
+    u8 taskId;
+    enum NationalDexOrder dexNum;
+
+    switch (gMain.state)
+    {
+    case 0:
+    default:
+        SetVBlankCallback(NULL);
+        ResetOtherVideoRegisters(0);
+        DmaClearLarge16(3, (void *)VRAM, VRAM_SIZE, 0x1000);
+        DmaClear32(3, OAM, OAM_SIZE);
+        DmaClear16(3, PLTT, PLTT_SIZE);
+        gMain.state = 1;
+        break;
+    case 1:
+        ScanlineEffect_Stop();
+        ResetTasks();
+        ResetSpriteData();
+        ResetPaletteFade();
+        FreeAllSpritePalettes();
+        gReservedSpritePaletteCount = 8;
+        ResetAllPicSprites();
+        gMain.state++;
+        break;
+    case 2:
+        sPokedexView = AllocZeroed(sizeof(struct PokedexView));
+        ResetPokedexView(sPokedexView);
+        sPokedexView->dexMode = IsNationalPokedexEnabled() ? DEX_MODE_NATIONAL : DEX_MODE_HOENN;
+        sPokedexView->selectedScreen = AREA_SCREEN;
+        sPokedexView->formSpecies = (GetSpeciesFormTable(sEntrySpecies) != NULL) ? sEntrySpecies : 0;
+        dexNum = SpeciesToNationalPokedexNum(sEntrySpecies);
+        sEntryItem.dexNum = dexNum;
+        sEntryItem.seen = GetSetPokedexFlag(dexNum, FLAG_GET_SEEN);
+        sEntryItem.owned = GetSetPokedexFlag(dexNum, FLAG_GET_CAUGHT);
+        taskId = CreateTask(Task_WaitForExitPokedexEntry, 0);
+        gTasks[taskId].data[0] = LoadInfoScreen(&sEntryItem, 0);
+        gTasks[gTasks[taskId].data[0]].data[1] = FALSE; // tMonSpriteDone: no list sprite to reuse, make one
+        gMain.state++;
+        break;
+    case 3:
+        EnableInterrupts(1);
+        SetVBlankCallback(VBlankCB_Pokedex);
+        m4aMPlayVolumeControl(&gMPlayInfo_BGM, TRACKS_ALL, 0x80);
+        gMain.state = 0; // the info screen task counts its own steps in gMain.state
+        SetMainCallback2(CB2_Pokedex);
+        break;
+    }
+}
+
+static void Task_WaitForExitPokedexEntry(u8 taskId)
+{
+    if (gTasks[gTasks[taskId].data[0]].isActive)
+        return;
+
+    DestroyTask(taskId);
+    FREE_AND_SET_NULL(sPokedexView);
+    sPokedexListItem = NULL;
+    m4aMPlayVolumeControl(&gMPlayInfo_BGM, TRACKS_ALL, 0x100);
+    SetVBlankCallback(NULL);
+    gMain.state = 0;
+    SetMainCallback2(sEntryReturnCallback);
+}
+
 static void SpriteCB_SlideCaughtMonToCenter(struct Sprite *sprite);
 static void PrintMonInfo(u32 num, u32, u32 owned, u32 newEntry);
 static u32 GetMeasurementTextPositions(u32 textElement);
@@ -4082,6 +4199,17 @@ static void Task_DisplayCaughtMonDexPage(u8 taskId)
 
 void Task_HandleCaughtMonPageInput(u8 taskId)
 {
+    // Catch Them All: Right opens the full entry (area, stats, evolutions) of the Pokemon just caught.
+    if (POKEDEX_PLUS_HGSS && (JOY_NEW(DPAD_RIGHT) || (JOY_NEW(R_BUTTON) && gSaveBlock2Ptr->optionsButtonMode == OPTIONS_BUTTON_MODE_LR)))
+    {
+        sCaughtEntrySpecies = gTasks[taskId].tSpecies;
+        sCaughtEntryIsShiny = gTasks[taskId].tIsShiny;
+        sCaughtEntryPersonality = GetWordTaskArg(taskId, tPersonalityLo);
+        PlaySE(SE_PIN);
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+        gTasks[taskId].func = Task_OpenEntryFromCaughtMonPage;
+        return;
+    }
     if (JOY_NEW(A_BUTTON | B_BUTTON))
     {
         BeginNormalPaletteFade(PALETTES_BG, 0, 0, 16, RGB_BLACK);

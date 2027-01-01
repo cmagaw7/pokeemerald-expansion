@@ -33,6 +33,8 @@
 #include "pokemon_sprite_visualizer.h"
 #include "pokemon_storage_system.h"
 #include "pokemon_summary_screen.h"
+#include "pokedex.h"
+#include "config/pokedex_plus_hgss.h"
 #include "pokerus.h"
 #include "region_map.h"
 #include "scanline_effect.h"
@@ -181,6 +183,16 @@ EWRAM_DATA u8 gLastViewedMonIndex = 0;
 static EWRAM_DATA u8 sMoveSlotToReplace = 0;
 ALIGNED(4) static EWRAM_DATA u8 sAnimDelayTaskId = 0;
 EWRAM_DATA MainCallback gInitialSummaryScreenCallback = NULL; // stores callback from the first time the screen is opened from the party or PC menu
+// Catch Them All: how to reopen the summary after its Pokedex entry (Select) is closed.
+static EWRAM_DATA struct {
+    void *mons;
+    u16 species;
+    u8 mode;
+    u8 curMonIndex;
+    u8 maxMonIndex;
+    u8 pageIndex;
+    bool8 active;
+} sPokedexReturn = {0};
 
 // forward declarations
 static bool8 LoadGraphics(void);
@@ -308,6 +320,9 @@ static bool32 ShouldShowIvEvPrompt(void);
 static void BufferLeftColumnIvEvStats(void);
 static void CB2_ReturnToSummaryScreenFromNamingScreen(void);
 static void CB2_PssChangePokemonNickname(void);
+static void CB2_PssOpenPokedexEntry(void);
+static bool32 CanOpenPokedexEntryFromSummary(void);
+static void CB2_ReturnToSummaryScreenFromPokedex(void);
 static void ShowUtilityPrompt(s16 mode);
 static void ShowMonSkillsInfo(u8 taskId, s16 mode);
 static void WriteToStatsTilemapBuffer(u32 length, u32 block, u32 statsCoordX, u32 statsCoordY);
@@ -1255,6 +1270,11 @@ void ShowPokemonSummaryScreen(u8 mode, void *mons, u8 monIndex, u8 maxMonIndex, 
         sMonSummaryScreen->currPageIndex = PSS_PAGE_CONTEST_MOVES;
     else
         sMonSummaryScreen->currPageIndex = sMonSummaryScreen->minPageIndex;
+    if (sPokedexReturn.active)
+    {
+        sMonSummaryScreen->currPageIndex = sPokedexReturn.pageIndex; // back on the page Select was pressed on
+        sPokedexReturn.active = FALSE;
+    }
 
     sMonSummaryScreen->categoryIconSpriteId = 0xFF;
     SummaryScreen_SetAnimDelayTaskId(TASK_NONE);
@@ -1819,6 +1839,21 @@ static void Task_HandleInput(u8 taskId)
             VarSet(VAR_BXPY_MON_INDEX,sMonSummaryScreen->curMonIndex);
             BeginCloseSummaryScreen(taskId);
         }
+        else if (JOY_NEW(SELECT_BUTTON) && CanOpenPokedexEntryFromSummary())
+        {
+            // Catch Them All: Select opens this Pokemon's Pokedex entry, the same screens as picking it from the list.
+            sPokedexReturn.mons = sMonSummaryScreen->isBoxMon ? (void *)sMonSummaryScreen->monList.boxMons : (void *)sMonSummaryScreen->monList.mons;
+            sPokedexReturn.species = sMonSummaryScreen->summary.species;
+            // A box Pokemon reached through the rename screen has no box mode; reopen it as one either way
+            sPokedexReturn.mode = sMonSummaryScreen->isBoxMon ? SUMMARY_MODE_BOX : sMonSummaryScreen->mode;
+            sPokedexReturn.curMonIndex = sMonSummaryScreen->curMonIndex;
+            sPokedexReturn.maxMonIndex = sMonSummaryScreen->maxMonIndex;
+            sPokedexReturn.pageIndex = sMonSummaryScreen->currPageIndex;
+            sMonSummaryScreen->callback = CB2_PssOpenPokedexEntry;
+            StopPokemonAnimations();
+            PlaySE(SE_PIN);
+            BeginCloseSummaryScreen(taskId);
+        }
         else if (DEBUG_POKEMON_SPRITE_VISUALIZER && JOY_NEW(SELECT_BUTTON) && !gMain.inBattle)
         {
             sMonSummaryScreen->callback = CB2_Pokemon_Sprite_Visualizer;
@@ -1830,6 +1865,22 @@ static void Task_HandleInput(u8 taskId)
         {
             HandleMoveRelearnerInput(taskId);
         }
+    }
+}
+
+// Catch Them All: the Pokedex entry opens from the party and PC summaries, outside battle, for non-Egg Pokemon.
+static bool32 CanOpenPokedexEntryFromSummary(void)
+{
+    if (gMain.inBattle || !POKEDEX_PLUS_HGSS || sMonSummaryScreen->summary.isEgg)
+        return FALSE;
+    switch (sMonSummaryScreen->mode)
+    {
+    case SUMMARY_MODE_NORMAL:
+    case SUMMARY_MODE_BOX:
+    case SUMMARY_MODE_BOX_CURSOR:
+        return TRUE;
+    default:
+        return FALSE;
     }
 }
 
@@ -4990,4 +5041,15 @@ static void CB2_ReturnToSummaryScreenFromNamingScreen(void)
 static void CB2_PssChangePokemonNickname(void)
 {
     ChangePokemonNicknameWithCallback(CB2_ReturnToSummaryScreenFromNamingScreen);
+}
+
+static void CB2_PssOpenPokedexEntry(void)
+{
+    OpenPokedexEntry(sPokedexReturn.species, CB2_ReturnToSummaryScreenFromPokedex);
+}
+
+static void CB2_ReturnToSummaryScreenFromPokedex(void)
+{
+    sPokedexReturn.active = TRUE;
+    ShowPokemonSummaryScreen(sPokedexReturn.mode, sPokedexReturn.mons, sPokedexReturn.curMonIndex, sPokedexReturn.maxMonIndex, gInitialSummaryScreenCallback);
 }
