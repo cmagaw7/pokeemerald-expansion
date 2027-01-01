@@ -127,6 +127,8 @@ Result (feature/wild-placement-CM): all 330 families that needed a spot are plac
 
 The expansion's HeartGold/SoulSilver-style Pokedex, one config switch (`POKEDEX_PLUS_HGSS` in `include/config/pokedex_plus_hgss.h`): pages for stats, moves (level, egg, TM, tutor) and evolutions with their methods, next to the usual area map. National Dex order (1 to 1,025) from the start instead of the Hoenn list, which hid every non-Hoenn species: `EnableNationalPokedex` runs on a new game and when an older save loads (`src/new_game.c`, `src/overworld.c`). It uses save fields that already exist, so saves stay compatible; Birch's post-game upgrade scene still plays, with nothing left to upgrade. No new save data. Rates, type matchups and route tables are left to the Pokedex app below. Decided: route tables fill in from the Pokedex's seen flag (seen anywhere, wild or trainer battle), not per route, so no new save data; spawn rates are shown.
 
+**Dex upgrades (feature/dex-upgrades-CM, decided 2027-01-01).** One shared entry viewer: Select on a party or PC summary (hinted as "SELECT POKéDEX" on the Info page's PROFILE bar) opens the same entry screen (Info, Area, Stats, Evo, Forms) as picking that Pokemon from the Pokedex list, and B returns to the summary on the same page. Right on the after-catch Pokedex page opens that screen for the new catch, and B goes on to the nickname prompt. Both work for any species, seen or not (a Pokemon in front of you counts as scanned). Up and down between entries is left as the expansion has it. No new save data.
+
 ### Pokedex app (in progress: feature/pokedex-app-CM)
 
 A Pokedex that runs outside the game (on the PC or phone, next to the emulator), built from this repo's data so it always matches the ROM. Built as one HTML file: `python3 tools/pokedex_app/build_pokedex.py` writes `build/pokedex/index.html` (see `tools/pokedex_app/README.md`). It lists every species whatever the save has seen (a cheat sheet and a debugging tool), plus every area's spawn table and a Debug tab with the coverage checker's results. Reading the save file to mark seen and caught species is a later option. For each species:
@@ -268,6 +270,8 @@ The expansion already defaults every mechanic to the latest generation's behavio
 | Held-item evolutions from the bag | I\_USE\_EVO\_HELD\_ITEMS\_FROM\_BAG | Off | **Done:** on (Metal Coat, Electirizer and the like work like stones) |
 | Trainer AI | Per-trainer AI flags | Vanilla trainers | Keep until phase 2 |
 | Shiny odds | SHINY\_ODDS (constant, not a config) | 8 (1 in 8,192) | **Done:** 64 (1 in 1,024) |
+| Forget HMs (as in Gen 7 on: an HM move can be replaced like any other move) | P\_CAN\_FORGET\_HIDDEN\_MOVE (`include/config/pokemon.h`) | FALSE | **Done:** TRUE (feature/dex-upgrades-CM) |
+| Battle status screen (L on the battle menu) shows the opponent's exact ability and held item | B\_INFO\_OPPOSING\_INFORMATION | FALSE | Keep FALSE (that would be a cheat). Instead it lists the species' possible abilities, and Select switches the right panel to a scan: base stats and total, and the types that hit it for 4x, 2x, 1/2x, 1/4x and 0x from its current types (feature/dex-upgrades-CM) |
 | Reusable TMs (a TM is not used up, as in Gens 5 to 8) | I\_REUSABLE\_TMS (`include/config/item.h`) | FALSE | **Done:** TRUE (feature/reusable-tms-CM). With hundreds of species, one TM should teach every one of them. Only item data changes, not the save layout. Side effects: the Move Relearner can also reteach TM moves; a shop will not sell a TM you already own, and TMs cannot be sold or tossed |
 
 Trainer AI tiers are defined under Phase 2.
@@ -326,6 +330,8 @@ Every NPC, item source, event or line of dialogue the hack adds. Add a row whene
 | Stronger Elite Four rerun | Elite Four and Champion +12 levels once all first gym rematches are won | Done (feature/legendaries-CM) |
 | Space Center rift scientist | New scientist on Mossdeep Space Center 1F says where the rifts are, gives Poipole (level 40) after the first wormhole, sells Beast Balls | Done (feature/legendaries-CM) |
 | Galarian Meowth Pokedex entry | The entry reads "Looks like Keithen." (a joke for a friend; asked for by the owner) | Done |
+| Pokedex entry from the summary and after a catch | Select on a summary, or Right on the catch page, opens the full Pokedex entry (see In-game Pokedex) | Done (feature/dex-upgrades-CM) |
+| Battle status scan | Possible abilities of the opposing Pokemon; Select shows base stats and damage taken (see Battle mechanics config) | Done (feature/dex-upgrades-CM) |
 | Upside-down trick for Malamar | Not needed: the expansion already evolves Inkay at level 30, no flip. Optional joke item that flips the screen | Optional |
 
 ## Alternatives considered
@@ -457,6 +463,7 @@ Each milestone is one feature branch.
 12. Revisit wild spawns: add more second and third stages on later routes as stronger encounters (feature/wild-evolved-stages-CM)
 13. Pokedex app outside the game (feature/pokedex-app-CM), see Pokedex app; moved ahead of 8 to 12 because it helps testing
 13a. Difficulty (feature/difficulty-CM), decided 2026-12-31: see Difficulty. Found in playtesting: starter at level 33 before Gym 4, while trainers there were 18 to 26
+13b. Dex upgrades (feature/dex-upgrades-CM): forgettable HMs, shared Pokedex entry viewer, battle status scan
 14. Final playthrough
 
 Small config changes, any time: reusable TMs (feature/reusable-tms-CM, done), see Battle mechanics config
