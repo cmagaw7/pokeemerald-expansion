@@ -105,6 +105,7 @@ struct BattleInfoMenuData
     u8 effectsCursor;
     u8 effectsScrollbarSpriteId;
     u16 effectsScroll;
+    bool8 showScan; // Catch Them All: the right panel shows base stats and damage taken instead of effects
     u32 windowIds[WIN_DETAIL_COUNT];
     u16 bg0Tilemap[BG_SCREEN_SIZE];
     u16 bg1Tilemap[BG_SCREEN_SIZE];
@@ -239,6 +240,9 @@ static bool32 Detail_TryMoveEffectCursor(s32 direction);
 static void Detail_RefreshEffectsWindow(void);
 static void Detail_RefreshDescriptionWindow(void);
 static void Detail_RefreshEffectsSection(void);
+static void Detail_RefreshScanSection(void);
+static enum Species Detail_GetScannedSpecies(enum BattlerId battler);
+static void PrintPossibleAbilitiesText(struct PrintText text, enum BattlerId battler);
 static void Detail_RefreshEffectsScrollbar(void);
 static void Detail_DestroyIconSprite(void);
 static void Detail_UpdateScrollbarLane(bool32 hasScrollbar);
@@ -1794,6 +1798,18 @@ static void Detail_RefreshItemAbilityWindow(void)
         PrintHeldItemText(text, battler);
         PrintAbilityText(text, battler);
     }
+    else
+    {
+        struct PrintText text = {
+            .windowId = windowId,
+            .font = FONT_SHORT_NARROW,
+            .color = sTextColor_BattleInfo_Default,
+            .speed = TEXT_SKIP_DRAW,
+            .left = 50,
+        };
+
+        PrintPossibleAbilitiesText(text, battler);
+    }
 
     Detail_DrawLRButtonGlyphs();
     PutWindowTilemap(windowId);
@@ -1833,6 +1849,41 @@ static void PrintAbilityText(struct PrintText text, enum BattlerId battler)
     PrintTextOnWindow(&text);
 }
 #undef MAX_VALUE_WIDTH
+
+// Catch Them All: a scan shows what the species can have, never which ability this one has
+static void PrintPossibleAbilitiesText(struct PrintText text, enum BattlerId battler)
+{
+    enum Species species = Detail_GetScannedSpecies(battler);
+    enum Ability shown[NUM_ABILITY_SLOTS];
+    u32 shownCount = 0;
+
+    text.top = 33;
+    text.string = COMPOUND_STRING("Abilities");
+    PrintTextOnWindow(&text);
+
+    for (u32 slot = 0; slot < NUM_ABILITY_SLOTS && shownCount < 3; slot++)
+    {
+        enum Ability ability = GetSpeciesAbility(species, slot);
+        bool32 duplicate = FALSE;
+
+        if (ability == ABILITY_NONE)
+            continue;
+        for (u32 i = 0; i < shownCount; i++)
+        {
+            if (shown[i] == ability)
+                duplicate = TRUE;
+        }
+        if (duplicate)
+            continue;
+
+        shown[shownCount] = ability;
+        text.font = GetFontIdToFit(gAbilitiesInfo[ability].name, FONT_SMALL, 0, (B_INFO_DETAIL_ITEM_WIN_W * 8) - 6);
+        text.top = 43 + shownCount * 10;
+        text.string = gAbilitiesInfo[ability].name;
+        PrintTextOnWindow(&text);
+        shownCount++;
+    }
+}
 
 static void Detail_RefreshHeader(void)
 {
@@ -2932,9 +2983,175 @@ static void Detail_RefreshDescriptionWindow(void)
 
 static void Detail_RefreshEffectsSection(void)
 {
+    if (sData->showScan)
+    {
+        Detail_RefreshScanSection();
+        return;
+    }
     Detail_RefreshEffectsWindow();
     Detail_RefreshDescriptionWindow();
+    if (sData->activeEffectsCount == 0)
+    {
+        u32 windowId = sData->windowIds[WIN_DETAIL_DESCRIPTION];
+        AddTextPrinterParameterized4(windowId, FONT_SMALL_NARROWER, 4, 2, 0, 0,
+                                     sTextColor_BattleInfo_Default, TEXT_SKIP_DRAW, COMPOUND_STRING("SELECT: Scan data"));
+        CopyWindowToVram(windowId, COPYWIN_GFX);
+    }
 }
+
+// Catch Them All: species the opponent appears to be (Illusion keeps its disguise)
+static enum Species Detail_GetScannedSpecies(enum BattlerId battler)
+{
+    enum Species illusionSpecies = GetIllusionMonSpecies(battler);
+
+    if (illusionSpecies != SPECIES_NONE)
+        return illusionSpecies;
+    return gBattleMons[battler].species;
+}
+
+#define SCAN_LINE_HEIGHT 10
+#define SCAN_BOX_LAST_LINE_Y 77 // last line that fits inside the effects box
+#define SCAN_BELOW_BOX_Y 98     // first line under the box, in the description window
+#define SCAN_PANEL_SPLIT_Y (B_INFO_DETAIL_EFFECTS_WIN_H * 8)
+#define SCAN_PANEL_HEIGHT (SCAN_PANEL_SPLIT_Y + B_INFO_DETAIL_DESC_WIN_H * 8)
+
+// The scan page spans the effects and description windows as one tall panel
+static void Scan_Print(u32 font, s32 x, s32 y, const u8 *string)
+{
+    u32 windowId = sData->windowIds[WIN_DETAIL_EFFECTS];
+
+    if (y >= SCAN_PANEL_SPLIT_Y)
+    {
+        windowId = sData->windowIds[WIN_DETAIL_DESCRIPTION];
+        y -= SCAN_PANEL_SPLIT_Y;
+    }
+    AddTextPrinterParameterized4(windowId, font, x, y, 0, 0, sTextColor_BattleInfo_Default, TEXT_SKIP_DRAW, string);
+}
+
+static void Scan_PrintStat(s32 x, s32 y, const u8 *label, u32 value)
+{
+    u8 number[4];
+    const u32 valueRightX = x + 40;
+
+    Scan_Print(FONT_SMALL_NARROWER, x, y, label);
+    ConvertIntToDecimalStringN(number, value, STR_CONV_MODE_LEFT_ALIGN, 3);
+    Scan_Print(FONT_SMALL_NARROWER, valueRightX - GetStringWidth(FONT_SMALL_NARROWER, number, 0), y, number);
+}
+
+static s32 Scan_NextLineY(s32 y)
+{
+    y += SCAN_LINE_HEIGHT;
+    if (y > SCAN_BOX_LAST_LINE_Y && y < SCAN_BELOW_BOX_Y)
+        y = SCAN_BELOW_BOX_Y;
+    return y;
+}
+
+static void Detail_RefreshScanSection(void)
+{
+    static const u8 *const sMultiplierLabels[] = {
+        COMPOUND_STRING("4×"), COMPOUND_STRING("2×"), COMPOUND_STRING("1/2×"), COMPOUND_STRING("1/4×"), COMPOUND_STRING("0×"),
+    };
+    static const uq4_12_t sMultipliers[] = { UQ_4_12(4.0), UQ_4_12(2.0), UQ_4_12(0.5), UQ_4_12(0.25), UQ_4_12(0.0) };
+    enum BattlerId battler = GetSelectedBattler();
+    enum Species species = Detail_GetScannedSpecies(battler);
+    u32 effectsWindowId = sData->windowIds[WIN_DETAIL_EFFECTS];
+    u32 descWindowId = sData->windowIds[WIN_DETAIL_DESCRIPTION];
+    enum Type defTypes[3];
+    u32 defTypeCount = 0;
+    u8 total[12];
+    s32 y;
+
+    Detail_ResetWithTransparentTextColor(effectsWindowId);
+    Detail_ResetWithTransparentTextColor(descWindowId);
+    Detail_UpdateScrollbarLane(FALSE);
+    DestroySpriteById(&sData->effectsScrollbarSpriteId);
+    DestroySpriteById(&sData->cursorSpriteId);
+
+    // Base stats
+    Scan_Print(FONT_NARROWER, 6, 2, COMPOUND_STRING("Base Stats"));
+    StringCopy(total, COMPOUND_STRING("BST "));
+    ConvertIntToDecimalStringN(total + StringLength(total), GetSpeciesBaseStatTotal(species), STR_CONV_MODE_LEFT_ALIGN, 4);
+    Scan_Print(FONT_SMALL_NARROWER, 98 - GetStringWidth(FONT_SMALL_NARROWER, total, 0), 3, total);
+    Scan_PrintStat(6, 15, COMPOUND_STRING("HP"), GetSpeciesBaseStat(species, STAT_HP));
+    Scan_PrintStat(56, 15, COMPOUND_STRING("Atk"), GetSpeciesBaseStat(species, STAT_ATK));
+    Scan_PrintStat(6, 25, COMPOUND_STRING("Def"), GetSpeciesBaseStat(species, STAT_DEF));
+    Scan_PrintStat(56, 25, COMPOUND_STRING("SpA"), GetSpeciesBaseStat(species, STAT_SPATK));
+    Scan_PrintStat(6, 35, COMPOUND_STRING("SpD"), GetSpeciesBaseStat(species, STAT_SPDEF));
+    Scan_PrintStat(56, 35, COMPOUND_STRING("Spe"), GetSpeciesBaseStat(species, STAT_SPEED));
+
+    // Damage taken, from the types the battler has right now (Tera and type changes included)
+    if (GetActiveGimmick(battler) == GIMMICK_TERA && GetBattlerTeraType(battler) != TYPE_STELLAR)
+    {
+        defTypes[defTypeCount++] = GetBattlerTeraType(battler);
+    }
+    else
+    {
+        for (u32 i = 0; i < 3; i++)
+        {
+            enum Type type = gBattleMons[battler].types[i];
+            bool32 duplicate = (type == TYPE_MYSTERY || type == TYPE_NONE || type >= NUMBER_OF_MON_TYPES);
+
+            for (u32 j = 0; j < defTypeCount; j++)
+            {
+                if (defTypes[j] == type)
+                    duplicate = TRUE;
+            }
+            if (!duplicate)
+                defTypes[defTypeCount++] = type;
+        }
+    }
+
+    Scan_Print(FONT_NARROWER, 6, 45, COMPOUND_STRING("Damage Taken"));
+    y = 57;
+    for (u32 category = 0; category < ARRAY_COUNT(sMultipliers); category++)
+    {
+        s32 x = 30;
+        bool32 printedLabel = FALSE;
+
+        for (enum Type atkType = 0; atkType < NUMBER_OF_MON_TYPES; atkType++)
+        {
+            uq4_12_t multiplier = UQ_4_12(1.0);
+            s32 nameWidth;
+
+            if (atkType == TYPE_NONE || atkType == TYPE_MYSTERY || atkType == TYPE_STELLAR)
+                continue;
+            for (u32 i = 0; i < defTypeCount; i++)
+                multiplier = uq4_12_multiply(multiplier, GetTypeModifier(atkType, defTypes[i]));
+            if (multiplier != sMultipliers[category])
+                continue;
+
+            nameWidth = GetStringWidth(FONT_SMALL_NARROWER, gTypesInfo[atkType].name, 0);
+            if (printedLabel && x + nameWidth > 100)
+            {
+                x = 30;
+                y = Scan_NextLineY(y);
+            }
+            if (y + SCAN_LINE_HEIGHT > SCAN_PANEL_HEIGHT - SCAN_LINE_HEIGHT - 2)
+                break;
+            if (!printedLabel)
+            {
+                Scan_Print(FONT_SMALL_NARROWER, 6, y, sMultiplierLabels[category]);
+                printedLabel = TRUE;
+            }
+            Scan_Print(FONT_SMALL_NARROWER, x, y, gTypesInfo[atkType].name);
+            x += nameWidth + 4;
+        }
+        if (printedLabel)
+            y = Scan_NextLineY(y);
+    }
+
+    Scan_Print(FONT_SMALL_NARROWER, 6, SCAN_PANEL_HEIGHT - SCAN_LINE_HEIGHT - 1, COMPOUND_STRING("SELECT: Effects"));
+
+    PutWindowTilemap(effectsWindowId);
+    CopyWindowToVram(effectsWindowId, COPYWIN_FULL);
+    PutWindowTilemap(descWindowId);
+    CopyWindowToVram(descWindowId, COPYWIN_FULL);
+}
+#undef SCAN_LINE_HEIGHT
+#undef SCAN_BOX_LAST_LINE_Y
+#undef SCAN_BELOW_BOX_Y
+#undef SCAN_PANEL_SPLIT_Y
+#undef SCAN_PANEL_HEIGHT
 
 static void Detail_DestroyIconSprite(void)
 {
@@ -3844,7 +4061,13 @@ static void Detail_HandleInput(u8 taskId)
         PlaySE(SE_SELECT);
         Detail_CycleBattler(1);
     }
-    else
+    else if (JOY_NEW(SELECT_BUTTON))
+    {
+        PlaySE(SE_SELECT);
+        sData->showScan = !sData->showScan;
+        Detail_RefreshEffectsSection();
+    }
+    else if (!sData->showScan)
     {
         if (JOY_REPEAT(DPAD_UP))
             scrollDir = -1;
