@@ -3010,8 +3010,8 @@ static enum Species Detail_GetScannedSpecies(enum BattlerId battler)
 }
 
 #define SCAN_LINE_HEIGHT 10
-#define SCAN_BOX_LAST_LINE_Y 77 // last line that fits inside the effects box
-#define SCAN_BELOW_BOX_Y 98     // first line under the box, in the description window
+#define SCAN_BOX_LAST_LINE_Y 85 // a line below this would straddle the effects and description windows and be clipped
+#define SCAN_BELOW_BOX_Y 96     // first line in the description window
 #define SCAN_PANEL_SPLIT_Y (B_INFO_DETAIL_EFFECTS_WIN_H * 8)
 #define SCAN_PANEL_HEIGHT (SCAN_PANEL_SPLIT_Y + B_INFO_DETAIL_DESC_WIN_H * 8)
 
@@ -3101,8 +3101,8 @@ static void Detail_RefreshScanSection(void)
         }
     }
 
-    Scan_Print(FONT_NARROWER, 6, 45, COMPOUND_STRING("Damage Taken"));
-    y = 57;
+    Scan_Print(FONT_NARROWER, 6, 44, COMPOUND_STRING("Damage Taken"));
+    y = 55;
     for (u32 category = 0; category < ARRAY_COUNT(sMultipliers); category++)
     {
         s32 x = 30;
@@ -3126,7 +3126,7 @@ static void Detail_RefreshScanSection(void)
                 x = 30;
                 y = Scan_NextLineY(y);
             }
-            if (y + SCAN_LINE_HEIGHT > SCAN_PANEL_HEIGHT - SCAN_LINE_HEIGHT - 2)
+            if (y + SCAN_LINE_HEIGHT > SCAN_PANEL_HEIGHT - SCAN_LINE_HEIGHT - 4)
                 break;
             if (!printedLabel)
             {
@@ -3140,7 +3140,7 @@ static void Detail_RefreshScanSection(void)
             y = Scan_NextLineY(y);
     }
 
-    Scan_Print(FONT_SMALL_NARROWER, 6, SCAN_PANEL_HEIGHT - SCAN_LINE_HEIGHT - 1, COMPOUND_STRING("SELECT: Effects"));
+    Scan_Print(FONT_SMALL_NARROWER, 6, SCAN_PANEL_HEIGHT - SCAN_LINE_HEIGHT - 4, COMPOUND_STRING("SELECT: Effects"));
 
     PutWindowTilemap(effectsWindowId);
     CopyWindowToVram(effectsWindowId, COPYWIN_FULL);
@@ -3342,6 +3342,19 @@ static void BackdropLoadBaseTilemap(void)
 {
     u32 mode = B_INFO_TILEMAP_WIDTH * B_INFO_TILEMAP_HEIGHT * sizeof(u16);
     CpuCopy16(sBattleInfoMenuDetailsBaseTilemap, sData->bg1Tilemap, mode);
+
+    // Catch Them All: stretch the right-hand box to the bottom of the screen, so the
+    // effect descriptions and the scan page sit on one panel
+    const u32 boxLeft = 16, boxRight = 29, boxOldBottom = 11, boxNewBottom = (DISPLAY_HEIGHT / 8) - 1;
+    for (u32 x = boxLeft; x <= boxRight; x++)
+    {
+        u16 middle = sBattleInfoMenuDetailsBaseTilemap[(boxOldBottom - 1) * B_INFO_TILEMAP_WIDTH + x];
+        u16 bottom = sBattleInfoMenuDetailsBaseTilemap[boxOldBottom * B_INFO_TILEMAP_WIDTH + x];
+
+        for (u32 y = boxOldBottom; y < boxNewBottom; y++)
+            sData->bg1Tilemap[y * B_INFO_TILEMAP_WIDTH + x] = middle;
+        sData->bg1Tilemap[boxNewBottom * B_INFO_TILEMAP_WIDTH + x] = bottom;
+    }
     CopyBgTilemapBufferToVram(B_INFO_BACKDROP_BG);
 }
 
