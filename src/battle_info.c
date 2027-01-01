@@ -2957,7 +2957,9 @@ static void Detail_RefreshDescriptionWindow(void)
     wrapWidth = max(wrapWidth, 8);
 
     u32 windowHeightPx = GetWindowAttribute(windowId, WINDOW_HEIGHT) * 8;
-    u32 availableHeight = (windowHeightPx > 2 + 1) ? windowHeightPx - 2 - 1 : 1;
+    // Catch Them All: the bottom line is kept for the "SELECT: Scan data" hint
+    u32 hintHeight = 14;
+    u32 availableHeight = (windowHeightPx > 2 + 1 + hintHeight) ? windowHeightPx - 2 - 1 - hintHeight : 1;
 
     u32 lineHeight = GetFontAttribute(descFont, FONTATTR_MAX_LETTER_HEIGHT) + GetFontAttribute(descFont, FONTATTR_LINE_SPACING);
     lineHeight = max(lineHeight, 1);
@@ -2990,10 +2992,11 @@ static void Detail_RefreshEffectsSection(void)
     }
     Detail_RefreshEffectsWindow();
     Detail_RefreshDescriptionWindow();
-    if (sData->activeEffectsCount == 0)
     {
+        // Same spot as "SELECT: Effects" on the scan page, whether or not an effect is listed
         u32 windowId = sData->windowIds[WIN_DETAIL_DESCRIPTION];
-        AddTextPrinterParameterized4(windowId, FONT_SMALL_NARROWER, 4, 2, 0, 0,
+        s32 hintY = (B_INFO_DETAIL_DESC_WIN_H * 8) - 10 - 4;
+        AddTextPrinterParameterized4(windowId, FONT_SMALL_NARROWER, 6, hintY, 0, 0,
                                      sTextColor_BattleInfo_Default, TEXT_SKIP_DRAW, COMPOUND_STRING("SELECT: Scan data"));
         CopyWindowToVram(windowId, COPYWIN_GFX);
     }
